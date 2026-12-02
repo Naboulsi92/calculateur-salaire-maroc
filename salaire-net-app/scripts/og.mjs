@@ -1,5 +1,5 @@
-// Génère public/og-*-1200x630.png via Chromium (Playwright) — I3 (2 pages)
-// + Build 1/7 (ticket 09). `npm run og` — relancer après changement de titre
+// Génère public/og-*-1200x630.png via Chromium (Playwright) — I3 (5 pages)
+// + Builds 1/7 → 3/7 (tickets 09, 10, 12). `npm run og` — relancer après changement de titre
 // ou de millésime. Textes issus de scripts/site.mjs (source unique, D3) :
 // ANNEE / ANNEE_CIBLE ; titres d'affichage = présentation visuelle (comme
 // « 6 tranches »), les meta OG réelles restent stampées par seo.mjs.
@@ -101,6 +101,23 @@ const IMAGES = [
         { cls: 'badge', text: 'Net voulu' },
         { cls: 'big', text: '10 000' },
         { cls: 'badge', text: 'MAD/mois' },
+      ],
+      'compact',
+    ),
+  },
+  {
+    // Build 3/7 (ticket 12) — F2 « Barème IR 2026 ».
+    nom: 'og-bareme-ir-2026-1200x630.png',
+    html: page(
+      {
+        eyebrow: `Barème IR · Maroc · LF ${ANNEE}`,
+        titre: 'Barème IR 2026',
+        sub: `6 tranches mensuelles et annuelles · somme à déduire · frais professionnels 35 %/25 %`,
+      },
+      [
+        { cls: 'badge', text: 'T1 → T6' },
+        { cls: 'big', text: '37 %' },
+        { cls: 'badge', text: 'taux marginal' },
       ],
       'compact',
     ),

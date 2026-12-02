@@ -14,12 +14,14 @@ import {
   DATE_MAJ,
   FOOT_8000,
   FOOT_10000,
+  FOOT_BAREME_2026,
   GOOGLE_SITE_VERIFICATION,
   LIEN_404_COMPARATEUR,
   LIEN_404_HOME,
   LIEN_COMPARATEUR,
   PAGE_8000,
   PAGE_10000,
+  PAGE_BAREME_2026,
   PAGE_COMPARATEUR,
   PAGE_HOME,
   PORTAILS,
@@ -126,6 +128,11 @@ const footer10000 = `        <span>${FOOT_10000.maillage.map((l) => `<a href="${
         <span>Portails : ${PORTAILS.map((p) => `${externe(p.url, esc(p.nom))}`).join(' · ')}</span>
         <span>Barèmes vérifiés le ${esc(FOOT_10000.dateVerification)}</span>`;
 
+const footerBareme2026 = `        <span>${FOOT_BAREME_2026.maillage.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join(' · ')}</span>
+        <span>Textes : ${externe(FOOT_BAREME_2026.textes.url, esc(FOOT_BAREME_2026.textes.label))} · ${esc(FOOT_BAREME_2026.textes.refs)}</span>
+        <span>Portails : ${PORTAILS.map((p) => `${externe(p.url, esc(p.nom))}`).join(' · ')}</span>
+        <span>Barèmes vérifiés le ${esc(FOOT_BAREME_2026.dateVerification)}</span>`;
+
 // -- D24 : bandeau d'entrée visible vers le comparateur (home uniquement).
 // Marqueur SEO + verbe d'action dans une pastille CTA : le lien doit se lire
 // comme un bouton menant à une autre page (feedback utilisateur 02/11).
@@ -174,7 +181,7 @@ function inject(path, after, snippet, name) {
 const footer404 = `        <a class="lien primaire" href="${PAGE_HOME.chemin ? `/${PAGE_HOME.chemin}` : '/'}">${esc(LIEN_404_HOME)}</a>
         <a class="lien" href="/${PAGE_COMPARATEUR.chemin}">${esc(LIEN_404_COMPARATEUR)}</a>`;
 
-// -- robots.txt / sitemap.xml : fichiers entièrement générés (4 URL).
+// -- robots.txt / sitemap.xml : fichiers entièrement générés (5 URL).
 const robots = `User-agent: *
 Allow: /
 Sitemap: ${SITE_URL}/sitemap.xml
@@ -182,6 +189,7 @@ Sitemap: ${SITE_URL}/sitemap.xml
 const URLS_SITEMAP = [
   { loc: `${SITE_URL}/`, changefreq: 'yearly', priority: '1.0' },
   { loc: urlDe(PAGE_COMPARATEUR), changefreq: 'monthly', priority: '0.9' },
+  { loc: urlDe(PAGE_BAREME_2026), changefreq: 'monthly', priority: '0.8' },
   { loc: urlDe(PAGE_8000), changefreq: 'monthly', priority: '0.7' },
   { loc: urlDe(PAGE_10000), changefreq: 'monthly', priority: '0.7' },
 ];
@@ -217,12 +225,23 @@ region(PAGE_10000.fichier, 'HEAD', headPage(PAGE_10000));
 region(PAGE_10000.fichier, 'FAQ-BODY', faqBody(PAGE_10000.faq));
 region(PAGE_10000.fichier, 'FAQ-JSONLD', jsonLd(PAGE_10000));
 region(PAGE_10000.fichier, 'FOOTER', footer10000);
+region(PAGE_BAREME_2026.fichier, 'HEAD', headPage(PAGE_BAREME_2026));
+region(PAGE_BAREME_2026.fichier, 'FAQ-BODY', faqBody(PAGE_BAREME_2026.faq));
+region(PAGE_BAREME_2026.fichier, 'FAQ-JSONLD', jsonLd(PAGE_BAREME_2026));
+region(PAGE_BAREME_2026.fichier, 'FOOTER', footerBareme2026);
 region('404.html', 'FOOTER', footer404);
 writeFileSync(insideRoot('public/robots.txt'), robots);
 writeFileSync(insideRoot('public/sitemap.xml'), sitemap);
 
-// -- Analytics : balise beacon (les 5 pages) + meta/fichier de vérification GSC.
-for (const f of ['index.html', PAGE_COMPARATEUR.fichier, PAGE_8000.fichier, PAGE_10000.fichier, '404.html']) {
+// -- Analytics : balise beacon (les 6 pages) + meta/fichier de vérification GSC.
+for (const f of [
+  'index.html',
+  PAGE_COMPARATEUR.fichier,
+  PAGE_8000.fichier,
+  PAGE_10000.fichier,
+  PAGE_BAREME_2026.fichier,
+  '404.html',
+]) {
   inject(f, '</head>', beacon, 'BEACON');
   inject(f, '<head>', gscMeta, 'GSC');
 }
@@ -235,7 +254,7 @@ if (GOOGLE_SITE_VERIFICATION) {
 }
 
 console.log(
-  `SEO OK : index.html + ${PAGE_COMPARATEUR.fichier} + ${PAGE_8000.fichier} + ${PAGE_10000.fichier}, robots.txt, sitemap.xml (4 URL) régénérés depuis scripts/site.mjs` +
+  `SEO OK : index.html + ${PAGE_COMPARATEUR.fichier} + ${PAGE_8000.fichier} + ${PAGE_10000.fichier} + ${PAGE_BAREME_2026.fichier}, robots.txt, sitemap.xml (5 URL) régénérés depuis scripts/site.mjs` +
     (CF_WEB_ANALYTICS_TOKEN ? ' · Cloudflare Web Analytics actif' : ' · Web Analytics inactif (token vide)') +
     (GOOGLE_SITE_VERIFICATION ? ' · vérification Search Console active' : ''),
 );

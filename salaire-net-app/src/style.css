@@ -172,6 +172,9 @@
   .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .table-scroll:focus-visible { outline: 3px solid var(--saffron); outline-offset: 1px; }
   .ledger { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+  /* Build 3/7 — tables à 2 colonnes (exemple de calcul IR) : la largeur mini
+     du gabarit n'a pas lieu d'être, la table tient sans scroll mobile. */
+  .ledger.compact { min-width: 0; }
   .ledger th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; text-align: left; border-bottom: 2px solid var(--ink); padding: 8px 6px; }
   .ledger td { border-bottom: 1px solid var(--line); padding: 7px 6px; }
   .ledger .num { text-align: right; white-space: nowrap; }
@@ -229,6 +232,20 @@
     /* L'entête le plus long (« Dernière tranche », nowrapped) forçait 5 px
        de scroll horizontal à 390 px : il peut se passer sur deux lignes. */
     [data-hide-an] th:last-child { white-space: normal; }
+    /* F2 (ticket 12) — les tableaux barème 4 colonnes doivent tenir à 390 px :
+       taux et somme à déduire sont le contenu même de la page, pas une colonne
+       secondaire à cacher. min-width 0 + padding resserré, jamais de scroll. */
+    .ledger.bareme { min-width: 0; }
+    .ledger.bareme :is(th, td) { padding-left: 3px; padding-right: 3px; }
+    /* Les entêtes numériques peuvent passer sur deux lignes (les cellules de
+       valeurs, elles, restent nowrap : un montant ne se coupe pas). 10 px :
+       « REVENU NET IMPOSABLE / MOIS » tient alors sans toucher « TAUX ». */
+    .ledger.bareme th { font-size: 10px; letter-spacing: 0.04em; vertical-align: bottom; }
+    .ledger.bareme th.num { white-space: normal; }
+    /* La 2e colonne (bornes de tranche) peut se couper ENTRE les deux bornes
+       (« 40 001,00 – » / « 60 000,00 ») : c'est le seul moyen de tenir à 390 px
+       sans réduire la police des montants. */
+    .ledger.bareme td:nth-child(2) { white-space: normal; }
   }
   /* P1-B (ticket 09) — bandeau CTA en colonne (texte pleine largeur, cible
      ≥ 44 px) et masthead comprimé : pills mono-ligne (millésimes masqués),

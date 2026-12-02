@@ -46,12 +46,13 @@ async function mesure(url) {
 
 const home = await mesure(PREVIEW_URL);
 const comp = await mesure(new URL('salaire-net-2027', PREVIEW_URL).href);
-// Build 1/7 + 2/7 (tickets 09/10) : les pages F6 rejoignent la garantie
-// visuelle. Guide : aucun de ses outils n'est « courant » (le sélecteur ne
-// marque jamais la page hébergée) — vérifié en fin de script.
+// Build 1/7 + 2/7 (tickets 09/10) + 3/7 (ticket 12) : les pages F6 et F2
+// rejoignent la garantie visuelle. Guide : aucun de ses outils n'est « courant »
+// (le sélecteur ne marque jamais la page hébergée) — vérifié en fin de script.
 const p8000 = await mesure(new URL('salaire-net-8000', PREVIEW_URL).href);
 const p10000 = await mesure(new URL('salaire-net-10000', PREVIEW_URL).href);
-const guides = [p8000, p10000];
+const pBareme = await mesure(new URL('bareme-ir-2026', PREVIEW_URL).href);
+const guides = [p8000, p10000, pBareme];
 
 const memesPills =
   home.pills[0] === home.pills[1] &&
@@ -60,10 +61,10 @@ const memesPills =
 const memePaire =
   home.pills.join() === comp.pills.join() &&
   guides.every((g) => g.pills.join() === home.pills.join());
-if (!memesPills) throw new Error(`pills inégales home=${home.pills} comp=${comp.pills} 8000=${p8000.pills} 10000=${p10000.pills}`);
-if (!memePaire) throw new Error(`paire de pills différente entre pages: home=${home.pills} comp=${comp.pills} 8000=${p8000.pills} 10000=${p10000.pills}`);
+if (!memesPills) throw new Error(`pills inégales home=${home.pills} comp=${comp.pills} 8000=${p8000.pills} 10000=${p10000.pills} bareme=${pBareme.pills}`);
+if (!memePaire) throw new Error(`paire de pills différente entre pages: home=${home.pills} comp=${comp.pills} 8000=${p8000.pills} 10000=${p10000.pills} bareme=${pBareme.pills}`);
 if (home.droite !== comp.droite || guides.some((g) => home.droite !== g.droite))
-  throw new Error(`colonne droite hétérogène: home=${home.droite} comp=${comp.droite} 8000=${p8000.droite} 10000=${p10000.droite}`);
+  throw new Error(`colonne droite hétérogène: home=${home.droite} comp=${comp.droite} 8000=${p8000.droite} 10000=${p10000.droite} bareme=${pBareme.droite}`);
 // Tolérance 1 px : « LF » est injecté par le JS (id=lf-annee), la première
 // mesure domcontentloaded peut donc voir l'eyebrake home avant remplissage.
 if (Math.abs(home.mast - comp.mast) > 1) throw new Error(`hauteur d'en-tête hétérogène: home=${home.mast} comp=${comp.mast}`);
@@ -85,7 +86,7 @@ const deborde = await page.evaluate(() => {
 });
 if (deborde) throw new Error('libellé de pill tronqué');
 if (!home.aligneDroite || !comp.aligneDroite || guides.some((g) => !g.aligneDroite))
-  throw new Error(`sélecteur non aligné avec le tampon: home=${home.aligneDroite} comp=${comp.aligneDroite} 8000=${p8000.aligneDroite} 10000=${p10000.aligneDroite}`);
+  throw new Error(`sélecteur non aligné avec le tampon: home=${home.aligneDroite} comp=${comp.aligneDroite} 8000=${p8000.aligneDroite} 10000=${p10000.aligneDroite} bareme=${pBareme.aligneDroite}`);
 
 await browser.close();
-console.log('MASTHEAD OK', JSON.stringify({ home, comp, p8000, p10000 }));
+console.log('MASTHEAD OK', JSON.stringify({ home, comp, p8000, p10000, pBareme }));

@@ -23,8 +23,32 @@ export const ANNEE = 2026;
 /** I3/D12 — millésime cible du comparateur (PLF 2027, projet n° 60-26). */
 export const ANNEE_CIBLE = 2027;
 
-/** Dernière mise à jour éditoriale (lastmod sitemap + dateModified JSON-LD). */
-export const DATE_MAJ = '2026-11-08';
+/** Fuseau de référence : le site parle du Maroc, pas du fuseau du runner CI. */
+const FUSEAU = 'Africa/Casablanca';
+
+const FORMAT_ISO = new Intl.DateTimeFormat('en-US', {
+  timeZone: FUSEAU,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+/** Date du jour (AAAA-MM-JJ) à l'heure du Maroc, quel que soit le build. */
+export function dateDuJour(maintenant = new Date()) {
+  const parties = FORMAT_ISO.formatToParts(maintenant);
+  const valeur = (type) => parties.find((p) => p.type === type).value;
+  return `${valeur('year')}-${valeur('month')}-${valeur('day')}`;
+}
+
+/** Date ISO → JJ/MM/AAAA (affichage éditorial français). */
+export function dateFr(iso) {
+  const [annee, mois, jour] = iso.split('-');
+  return `${jour}/${mois}/${annee}`;
+}
+
+/** Dernière mise à jour éditoriale (lastmod sitemap + dateModified JSON-LD).
+ *  Calculée à chaque `npm run seo` : plus aucune date morte à éditer à la main. */
+export const DATE_MAJ = dateDuJour();
 
 /** Questions visibles (.qa) ET graphe FAQPage : même source, pas de drift.
  * Exemples chiffrés issus du moteur (profil par défaut 2026 : panier 500,
@@ -214,6 +238,73 @@ export const LIEN_SNE10000 = {
   label: 'Salaire net 10 000 MAD : quel brut ?',
 };
 
+// ---------------------------------------------------------------------------
+// Build 3/7 (ticket 12) — page F2 « Barème IR 2026 » (LF 50-25).
+// Chiffres = registre BAREMES[2026] + oracles moteur (02/12/2026), re-vérifiés
+// ≤ 0,02 MAD par scripts/chiffres-bareme-2026.mjs à chaque build ; FAQ wording
+// lexiqué (CONTEXT.md : SBI, SNI, T1–T6, FP = déduction fiscale).
+// ---------------------------------------------------------------------------
+
+/** FAQ dédiée F2 : visible (.qa) ET graphe FAQPage — même source. */
+export const FAQ_BAREME_2026 = [
+  {
+    q: 'Quel est le barème IR 2026 au Maroc ?',
+    a: "Six tranches mensuelles : 0 % jusqu'à 3 333,33 MAD de revenu net imposable (40 000 MAD/an), 10 % de 3 333,34 à 5 000, 20 % de 5 000,01 à 6 666,67, 30 % de 6 666,68 à 8 333,33, 34 % de 8 333,34 à 15 000, puis 37 % au-delà. Chaque tranche porte sa propre somme à déduire (333,33 · 833,33 · 1 500 · 1 833,33 · 2 283,33 MAD).",
+  },
+  {
+    q: 'Comment calculer l’IR à partir du salaire brut en 2026 ?',
+    a: "Du brut de base, on déduit les frais professionnels (35 % puis 25 %, plafonnés), la CNSS (4,48 % sur 6 000 MAD maximum), l'AMO (2,26 %) et la CIMR éventuelle : on obtient le SNI. L'IR brut = SNI × taux de la tranche − somme à déduire, puis on retire 50 MAD/mois par personne à charge (plafond 300 MAD). Exemple : 10 000 MAD de brut → SNI 7 005,20 → IR 601,56 → net 9 903,64 MAD.",
+  },
+  {
+    q: 'Qu’est-ce que la somme à déduire du barème IR ?',
+    a: "C'est le montant fixe soustrait au produit SNI × taux pour rendre le barème progressif : sans elle, un revenu de 6 000 MAD serait taxé à 20 % sur la totalité. La somme à déduire correspond à l'impôt déjà calculé sur les tranches inférieures. Exemple : SNI 7 005,20 × 30 % − 1 500 = 601,56 MAD d'IR.",
+  },
+  {
+    q: 'Quels frais professionnels en 2026 ?',
+    a: "35 % du salaire brut imposable annuel jusqu'à 78 000 MAD (soit 6 500 MAD/mois), puis 25 % au-delà, avec un plafond de 35 000 MAD/an (2 916,67 MAD/mois). C'est une déduction fiscale qui réduit le SNI, jamais une retenue prélevée du salaire : le plafond de 2 916,67 MAD/mois s'applique dès environ 11 666,67 MAD de SBI mensuel.",
+  },
+  {
+    q: 'Le barème IR change-t-il en 2027 ?',
+    a: "Oui, si le PLF 2027 (projet n° 60-26) est promulgué : exonération portée à 60 000 MAD/an, tranche à 30 % supprimée, frais professionnels à 45 % (plafond 35 000 MAD/an). Le barème 2026 reste en vigueur jusqu'au 31 décembre 2026 ; comparez les deux millésimes dans le comparateur 2027.",
+  },
+];
+
+export const PAGE_BAREME_2026 = {
+  fichier: 'bareme-ir-2026.html',
+  chemin: 'bareme-ir-2026',
+  titre: 'Barème IR 2026 Maroc : tranches, taux et somme à déduire',
+  description:
+    'Le barème IR 2026 au Maroc (LF 50-25) : les 6 tranches mensuelles et annuelles, taux, somme à déduire, frais professionnels et exemples calculés au centime.',
+  ogDescription:
+    "Les 6 tranches IR 2026, mensuelles et annuelles, avec somme à déduire — et le calcul complet jusqu'au net, ligne à ligne.",
+  ogImage: 'og-bareme-ir-2026-1200x630.png',
+  nomApp: 'Barème IR 2026 au Maroc (LF 50-25)',
+  faq: FAQ_BAREME_2026,
+};
+
+/** Pied de page F2 : maillage retour outils + textes + barèmes vérifiés
+ * (date de VÉRIFICATION HUMAINE du ticket 12, le 02/12 — le build re-vérifie
+ * automatiquement les mêmes oracles à chaque déploiement). */
+export const FOOT_BAREME_2026 = {
+  maillage: [
+    { href: '/', label: '← Simulateur 2026' },
+    { href: '/salaire-net-2027', label: 'Comparateur PLF 2027' },
+  ],
+  textes: {
+    url: 'https://www.tax.gov.ma',
+    label: 'CGI/DGI',
+    refs: 'LF 50-25 · CGI art. 73 · NC DGI 737',
+  },
+  dateVerification: '02/12/2026',
+};
+
+/** Maillage entrant F2 (ADR §4) : liens contextuels home + comparateur +
+ * pages F6 (barème détaillé), href verrouillé par site.test. */
+export const LIEN_BAREME_2026 = {
+  href: `/${PAGE_BAREME_2026.chemin}`,
+  label: 'Barème IR 2026 : tranches et somme à déduire',
+};
+
 /** Métadonnées de la page principale (simulateur, millésime ANNEE). */
 export const PAGE_HOME = {
   slug: '',
@@ -251,7 +342,7 @@ export const COMPARATEUR_FOOTER = {
  * Bascule D19 : à la promulgation, éditer ici (actif: false + texte LF) puis
  * `npm run seo` — le stamp suit, pas de mécanisme parallèle. */
 export const BANDEAU_PROJET = {
-  titre: 'Projet de loi non voté au 27/10/2026',
+  titre: `Projet de loi non voté au ${dateFr(DATE_MAJ)}`,
   detail:
     "vote attendu d'ici mi-décembre 2026, publication au Bulletin officiel fin décembre. Barèmes du PLF (art. 247-XXXXVII & 59-I CGI) : indicatifs, susceptibles d'amendements.",
 };

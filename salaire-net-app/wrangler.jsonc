@@ -2,7 +2,7 @@
 // Ce fichier rend le deploy non-interactif : sans lui, wrangler tente une
 // auto-configuration « Vite » (installation @cloudflare/vite-plugin, patch du
 // vite.config) qui échoue — notre build est un MPA statique (vite build → dist/
-// 2 pages), servi tel quel via assets.directory. Ne pas ajouter le plugin Vite
+// 5 pages), servi tel quel via assets.directory. Ne pas ajouter le plugin Vite
 // Cloudflare : il transformerait le build MPA en worker bundle.
 // `not_found_handling: 404-page` = les chemins inconnus servent dist/404.html
 // avec le statut 404 (plus propre pour le SEO que le fallback SPA par défaut,

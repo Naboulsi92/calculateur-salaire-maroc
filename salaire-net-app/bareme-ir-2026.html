@@ -1,0 +1,346 @@
+<!doctype html>
+<!-- Build 3/7 — vague pages FR (ADR 0001, ticket 12). Page statique : barème
+     IR 2026 (LF 50-25), tranches mensuelles + annuelles, frais professionnels
+     et exemples. Chiffres stampés au build par scripts/chiffres-bareme-2026.mjs
+     (moteur, oracles bloquants), SEO stampé par scripts/seo.mjs depuis
+     scripts/site.mjs. Gabarit : pages F6 (tickets 09/10), direction éditoriale. -->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- SEO:HEAD:START -->
+    <title>Barème IR 2026 Maroc : tranches, taux et somme à déduire</title>
+    <meta name="description" content="Le barème IR 2026 au Maroc (LF 50-25) : les 6 tranches mensuelles et annuelles, taux, somme à déduire, frais professionnels et exemples calculés au centime." />
+    <!-- Domaine : source unique scripts/site.mjs (commande npm run seo) -->
+    <link rel="canonical" href="https://calculateur-salaire.ma/bareme-ir-2026" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#0e6b4a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_MA" />
+    <meta property="og:url" content="https://calculateur-salaire.ma/bareme-ir-2026" />
+    <meta property="og:title" content="Barème IR 2026 Maroc : tranches, taux et somme à déduire" />
+    <meta property="og:description" content="Les 6 tranches IR 2026, mensuelles et annuelles, avec somme à déduire — et le calcul complet jusqu'au net, ligne à ligne." />
+    <meta property="og:image" content="https://calculateur-salaire.ma/og-bareme-ir-2026-1200x630.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Barème IR 2026 Maroc : tranches, taux et somme à déduire" />
+    <meta name="twitter:description" content="Les 6 tranches IR 2026, mensuelles et annuelles, avec somme à déduire — et le calcul complet jusqu'au net, ligne à ligne." />
+    <meta name="twitter:image" content="https://calculateur-salaire.ma/og-bareme-ir-2026-1200x630.png" />
+<!-- SEO:HEAD:END -->
+<!-- SEO:FAQ-JSONLD:START -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Barème IR 2026 au Maroc (LF 50-25)",
+          "url": "https://calculateur-salaire.ma/bareme-ir-2026",
+          "inLanguage": "fr",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web",
+          "isAccessibleForFree": true,
+          "dateModified": "2026-12-02",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "MAD"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Quel est le barème IR 2026 au Maroc ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Six tranches mensuelles : 0 % jusqu'à 3 333,33 MAD de revenu net imposable (40 000 MAD/an), 10 % de 3 333,34 à 5 000, 20 % de 5 000,01 à 6 666,67, 30 % de 6 666,68 à 8 333,33, 34 % de 8 333,34 à 15 000, puis 37 % au-delà. Chaque tranche porte sa propre somme à déduire (333,33 · 833,33 · 1 500 · 1 833,33 · 2 283,33 MAD)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Comment calculer l’IR à partir du salaire brut en 2026 ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Du brut de base, on déduit les frais professionnels (35 % puis 25 %, plafonnés), la CNSS (4,48 % sur 6 000 MAD maximum), l'AMO (2,26 %) et la CIMR éventuelle : on obtient le SNI. L'IR brut = SNI × taux de la tranche − somme à déduire, puis on retire 50 MAD/mois par personne à charge (plafond 300 MAD). Exemple : 10 000 MAD de brut → SNI 7 005,20 → IR 601,56 → net 9 903,64 MAD."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Qu’est-ce que la somme à déduire du barème IR ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "C'est le montant fixe soustrait au produit SNI × taux pour rendre le barème progressif : sans elle, un revenu de 6 000 MAD serait taxé à 20 % sur la totalité. La somme à déduire correspond à l'impôt déjà calculé sur les tranches inférieures. Exemple : SNI 7 005,20 × 30 % − 1 500 = 601,56 MAD d'IR."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Quels frais professionnels en 2026 ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "35 % du salaire brut imposable annuel jusqu'à 78 000 MAD (soit 6 500 MAD/mois), puis 25 % au-delà, avec un plafond de 35 000 MAD/an (2 916,67 MAD/mois). C'est une déduction fiscale qui réduit le SNI, jamais une retenue prélevée du salaire : le plafond de 2 916,67 MAD/mois s'applique dès environ 11 666,67 MAD de SBI mensuel."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Le barème IR change-t-il en 2027 ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Oui, si le PLF 2027 (projet n° 60-26) est promulgué : exonération portée à 60 000 MAD/an, tranche à 30 % supprimée, frais professionnels à 45 % (plafond 35 000 MAD/an). Le barème 2026 reste en vigueur jusqu'au 31 décembre 2026 ; comparez les deux millésimes dans le comparateur 2027."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+<!-- SEO:FAQ-JSONLD:END -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+<!-- ANCHOR:BEACON:START -->
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "459376a51ea04058a85d25dc9b758bb9"}'></script>
+<!-- ANCHOR:BEACON:END -->
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Barème IR · Maroc · LF 2026</p>
+          <h1>Barème IR 2026 au Maroc : tranches et taux</h1>
+        </div>
+        <div class="masthead-droite">
+          <nav class="seg-nav" aria-label="Choisir le simulateur">
+            <a href="/"><b>Simulateur</b><span>2026</span></a>
+            <a href="/salaire-net-2027"><b>Comparateur</b><span>2027–2031</span></a>
+          </nav>
+          <div class="stamp" aria-hidden="true"><span>IR</span><strong>6 tranches</strong></div>
+        </div>
+      </header>
+
+      <main>
+        <section class="card editorial" aria-labelledby="t-bareme-mensuel">
+          <h2 id="t-bareme-mensuel">Barème IR mensuel 2026 — les 6 tranches</h2>
+          <p>
+            Le barème de l'impôt sur le revenu (IR) 2026, issu de la loi de finances
+            50-25, compte <b>six tranches de 0 % à 37 %</b>. Il s'applique au revenu net
+            imposable (SNI) mensuel ; l'exonération couvre jusqu'à
+            <b>3 333,33 MAD par mois</b>, soit 40 000 MAD par an.
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="t-bareme-mensuel" tabindex="0">
+            <table class="ledger bareme">
+              <thead>
+                <tr><th>Tranche</th><th class="num">Revenu net imposable / mois</th><th class="num">Taux</th><th class="num">Somme à déduire</th></tr>
+              </thead>
+              <tbody>
+<!-- CHIFFRES:MENSUEL:START -->
+                <tr><td>T1</td><td class="num mono">0,00 – 3 333,33</td><td class="num mono">0 %</td><td class="num mono">0,00</td></tr>
+                <tr><td>T2</td><td class="num mono">3 333,34 – 5 000,00</td><td class="num mono">10 %</td><td class="num mono">333,33</td></tr>
+                <tr><td>T3</td><td class="num mono">5 000,01 – 6 666,67</td><td class="num mono">20 %</td><td class="num mono">833,33</td></tr>
+                <tr><td>T4</td><td class="num mono">6 666,68 – 8 333,33</td><td class="num mono">30 %</td><td class="num mono">1 500,00</td></tr>
+                <tr><td>T5</td><td class="num mono">8 333,34 – 15 000,00</td><td class="num mono">34 %</td><td class="num mono">1 833,33</td></tr>
+                <tr><td>T6</td><td class="num mono">15 000,01 et plus</td><td class="num mono">37 %</td><td class="num mono">2 283,33</td></tr>
+<!-- CHIFFRES:MENSUEL:END -->
+              </tbody>
+            </table>
+          </div>
+          <p class="note-fp">
+            Montants en MAD. La « somme à déduire » est le montant fixe retiré du produit
+            SNI × taux : elle rend le barème progressif (chaque tranche n'est taxée qu'à
+            son taux). IR brut = (SNI × taux) − somme à déduire.
+          </p>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-bareme-annuel">
+          <h2 id="t-bareme-annuel">Barème IR annuel 2026</h2>
+          <p>
+            Le barème annuel est la référence légale (CGI, art. 73) ; le barème mensuel
+            s'en déduit en divisant bornes et sommes à déduire par 12. L'exonération
+            s'applique jusqu'à <b>40 000 MAD de revenu net imposable annuel</b>.
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="t-bareme-annuel" tabindex="0">
+            <table class="ledger bareme">
+              <thead>
+                <tr><th>Tranche</th><th class="num">Revenu net imposable / an</th><th class="num">Taux</th><th class="num">Somme à déduire</th></tr>
+              </thead>
+              <tbody>
+<!-- CHIFFRES:ANNUEL:START -->
+                <tr><td>T1</td><td class="num mono">0,00 – 40 000,00</td><td class="num mono">0 %</td><td class="num mono">0,00</td></tr>
+                <tr><td>T2</td><td class="num mono">40 001,00 – 60 000,00</td><td class="num mono">10 %</td><td class="num mono">4 000,00</td></tr>
+                <tr><td>T3</td><td class="num mono">60 001,00 – 80 000,00</td><td class="num mono">20 %</td><td class="num mono">10 000,00</td></tr>
+                <tr><td>T4</td><td class="num mono">80 001,00 – 100 000,00</td><td class="num mono">30 %</td><td class="num mono">18 000,00</td></tr>
+                <tr><td>T5</td><td class="num mono">100 001,00 – 180 000,00</td><td class="num mono">34 %</td><td class="num mono">22 000,00</td></tr>
+                <tr><td>T6</td><td class="num mono">180 001,00 et plus</td><td class="num mono">37 %</td><td class="num mono">27 400,00</td></tr>
+<!-- CHIFFRES:ANNUEL:END -->
+              </tbody>
+            </table>
+          </div>
+          <p class="note-fp">
+            La dernière tranche est une tranche « et plus » : le taux marginal de 37 %
+            s'applique à la fraction du SNI qui dépasse 180 000 MAD par an, pas à la
+            totalité du revenu.
+          </p>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-methode">
+          <h2 id="t-methode">Comment calculer l'IR sur salaire en 2026</h2>
+          <p>
+            L'IR ne se calcule pas directement sur le brut : il faut d'abord construire
+            le <b>SNI</b>, puis appliquer le barème.
+          </p>
+          <ol>
+            <li><b>SBI.</b> Salaire brut de base + prime d'ancienneté éventuelle.</li>
+            <li><b>Frais professionnels.</b> Déduction fiscale de 35 % puis 25 % (voir ci-dessous), plafonnée.</li>
+            <li><b>Cotisations.</b> CNSS 4,48 % sur 6 000 MAD maximum, AMO 2,26 % sans plafond, CIMR si adhérent.</li>
+            <li><b>SNI.</b> SBI − frais professionnels − CNSS − AMO − CIMR.</li>
+            <li><b>IR brut.</b> SNI × taux de la tranche − somme à déduire.</li>
+            <li><b>IR net.</b> IR brut − 50 MAD par mois et par personne à charge (plafond 300 MAD/mois).</li>
+          </ol>
+          <h3>Exemple complet : 10 000 MAD de brut</h3>
+          <div class="table-scroll" role="region" aria-labelledby="t-methode" tabindex="0">
+            <table class="ledger compact">
+              <thead>
+                <tr><th>Ligne</th><th class="num">Montant mensuel</th></tr>
+              </thead>
+              <tbody>
+<!-- CHIFFRES:METHODE:START -->
+                <tr><td>SBI (brut de base + ancienneté)</td><td class="num mono">10 000,00</td></tr>
+                <tr><td>Frais professionnels (25 %, déduction fiscale)</td><td class="num mono">2 500,00</td></tr>
+                <tr><td>CNSS (4,48 %, plafonnée)</td><td class="num mono">−268,80</td></tr>
+                <tr><td>AMO (2,26 %)</td><td class="num mono">−226,00</td></tr>
+                <tr class="strong"><td>SNI (assiette de l'IR)</td><td class="num mono">7 005,20</td></tr>
+                <tr><td>IR brut (30 % × SNI − 1 500,00)</td><td class="num mono">−601,56</td></tr>
+                <tr><td>IR net (0 personne à charge)</td><td class="num mono">−601,56</td></tr>
+                <tr class="net-row"><td>Net à payer</td><td class="num mono">9 903,64</td></tr>
+<!-- CHIFFRES:METHODE:END -->
+              </tbody>
+            </table>
+          </div>
+          <p class="note-fp">
+            Profil courant : panier 500 MAD, transport 500 MAD, AMO activée, sans CIMR,
+            sans personne à charge ni ancienneté. Les frais professionnels sont une
+            déduction fiscale : ils ne sont pas prélevés du salaire, ils réduisent l'IR.
+            Vérifiez votre propre cas dans le <a href="/">simulateur complet</a>.
+          </p>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-fp">
+          <h2 id="t-fp">Frais professionnels 2026 : 35 % puis 25 %</h2>
+          <p>
+            L'administration abat d'office des frais professionnels du SBI. Le taux
+            dépend du SBI annuel : 35 % jusqu'à 78 000 MAD, 25 % au-delà, avec un
+            plafond annuel.
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="t-fp" tabindex="0">
+            <table class="ledger bareme">
+              <thead>
+                <tr><th>SBI annuel</th><th class="num">Taux</th><th class="num">Plafond / an</th><th class="num">Plafond / mois</th></tr>
+              </thead>
+              <tbody>
+<!-- CHIFFRES:FP:START -->
+                <tr><td>Jusqu'à 78 000,00 MAD</td><td class="num mono">35 %</td><td class="num mono">30 000,00</td><td class="num mono">2 500,00</td></tr>
+                <tr><td>Au-delà de 78 000,00 MAD</td><td class="num mono">25 %</td><td class="num mono">35 000,00</td><td class="num mono">2 916,67</td></tr>
+<!-- CHIFFRES:FP:END -->
+              </tbody>
+            </table>
+          </div>
+          <p class="note-fp">
+            Le plafond de 30 000 MAD de la première tranche n'est jamais atteint :
+            35 % × 78 000 = 27 300 MAD. C'est le plafond de 35 000 MAD/an
+            (2 916,67 MAD/mois) qui limite la déduction dès environ 11 666,67 MAD de
+            SBI mensuel.
+          </p>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-exemples">
+          <h2 id="t-exemples">IR et net selon le salaire brut en 2026</h2>
+          <p>
+            Mêmes règles, profil courant (panier 500 + transport 500, AMO, sans CIMR ni
+            personne à charge) — pour situer une offre ou vérifier un bulletin :
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="t-exemples" tabindex="0">
+            <table class="ledger bareme">
+              <thead>
+                <tr><th>Brut de base</th><th class="num">SNI</th><th class="num">IR</th><th class="num">Net / mois</th></tr>
+              </thead>
+              <tbody>
+<!-- CHIFFRES:EXEMPLES:START -->
+                <tr><td>3 422,72 (SMIG)</td><td class="num mono">1 994,08</td><td class="num mono">0,00</td><td class="num mono">4 192,03</td></tr>
+                <tr><td>5 000,00</td><td class="num mono">2 913,00</td><td class="num mono">0,00</td><td class="num mono">5 663,00</td></tr>
+                <tr><td>6 000,00</td><td class="num mono">3 495,60</td><td class="num mono">16,23</td><td class="num mono">6 579,37</td></tr>
+                <tr><td>8 000,00</td><td class="num mono">5 550,40</td><td class="num mono">276,75</td><td class="num mono">8 273,65</td></tr>
+                <tr class="strong"><td>10 000,00</td><td class="num mono">7 005,20</td><td class="num mono">601,56</td><td class="num mono">9 903,64</td></tr>
+                <tr><td>15 000,00</td><td class="num mono">11 475,53</td><td class="num mono">2 068,35</td><td class="num mono">13 323,85</td></tr>
+                <tr><td>20 000,00</td><td class="num mono">16 362,53</td><td class="num mono">3 770,81</td><td class="num mono">16 508,39</td></tr>
+<!-- CHIFFRES:EXEMPLES:END -->
+              </tbody>
+            </table>
+          </div>
+          <p class="note-fp">
+            Le SNI dépend du brut, des frais professionnels et des cotisations : deux
+            salaires bruts proches peuvent donc changer de tranche. Le net inclut le
+            panier et le transport, non imposables.
+          </p>
+          <p class="note-fp">
+            Un net rond visé ? <a href="/salaire-net-8000">Salaire net 8 000 MAD : quel brut ?</a>
+            · <a href="/salaire-net-10000">Salaire net 10 000 MAD : quel brut ?</a>
+          </p>
+        </section>
+
+<!-- CHIFFRES:BANDEAU-2027:START -->
+        <a class="bandeau" href="/salaire-net-2027">
+          <span class="badge-nouveau">PLF 2027</span>
+          <span class="bandeau-texte"><b>Et en 2027 ?</b><small>Brut 10 000 → net 9 903,64 en 2026, 10 346,35 en 2027 (+442,71/mois · +5 312,52/an)</small></span>
+          <span class="bandeau-cta">Comparer<span class="bandeau-fleche" aria-hidden="true">→</span></span>
+        </a>
+<!-- CHIFFRES:BANDEAU-2027:END -->
+
+        <a class="bandeau" href="/">
+          <span class="badge-nouveau">Simulateur</span>
+          <span class="bandeau-texte"><b>Calculez votre IR et votre net</b><small>Brut, ancienneté, CIMR, personnes à charge : le simulateur déroule tout le calcul.</small></span>
+          <span class="bandeau-cta">Calculer<span class="bandeau-fleche" aria-hidden="true">→</span></span>
+        </a>
+
+        <section class="card faq" aria-labelledby="t-faq">
+          <h2 id="t-faq">Questions fréquentes — barème IR 2026</h2>
+<!-- SEO:FAQ-BODY:START -->
+      <div class="qa">
+        <h3>Quel est le barème IR 2026 au Maroc ?</h3>
+        <p>Six tranches mensuelles : 0 % jusqu'à 3 333,33 MAD de revenu net imposable (40 000 MAD/an), 10 % de 3 333,34 à 5 000, 20 % de 5 000,01 à 6 666,67, 30 % de 6 666,68 à 8 333,33, 34 % de 8 333,34 à 15 000, puis 37 % au-delà. Chaque tranche porte sa propre somme à déduire (333,33 · 833,33 · 1 500 · 1 833,33 · 2 283,33 MAD).</p>
+      </div>
+      <div class="qa">
+        <h3>Comment calculer l’IR à partir du salaire brut en 2026 ?</h3>
+        <p>Du brut de base, on déduit les frais professionnels (35 % puis 25 %, plafonnés), la CNSS (4,48 % sur 6 000 MAD maximum), l'AMO (2,26 %) et la CIMR éventuelle : on obtient le SNI. L'IR brut = SNI × taux de la tranche − somme à déduire, puis on retire 50 MAD/mois par personne à charge (plafond 300 MAD). Exemple : 10 000 MAD de brut → SNI 7 005,20 → IR 601,56 → net 9 903,64 MAD.</p>
+      </div>
+      <div class="qa">
+        <h3>Qu’est-ce que la somme à déduire du barème IR ?</h3>
+        <p>C'est le montant fixe soustrait au produit SNI × taux pour rendre le barème progressif : sans elle, un revenu de 6 000 MAD serait taxé à 20 % sur la totalité. La somme à déduire correspond à l'impôt déjà calculé sur les tranches inférieures. Exemple : SNI 7 005,20 × 30 % − 1 500 = 601,56 MAD d'IR.</p>
+      </div>
+      <div class="qa">
+        <h3>Quels frais professionnels en 2026 ?</h3>
+        <p>35 % du salaire brut imposable annuel jusqu'à 78 000 MAD (soit 6 500 MAD/mois), puis 25 % au-delà, avec un plafond de 35 000 MAD/an (2 916,67 MAD/mois). C'est une déduction fiscale qui réduit le SNI, jamais une retenue prélevée du salaire : le plafond de 2 916,67 MAD/mois s'applique dès environ 11 666,67 MAD de SBI mensuel.</p>
+      </div>
+      <div class="qa">
+        <h3>Le barème IR change-t-il en 2027 ?</h3>
+        <p>Oui, si le PLF 2027 (projet n° 60-26) est promulgué : exonération portée à 60 000 MAD/an, tranche à 30 % supprimée, frais professionnels à 45 % (plafond 35 000 MAD/an). Le barème 2026 reste en vigueur jusqu'au 31 décembre 2026 ; comparez les deux millésimes dans le comparateur 2027.</p>
+      </div>
+<!-- SEO:FAQ-BODY:END -->
+        </section>
+
+        <footer class="foot">
+<!-- SEO:FOOTER:START -->
+        <span><a href="/">← Simulateur 2026</a> · <a href="/salaire-net-2027">Comparateur PLF 2027</a></span>
+        <span>Textes : <a href="https://www.tax.gov.ma" target="_blank" rel="noopener noreferrer">CGI/DGI</a> · LF 50-25 · CGI art. 73 · NC DGI 737</span>
+        <span>Portails : <a href="https://www.cnss.ma" target="_blank" rel="noopener noreferrer">CNSS</a> · <a href="https://damancom.ma" target="_blank" rel="noopener noreferrer">DamanCom</a> · <a href="https://www.cimr.ma" target="_blank" rel="noopener noreferrer">CIMR</a></span>
+        <span>Barèmes vérifiés le 02/12/2026</span>
+<!-- SEO:FOOTER:END -->
+        </footer>
+      </main>
+    </div>
+    <script type="module" src="/src/baremeIr2026.ts"></script>
+  </body>
+</html>
