@@ -12,6 +12,7 @@ for (const [url, nom] of [
   [new URL('salaire-net-8000', PREVIEW_URL).href, '8000'],
   [new URL('salaire-net-10000', PREVIEW_URL).href, '10000'],
   [new URL('bareme-ir-2026', PREVIEW_URL).href, 'bareme'],
+  [new URL('bareme-ir-2027', PREVIEW_URL).href, 'bareme2027'],
 ]) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(250);

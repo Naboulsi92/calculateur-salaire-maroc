@@ -14,16 +14,20 @@ import {
   FAQ_8000,
   FAQ_10000,
   FAQ_BAREME_2026,
+  FAQ_BAREME_2027,
   FOOT_8000,
   FOOT_10000,
   FOOT_BAREME_2026,
+  FOOT_BAREME_2027,
   LIEN_BAREME_2026,
+  LIEN_BAREME_2027,
   LIEN_COMPARATEUR,
   LIEN_SNE8000,
   LIEN_SNE10000,
   PAGE_8000,
   PAGE_10000,
   PAGE_BAREME_2026,
+  PAGE_BAREME_2027,
   PAGE_COMPARATEUR,
   PAGE_HOME,
   PORTAILS,
@@ -31,6 +35,7 @@ import {
   SITE_URL,
 } from '../scripts/site.mjs';
 import { calcMensuel, lignesPaie } from '../src/calcul';
+import { BAREMES } from '../src/baremes';
 
 const RACINE_APP = join(import.meta.dirname, '..');
 
@@ -43,6 +48,7 @@ describe('JSON-LD servi — parsable par les moteurs (audit production)', () => 
     ['salaire-net-8000.html', PAGE_8000],
     ['salaire-net-10000.html', PAGE_10000],
     ['bareme-ir-2026.html', PAGE_BAREME_2026],
+    ['bareme-ir-2027.html', PAGE_BAREME_2027],
   ] as const) {
     it(`${nom} : graphe WebApplication + FAQPage (${page.faq.length} questions)`, () => {
       const html = readFileSync(join(RACINE_APP, nom), 'utf8');
@@ -237,13 +243,14 @@ describe('F6 8000 — page « Bulletin renforcé » (ticket 09, build 1/7)', () 
     expect(page).toContain('href="/"');
   });
 
-  it('sitemap + robots régénérés : 5 URL, lastmod = DATE_MAJ courant', () => {
+  it('sitemap + robots régénérés : 6 URL, lastmod = DATE_MAJ courant', () => {
     const sitemap = readFileSync(join(RACINE_APP, 'public', 'sitemap.xml'), 'utf8');
     expect(sitemap).toContain(`<lastmod>${DATE_MAJ}</lastmod>`);
     for (const loc of [
       `${SITE_URL}/`,
       `${SITE_URL}/${PAGE_COMPARATEUR.chemin}`,
       `${SITE_URL}/${PAGE_BAREME_2026.chemin}`,
+      `${SITE_URL}/${PAGE_BAREME_2027.chemin}`,
       `${SITE_URL}/${PAGE_8000.chemin}`,
       `${SITE_URL}/${PAGE_10000.chemin}`,
     ]) {
@@ -366,13 +373,14 @@ describe('F6 10000 — page « Bulletin renforcé » (ticket 10, build 2/7)', ()
     expect(page).toContain('href="/salaire-net-8000"');
   });
 
-  it('sitemap + robots régénérés : 5 URL, lastmod = DATE_MAJ courant', () => {
+  it('sitemap + robots régénérés : 6 URL, lastmod = DATE_MAJ courant', () => {
     const sitemap = readFileSync(join(RACINE_APP, 'public', 'sitemap.xml'), 'utf8');
     expect(sitemap).toContain(`<lastmod>${DATE_MAJ}</lastmod>`);
     for (const loc of [
       `${SITE_URL}/`,
       `${SITE_URL}/${PAGE_COMPARATEUR.chemin}`,
       `${SITE_URL}/${PAGE_BAREME_2026.chemin}`,
+      `${SITE_URL}/${PAGE_BAREME_2027.chemin}`,
       `${SITE_URL}/${PAGE_8000.chemin}`,
       `${SITE_URL}/${PAGE_10000.chemin}`,
     ]) {
@@ -501,14 +509,15 @@ describe('F2 2026 — page « Barème IR 2026 » (ticket 12, build 3/7)', () => 
     expect(page).toContain('href="/salaire-net-2027"');
   });
 
-  it('sitemap + robots régénérés : 5 URL exactement, lastmod = DATE_MAJ courant', () => {
+  it('sitemap + robots régénérés : 6 URL exactement, lastmod = DATE_MAJ courant', () => {
     const sitemap = readFileSync(join(RACINE_APP, 'public', 'sitemap.xml'), 'utf8');
     expect(sitemap).toContain(`<lastmod>${DATE_MAJ}</lastmod>`);
-    expect(sitemap.match(/<loc>/g)).toHaveLength(5);
+    expect(sitemap.match(/<loc>/g)).toHaveLength(6);
     for (const loc of [
       `${SITE_URL}/`,
       `${SITE_URL}/${PAGE_COMPARATEUR.chemin}`,
       `${SITE_URL}/${PAGE_BAREME_2026.chemin}`,
+      `${SITE_URL}/${PAGE_BAREME_2027.chemin}`,
       `${SITE_URL}/${PAGE_8000.chemin}`,
       `${SITE_URL}/${PAGE_10000.chemin}`,
     ]) {
@@ -523,6 +532,133 @@ describe('F2 2026 — page « Barème IR 2026 » (ticket 12, build 3/7)', () => 
     expect(FOOT_BAREME_2026.textes.label).toBe('CGI/DGI');
     expect(FOOT_BAREME_2026.maillage.some((l) => l.href === '/salaire-net-2027')).toBe(true);
     expect(FOOT_BAREME_2026.maillage.some((l) => l.href === '/')).toBe(true);
+  });
+});
+
+describe('F2 2027 — page « Barème IR 2027 » (ticket 13, build 4/7)', () => {
+  const PAGE = 'bareme-ir-2027.html';
+
+  it('chemin public sans extension, titre mot-clé ≤ 59 car, OG image dédiée', () => {
+    expect(PAGE_BAREME_2027.chemin).toBe('bareme-ir-2027');
+    expect(PAGE_BAREME_2027.fichier).toBe(PAGE);
+    expect(PAGE_BAREME_2027.titre).toContain('Barème IR 2027');
+    expect(PAGE_BAREME_2027.titre).toContain('Maroc');
+    expect(PAGE_BAREME_2027.titre.length).toBeLessThanOrEqual(59);
+    expect(PAGE_BAREME_2027.description.length).toBeGreaterThanOrEqual(50);
+    expect(PAGE_BAREME_2027.ogImage).toBe('og-bareme-ir-2027-1200x630.png');
+    expect(
+      new Set([
+        PAGE_HOME.ogImage,
+        PAGE_COMPARATEUR.ogImage,
+        PAGE_8000.ogImage,
+        PAGE_10000.ogImage,
+        PAGE_BAREME_2026.ogImage,
+        PAGE_BAREME_2027.ogImage,
+      ]).size,
+    ).toBe(6);
+    expect(PAGE_BAREME_2027.nomApp).toContain('Barème IR 2027');
+  });
+
+  it('statut projet verrouillé : registre 2027 + bandeau daté (PLF non voté)', () => {
+    expect(BAREMES[2027].statut).toBe('projet');
+    const html = readFileSync(join(RACINE_APP, PAGE), 'utf8');
+    expect(html).toContain(BANDEAU_PROJET.titre);
+    expect(html).toContain(dateFr(DATE_MAJ));
+    expect(html).toContain('Bulletin officiel');
+  });
+
+  it('FAQ F2 2027 : 5 Q/R substantielles (double source body + JSON-LD)', () => {
+    expect(FAQ_BAREME_2027).toBe(PAGE_BAREME_2027.faq); // même tableau : body et graphe ne peuvent diverger
+    expect(PAGE_BAREME_2027.faq.length).toBeGreaterThanOrEqual(5);
+    for (const { q, a } of PAGE_BAREME_2027.faq) {
+      expect(q.length).toBeGreaterThan(10);
+      expect(a.length).toBeGreaterThan(80); // anti one-liner (même plancher que les autres pages)
+    }
+  });
+
+  it('lexique (CONTEXT.md) : « brut de base » + T1–T5, jamais « palier » ni « retenue fiscale »', () => {
+    const tout = [
+      PAGE_BAREME_2027.titre,
+      PAGE_BAREME_2027.description,
+      PAGE_BAREME_2027.ogDescription,
+      ...FAQ_BAREME_2027.map(({ q, a }) => `${q} ${a}`),
+    ].join(' ');
+    expect(tout).toContain('brut de base');
+    expect(tout).not.toMatch(/palier/i);
+    const html = readFileSync(join(RACINE_APP, PAGE), 'utf8');
+    expect(html).toMatch(/>T1</);
+    expect(html).toMatch(/>T5</);
+    expect(html).not.toMatch(/>T6</); // 2027 = 5 tranches, la tranche 30 % a disparu
+    expect(html).not.toMatch(/palier/i);
+    expect(html).toContain('déduction fiscale');
+    expect(html).not.toContain('retenue fiscale');
+  });
+
+  it('régions CHIFFRES constituées : 7 régions stampées, page sans JS (aucun data-n)', () => {
+    const html = readFileSync(join(RACINE_APP, PAGE), 'utf8');
+    for (const reg of [
+      'MENSUEL',
+      'ANNUEL',
+      'CHANGEMENTS',
+      'METHODE',
+      'FP',
+      'EXEMPLES',
+      'BANDEAU-COMPARATEUR',
+    ]) {
+      expect(html).toContain(`CHIFFRES:${reg}:START`);
+    }
+    expect(html.match(/data-n="/g)).toBeNull(); // page éditoriale : zéro count-up
+  });
+
+  it('oracles moteur présents dans le HTML stampé (anti-drift au centime)', () => {
+    const html = readFileSync(join(RACINE_APP, PAGE), 'utf8');
+    // Chaîne 10 000 du build 4/7 (02/12/2026) + taux FP et plafond.
+    for (const token of ['6 588,53', '158,85', '10 346,35', '442,71', '2 916,67', '45 %']) {
+      expect(html).toContain(token);
+    }
+    // 5 tranches : la borne « et plus » est 180 001, la tranche 30 % n'existe plus.
+    expect(html.replace(/\u202f/g, ' ')).toContain('180 001,00 et plus');
+    expect(html).toContain('supprimée');
+  });
+
+  it('maillage entrant (ADR §4) : home + comparateur + barème 2026 + guides 8000/10000', () => {
+    expect(LIEN_BAREME_2027.href).toBe(`/${PAGE_BAREME_2027.chemin}`);
+    expect(LIEN_BAREME_2027.label).toContain('Barème IR 2027');
+    for (const [nom, fichier] of [
+      ['home', 'index.html'],
+      ['comparateur', 'salaire-net-2027.html'],
+      ['barème 2026', 'bareme-ir-2026.html'],
+      ['guide 8000', 'salaire-net-8000.html'],
+      ['guide 10000', 'salaire-net-10000.html'],
+    ] as const) {
+      const html = readFileSync(join(RACINE_APP, fichier), 'utf8');
+      expect(html, `${nom} doit lier ${LIEN_BAREME_2027.href}`).toContain(
+        `href="${LIEN_BAREME_2027.href}"`,
+      );
+    }
+    // Sortants : simulateur, comparateur, barème 2026 (en vigueur) et guides.
+    const page = readFileSync(join(RACINE_APP, PAGE), 'utf8');
+    for (const href of ['/', '/salaire-net-2027', '/bareme-ir-2026', '/salaire-net-8000', '/salaire-net-10000']) {
+      expect(page).toContain(`href="${href}"`);
+    }
+  });
+
+  it('sitemap : 6 URL, barème 2027 en priority 0.8 après le barème 2026', () => {
+    const sitemap = readFileSync(join(RACINE_APP, 'public', 'sitemap.xml'), 'utf8');
+    expect(sitemap.match(/<loc>/g)).toHaveLength(6);
+    const bloc2027 = new RegExp(
+      `<loc>${SITE_URL.replace(/\./g, '\\.')}/${PAGE_BAREME_2027.chemin}</loc>\\s*` +
+        `<lastmod>${DATE_MAJ}</lastmod>\\s*<changefreq>monthly</changefreq>\\s*<priority>0.8</priority>`,
+    );
+    expect(sitemap).toMatch(bloc2027);
+  });
+
+  it('footer F2 2027 : date de vérification datée + maillage outils/textes', () => {
+    expect(FOOT_BAREME_2027.dateVerification).toBe('02/12/2026');
+    expect(FOOT_BAREME_2027.textes.label).toBe('CGI/DGI');
+    expect(FOOT_BAREME_2027.maillage.some((l) => l.href === '/salaire-net-2027')).toBe(true);
+    expect(FOOT_BAREME_2027.maillage.some((l) => l.href === '/')).toBe(true);
+    expect(FOOT_BAREME_2027.maillage.some((l) => l.href === '/bareme-ir-2026')).toBe(true);
   });
 });
 

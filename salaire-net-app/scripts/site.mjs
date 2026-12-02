@@ -305,6 +305,74 @@ export const LIEN_BAREME_2026 = {
   label: 'Barème IR 2026 : tranches et somme à déduire',
 };
 
+// ---------------------------------------------------------------------------
+// Build 4/7 — page F2 « Barème IR 2027 » (PLF n° 60-26, statut projet).
+// Chiffres = registre BAREMES[2027] + oracles moteur (02/12/2026), re-vérifiés
+// ≤ 0,02 MAD par scripts/chiffres-bareme-2027.mjs à chaque build ; FAQ wording
+// lexiqué (CONTEXT.md : SBI, SNI, T1–T5, FP = déduction fiscale).
+// Garde-fou : le script exige statut 'projet' — à la promulgation, suivre la
+// checklist « Bascule vote / BO » du README avant de re-stamper.
+// ---------------------------------------------------------------------------
+
+/** FAQ dédiée F2 2027 : visible (.qa) ET graphe FAQPage — même source. */
+export const FAQ_BAREME_2027 = [
+  {
+    q: 'Quel est le barème IR 2027 au Maroc ?',
+    a: "Cinq tranches mensuelles : 0 % jusqu'à 5 000,00 MAD de revenu net imposable (60 000 MAD par an), 10 % de 5 000,01 à 6 666,67 (somme à déduire 500,00), 20 % de 6 666,68 à 8 333,33 (1 166,67), 34 % de 8 333,34 à 15 000,00 (2 333,33), puis 37 % au-delà (2 783,33). Le barème annuel correspondant exonère jusqu'à 60 000 MAD, puis taxe 60 001–80 000 à 10 %, 80 001–100 000 à 20 %, 100 001–180 000 à 34 % et le surplus à 37 %.",
+  },
+  {
+    q: 'Le barème IR 2027 est-il déjà en vigueur ?',
+    a: "Non. Le barème 2027 provient du projet de loi de finances n° 60-26, déposé au Parlement le 20/10/2026. Le vote est attendu d'ici mi-décembre 2026 et la publication au Bulletin officiel fin décembre : les montants de cette page restent indicatifs jusqu'à la promulgation. Le barème 2026 (LF 50-25) s'applique jusqu'au 31 décembre 2026.",
+  },
+  {
+    q: 'Quels frais professionnels en 2027 ?',
+    a: "Le PLF 2027 remplace les 35 % puis 25 % par un taux unique de 45 %, avec le même plafond de 35 000 MAD par an (2 916,67 MAD par mois). Ce plafond est atteint dès 77 777,78 MAD de SBI annuel, soit 6 481,48 MAD par mois : au-delà, la déduction fiscale n'augmente plus. Elle réduit le SNI, elle n'est jamais prélevée du salaire.",
+  },
+  {
+    q: 'Combien gagne-t-on en 2027 par rapport à 2026 ?',
+    a: "À 10 000 MAD de brut de base (profil courant : panier 500, transport 500, AMO, sans CIMR ni personne à charge), le SNI 2027 ressort à 6 588,53 MAD et le net à 10 346,35 MAD contre 9 903,64 MAD en 2026, soit +442,71 MAD par mois et +5 312,52 MAD par an. L'IR 2027 tombe à 158,85 MAD (tranche T2 à 10 %) contre 601,56 MAD en 2026. Le gain atteint 500,00 MAD par mois dès 12 000 MAD de brut, le plafond des frais professionnels limitant l'avantage au-delà.",
+  },
+  {
+    q: 'Le barème IR change-t-il encore après 2027 ?',
+    a: "Oui : le PLF trace une baisse progressive jusqu'en 2031, avec un barème définitif à quatre tranches. Le comparateur 2027–2031 permet de sélectionner chaque millésime et de mesurer l'écart de net, ligne à ligne. Ces barèmes restent des projections tant que les lois de finances correspondantes ne sont pas publiées.",
+  },
+];
+
+export const PAGE_BAREME_2027 = {
+  fichier: 'bareme-ir-2027.html',
+  chemin: 'bareme-ir-2027',
+  titre: `Barème IR ${ANNEE_CIBLE} Maroc : tranches et taux (PLF)`,
+  description: `Le barème IR ${ANNEE_CIBLE} au Maroc (PLF n° 60-26, projet) : les 5 tranches mensuelles et annuelles, taux, somme à déduire, frais professionnels 45 % et exemples calculés au centime.`,
+  ogDescription: `Les 5 tranches IR ${ANNEE_CIBLE} du PLF, mensuelles et annuelles, avec somme à déduire — et le calcul complet jusqu'au net, ligne à ligne.`,
+  ogImage: 'og-bareme-ir-2027-1200x630.png',
+  nomApp: `Barème IR ${ANNEE_CIBLE} au Maroc (PLF 60-26)`,
+  faq: FAQ_BAREME_2027,
+};
+
+/** Pied de page F2 2027 : maillage outils + barème 2026 (millésime en
+ *  vigueur) + textes du PLF. La date est celle de la vérification humaine des
+ *  oracles (02/12/2026) ; le build re-vérifie automatiquement à chaque run. */
+export const FOOT_BAREME_2027 = {
+  maillage: [
+    { href: '/', label: '← Simulateur 2026' },
+    { href: '/salaire-net-2027', label: 'Comparateur PLF 2027' },
+    { href: '/bareme-ir-2026', label: 'Barème IR 2026' },
+  ],
+  textes: {
+    url: 'https://www.tax.gov.ma',
+    label: 'CGI/DGI',
+    refs: 'PLF 2027 (projet n° 60-26) · art. 73-I · art. 59-I CGI',
+  },
+  dateVerification: '02/12/2026',
+};
+
+/** Maillage entrant F2 2027 (ADR §4) : home, comparateur, barème 2026 et
+ *  guides F6 ; href verrouillé par site.test, ancres en prose des pages. */
+export const LIEN_BAREME_2027 = {
+  href: `/${PAGE_BAREME_2027.chemin}`,
+  label: 'Barème IR 2027 (PLF) : tranches et taux',
+};
+
 /** Métadonnées de la page principale (simulateur, millésime ANNEE). */
 export const PAGE_HOME = {
   slug: '',

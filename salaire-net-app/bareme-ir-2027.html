@@ -1,0 +1,384 @@
+<!doctype html>
+<!-- Build 4/7 — vague pages FR (ADR 0001). Page statique : barème IR 2027
+     (PLF n° 60-26, projet non voté), 5 tranches mensuelles + annuelles, frais
+     professionnels 45 % et exemples. Chiffres stampés au build par
+     scripts/chiffres-bareme-2027.mjs (moteur, oracles bloquants), SEO stampé
+     par scripts/seo.mjs depuis scripts/site.mjs. Gabarit : /bareme-ir-2026. -->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- SEO:HEAD:START -->
+    <title>Barème IR 2027 Maroc : tranches et taux (PLF)</title>
+    <meta name="description" content="Le barème IR 2027 au Maroc (PLF n° 60-26, projet) : les 5 tranches mensuelles et annuelles, taux, somme à déduire, frais professionnels 45 % et exemples calculés au centime." />
+    <!-- Domaine : source unique scripts/site.mjs (commande npm run seo) -->
+    <link rel="canonical" href="https://calculateur-salaire.ma/bareme-ir-2027" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#0e6b4a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_MA" />
+    <meta property="og:url" content="https://calculateur-salaire.ma/bareme-ir-2027" />
+    <meta property="og:title" content="Barème IR 2027 Maroc : tranches et taux (PLF)" />
+    <meta property="og:description" content="Les 5 tranches IR 2027 du PLF, mensuelles et annuelles, avec somme à déduire — et le calcul complet jusqu'au net, ligne à ligne." />
+    <meta property="og:image" content="https://calculateur-salaire.ma/og-bareme-ir-2027-1200x630.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Barème IR 2027 Maroc : tranches et taux (PLF)" />
+    <meta name="twitter:description" content="Les 5 tranches IR 2027 du PLF, mensuelles et annuelles, avec somme à déduire — et le calcul complet jusqu'au net, ligne à ligne." />
+    <meta name="twitter:image" content="https://calculateur-salaire.ma/og-bareme-ir-2027-1200x630.png" />
+<!-- SEO:HEAD:END -->
+<!-- SEO:FAQ-JSONLD:START -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Barème IR 2027 au Maroc (PLF 60-26)",
+          "url": "https://calculateur-salaire.ma/bareme-ir-2027",
+          "inLanguage": "fr",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web",
+          "isAccessibleForFree": true,
+          "dateModified": "2026-12-02",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "MAD"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Quel est le barème IR 2027 au Maroc ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Cinq tranches mensuelles : 0 % jusqu'à 5 000,00 MAD de revenu net imposable (60 000 MAD par an), 10 % de 5 000,01 à 6 666,67 (somme à déduire 500,00), 20 % de 6 666,68 à 8 333,33 (1 166,67), 34 % de 8 333,34 à 15 000,00 (2 333,33), puis 37 % au-delà (2 783,33). Le barème annuel correspondant exonère jusqu'à 60 000 MAD, puis taxe 60 001–80 000 à 10 %, 80 001–100 000 à 20 %, 100 001–180 000 à 34 % et le surplus à 37 %."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Le barème IR 2027 est-il déjà en vigueur ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Non. Le barème 2027 provient du projet de loi de finances n° 60-26, déposé au Parlement le 20/10/2026. Le vote est attendu d'ici mi-décembre 2026 et la publication au Bulletin officiel fin décembre : les montants de cette page restent indicatifs jusqu'à la promulgation. Le barème 2026 (LF 50-25) s'applique jusqu'au 31 décembre 2026."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Quels frais professionnels en 2027 ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Le PLF 2027 remplace les 35 % puis 25 % par un taux unique de 45 %, avec le même plafond de 35 000 MAD par an (2 916,67 MAD par mois). Ce plafond est atteint dès 77 777,78 MAD de SBI annuel, soit 6 481,48 MAD par mois : au-delà, la déduction fiscale n'augmente plus. Elle réduit le SNI, elle n'est jamais prélevée du salaire."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Combien gagne-t-on en 2027 par rapport à 2026 ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "À 10 000 MAD de brut de base (profil courant : panier 500, transport 500, AMO, sans CIMR ni personne à charge), le SNI 2027 ressort à 6 588,53 MAD et le net à 10 346,35 MAD contre 9 903,64 MAD en 2026, soit +442,71 MAD par mois et +5 312,52 MAD par an. L'IR 2027 tombe à 158,85 MAD (tranche T2 à 10 %) contre 601,56 MAD en 2026. Le gain atteint 500,00 MAD par mois dès 12 000 MAD de brut, le plafond des frais professionnels limitant l'avantage au-delà."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Le barème IR change-t-il encore après 2027 ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Oui : le PLF trace une baisse progressive jusqu'en 2031, avec un barème définitif à quatre tranches. Le comparateur 2027–2031 permet de sélectionner chaque millésime et de mesurer l'écart de net, ligne à ligne. Ces barèmes restent des projections tant que les lois de finances correspondantes ne sont pas publiées."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+<!-- SEO:FAQ-JSONLD:END -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+<!-- ANCHOR:BEACON:START -->
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "459376a51ea04058a85d25dc9b758bb9"}'></script>
+<!-- ANCHOR:BEACON:END -->
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Barème IR · Maroc · PLF 2027 (projet)</p>
+          <h1>Barème IR 2027 au Maroc : tranches et taux</h1>
+        </div>
+        <div class="masthead-droite">
+          <nav class="seg-nav" aria-label="Choisir le simulateur">
+            <a href="/"><b>Simulateur</b><span>2026</span></a>
+            <a href="/salaire-net-2027"><b>Comparateur</b><span>2027–2031</span></a>
+          </nav>
+          <div class="stamp" aria-hidden="true"><span>PLF</span><strong>5 tranches</strong></div>
+        </div>
+      </header>
+
+      <p class="banner-projet" role="note">
+<!-- SEO:PROJET:START -->
+        ⚠️ <b>Projet de loi non voté au 02/12/2026</b> — vote attendu d'ici mi-décembre 2026, publication au Bulletin officiel fin décembre. Barèmes du PLF (art. 247-XXXXVII &amp; 59-I CGI) : indicatifs, susceptibles d'amendements.
+<!-- SEO:PROJET:END -->
+      </p>
+
+      <main>
+        <section class="card editorial" aria-labelledby="t-bareme-mensuel">
+          <h2 id="t-bareme-mensuel">Barème IR mensuel 2027 — les 5 tranches</h2>
+          <p>
+            Le barème de l'impôt sur le revenu (IR) 2027, issu du projet de loi de
+            finances n° 60-26, compte <b>cinq tranches</b>, de 0 % au taux marginal de
+            37 %. Il s'applique au revenu net imposable (SNI) mensuel ; la première
+            tranche est exonérée jusqu'à <b>5 000,00 MAD par mois</b>, soit 60 000 MAD
+            par an.
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="t-bareme-mensuel" tabindex="0">
+            <table class="ledger bareme">
+              <thead>
+                <tr><th>Tranche</th><th class="num">Revenu net imposable / mois</th><th class="num">Taux</th><th class="num">Somme à déduire</th></tr>
+              </thead>
+              <tbody>
+<!-- CHIFFRES:MENSUEL:START -->
+                <tr><td>T1</td><td class="num mono">0,00 – 5 000,00</td><td class="num mono">0 %</td><td class="num mono">0,00</td></tr>
+                <tr><td>T2</td><td class="num mono">5 000,01 – 6 666,67</td><td class="num mono">10 %</td><td class="num mono">500,00</td></tr>
+                <tr><td>T3</td><td class="num mono">6 666,68 – 8 333,33</td><td class="num mono">20 %</td><td class="num mono">1 166,67</td></tr>
+                <tr><td>T4</td><td class="num mono">8 333,34 – 15 000,00</td><td class="num mono">34 %</td><td class="num mono">2 333,33</td></tr>
+                <tr><td>T5</td><td class="num mono">15 000,01 et plus</td><td class="num mono">37 %</td><td class="num mono">2 783,33</td></tr>
+<!-- CHIFFRES:MENSUEL:END -->
+              </tbody>
+            </table>
+          </div>
+          <p class="note-fp">
+            Montants en MAD. La « somme à déduire » est le montant fixe retiré du produit
+            SNI × taux : elle rend le barème progressif (chaque tranche n'est taxée qu'à
+            son taux). IR brut = (SNI × taux) − somme à déduire.
+          </p>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-bareme-annuel">
+          <h2 id="t-bareme-annuel">Barème IR annuel 2027</h2>
+          <p>
+            Le barème annuel est la référence légale (CGI, art. 73-I) ; le barème mensuel
+            s'en déduit en divisant bornes et sommes à déduire par 12. L'exonération
+            s'applique jusqu'à <b>60 000 MAD de revenu net imposable annuel</b>.
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="t-bareme-annuel" tabindex="0">
+            <table class="ledger bareme">
+              <thead>
+                <tr><th>Tranche</th><th class="num">Revenu net imposable / an</th><th class="num">Taux</th><th class="num">Somme à déduire</th></tr>
+              </thead>
+              <tbody>
+<!-- CHIFFRES:ANNUEL:START -->
+                <tr><td>T1</td><td class="num mono">0,00 – 60 000,00</td><td class="num mono">0 %</td><td class="num mono">0,00</td></tr>
+                <tr><td>T2</td><td class="num mono">60 001,00 – 80 000,00</td><td class="num mono">10 %</td><td class="num mono">6 000,00</td></tr>
+                <tr><td>T3</td><td class="num mono">80 001,00 – 100 000,00</td><td class="num mono">20 %</td><td class="num mono">14 000,00</td></tr>
+                <tr><td>T4</td><td class="num mono">100 001,00 – 180 000,00</td><td class="num mono">34 %</td><td class="num mono">28 000,00</td></tr>
+                <tr><td>T5</td><td class="num mono">180 001,00 et plus</td><td class="num mono">37 %</td><td class="num mono">33 400,00</td></tr>
+<!-- CHIFFRES:ANNUEL:END -->
+              </tbody>
+            </table>
+          </div>
+          <p class="note-fp">
+            La dernière tranche est une tranche « et plus » : le taux marginal de 37 %
+            s'applique à la fraction du SNI qui dépasse 180 000 MAD par an, pas à la
+            totalité du revenu.
+          </p>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-changements">
+          <h2 id="t-changements">Ce qui change au 1er janvier 2027</h2>
+          <p>
+            Le PLF 2027 relève l'exonération, décale les tranches 10 % et 20 %, supprime
+            la tranche à 30 % et remplace les frais professionnels 35 %/25 % par un taux
+            unique de 45 %. Les tranches 34 % et 37 % restent inchangées.
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="t-changements" tabindex="0">
+            <table class="ledger bareme compare">
+              <thead>
+                <tr><th>Élément</th><th class="num">2026 (en vigueur)</th><th class="num">2027 (PLF)</th></tr>
+              </thead>
+              <tbody>
+<!-- CHIFFRES:CHANGEMENTS:START -->
+                <tr><td>Exonération annuelle</td><td class="num mono">0 – 40 000</td><td class="num mono">0 – 60 000</td></tr>
+                <tr><td>Tranche 10 % (annuelle)</td><td class="num mono">40 001 – 60 000</td><td class="num mono">60 001 – 80 000</td></tr>
+                <tr><td>Tranche 20 % (annuelle)</td><td class="num mono">60 001 – 80 000</td><td class="num mono">80 001 – 100 000</td></tr>
+                <tr><td>Tranche 30 % (annuelle)</td><td class="num mono">80 001 – 100 000</td><td class="num mono">supprimée</td></tr>
+                <tr><td>Tranche 34 % (annuelle)</td><td class="num mono">100 001 – 180 000</td><td class="num mono">100 001 – 180 000</td></tr>
+                <tr><td>Tranche 37 % (annuelle)</td><td class="num mono">180 001 et plus</td><td class="num mono">180 001 et plus</td></tr>
+                <tr><td>Frais professionnels</td><td class="num mono">35 % puis 25 %</td><td class="num mono">45 %</td></tr>
+<!-- CHIFFRES:CHANGEMENTS:END -->
+              </tbody>
+            </table>
+          </div>
+          <p class="note-fp">
+            Le barème 2026 reste en vigueur jusqu'au 31 décembre 2026 ; le barème 2027 ne
+            s'appliquera qu'après promulgation et publication au Bulletin officiel. Le
+            barème 2026 détaillé : <a href="/bareme-ir-2026">tranches et taux 2026</a>.
+          </p>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-methode">
+          <h2 id="t-methode">Comment calculer l'IR sur salaire en 2027</h2>
+          <p>
+            L'IR ne se calcule pas directement sur le brut : il faut d'abord construire
+            le <b>SNI</b>, puis appliquer le barème.
+          </p>
+          <ol>
+            <li><b>SBI.</b> Salaire brut de base + prime d'ancienneté éventuelle.</li>
+            <li><b>Frais professionnels.</b> Déduction fiscale de 45 %, plafonnée (voir ci-dessous).</li>
+            <li><b>Cotisations.</b> CNSS 4,48 % sur 6 000 MAD maximum, AMO 2,26 % sans plafond, CIMR si adhérent.</li>
+            <li><b>SNI.</b> SBI − frais professionnels − CNSS − AMO − CIMR.</li>
+            <li><b>IR brut.</b> SNI × taux de la tranche − somme à déduire.</li>
+            <li><b>IR net.</b> IR brut − 50 MAD par mois et par personne à charge (plafond 300 MAD/mois).</li>
+          </ol>
+          <h3>Exemple complet : 10 000 MAD de brut</h3>
+          <div class="table-scroll" role="region" aria-labelledby="t-methode" tabindex="0">
+            <table class="ledger compact">
+              <thead>
+                <tr><th>Ligne</th><th class="num">Montant mensuel</th></tr>
+              </thead>
+              <tbody>
+<!-- CHIFFRES:METHODE:START -->
+                <tr><td>SBI (brut de base + ancienneté)</td><td class="num mono">10 000,00</td></tr>
+                <tr><td>Frais professionnels (45 %, déduction fiscale)</td><td class="num mono">2 916,67</td></tr>
+                <tr><td>CNSS (4,48 %, plafonnée)</td><td class="num mono">−268,80</td></tr>
+                <tr><td>AMO (2,26 %)</td><td class="num mono">−226,00</td></tr>
+                <tr class="strong"><td>SNI (assiette de l'IR)</td><td class="num mono">6 588,53</td></tr>
+                <tr><td>IR brut (10 % × SNI − 500,00)</td><td class="num mono">−158,85</td></tr>
+                <tr><td>IR net (0 personne à charge)</td><td class="num mono">−158,85</td></tr>
+                <tr class="net-row"><td>Net à payer</td><td class="num mono">10 346,35</td></tr>
+<!-- CHIFFRES:METHODE:END -->
+              </tbody>
+            </table>
+          </div>
+          <p class="note-fp">
+            Profil courant : panier 500 MAD, transport 500 MAD, AMO activée, sans CIMR,
+            sans personne à charge ni ancienneté. Les frais professionnels sont une
+            déduction fiscale : ils ne sont pas prélevés du salaire, ils réduisent l'IR.
+            Vérifiez votre propre cas dans le <a href="/">simulateur complet</a>.
+          </p>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-fp">
+          <h2 id="t-fp">Frais professionnels 2027 : 45 %</h2>
+          <p>
+            Le PLF 2027 remplace les deux taux de 2026 par un taux unique de 45 %, avec
+            le même plafond annuel. La déduction s'applique au SBI, avant les
+            cotisations, et réduit le SNI.
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="t-fp" tabindex="0">
+            <table class="ledger bareme">
+              <thead>
+                <tr><th>SBI annuel</th><th class="num">Taux</th><th class="num">Plafond / an</th><th class="num">Plafond / mois</th></tr>
+              </thead>
+              <tbody>
+<!-- CHIFFRES:FP:START -->
+                <tr><td>Sans seuil (taux unique)</td><td class="num mono">45 %</td><td class="num mono">35 000,00</td><td class="num mono">2 916,67</td></tr>
+<!-- CHIFFRES:FP:END -->
+              </tbody>
+            </table>
+          </div>
+          <p class="note-fp">
+            Le plafond de 35 000 MAD/an (2 916,67 MAD/mois) est atteint dès
+            77 777,78 MAD de SBI annuel, soit 6 481,48 MAD par mois. Au-delà, la
+            déduction fiscale n'augmente plus : elle réduit le SNI, elle n'est jamais
+            prélevée du salaire.
+          </p>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-exemples">
+          <h2 id="t-exemples">IR et net selon le salaire brut en 2027</h2>
+          <p>
+            Mêmes règles, profil courant (panier 500 + transport 500, AMO, sans CIMR ni
+            personne à charge) — pour situer une offre ou vérifier un bulletin :
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="t-exemples" tabindex="0">
+            <table class="ledger bareme">
+              <thead>
+                <tr><th>Brut de base</th><th class="num">SNI 2027</th><th class="num">IR 2027</th><th class="num">Net / mois</th></tr>
+              </thead>
+              <tbody>
+<!-- CHIFFRES:EXEMPLES:START -->
+                <tr><td>3 422,72 (SMIG)</td><td class="num mono">1 651,81</td><td class="num mono">0,00</td><td class="num mono">4 192,03</td></tr>
+                <tr><td>5 000,00</td><td class="num mono">2 413,00</td><td class="num mono">0,00</td><td class="num mono">5 663,00</td></tr>
+                <tr><td>6 000,00</td><td class="num mono">2 895,60</td><td class="num mono">0,00</td><td class="num mono">6 595,60</td></tr>
+                <tr><td>8 000,00</td><td class="num mono">4 633,73</td><td class="num mono">0,00</td><td class="num mono">8 550,40</td></tr>
+                <tr class="strong"><td>10 000,00</td><td class="num mono">6 588,53</td><td class="num mono">158,85</td><td class="num mono">10 346,35</td></tr>
+                <tr><td>12 000,00</td><td class="num mono">8 543,33</td><td class="num mono">571,40</td><td class="num mono">11 888,60</td></tr>
+                <tr><td>15 000,00</td><td class="num mono">11 475,53</td><td class="num mono">1 568,35</td><td class="num mono">13 823,85</td></tr>
+                <tr><td>20 000,00</td><td class="num mono">16 362,53</td><td class="num mono">3 270,81</td><td class="num mono">17 008,39</td></tr>
+<!-- CHIFFRES:EXEMPLES:END -->
+              </tbody>
+            </table>
+          </div>
+          <p class="note-fp">
+            Le SNI dépend du brut, des frais professionnels et des cotisations : deux
+            salaires bruts proches peuvent donc changer de tranche. Le net inclut le
+            panier et le transport, non imposables. À 10 000 MAD de brut, le net 2027
+            atteint 10 346,35 MAD, soit +442,71 MAD/mois par rapport à 2026.
+          </p>
+          <p class="note-fp">
+            Un net rond visé ? <a href="/salaire-net-8000">Salaire net 8 000 MAD : quel brut ?</a>
+            · <a href="/salaire-net-10000">Salaire net 10 000 MAD : quel brut ?</a>
+          </p>
+        </section>
+
+<!-- CHIFFRES:BANDEAU-COMPARATEUR:START -->
+        <a class="bandeau" href="/salaire-net-2027">
+          <span class="badge-nouveau">Comparateur</span>
+          <span class="bandeau-texte"><b>2027 vs 2026, ligne à ligne</b><small>Brut 10 000 → net 10 346,35 en 2027, 9 903,64 en 2026 (+442,71/mois · +5 312,52/an)</small></span>
+          <span class="bandeau-cta">Comparer<span class="bandeau-fleche" aria-hidden="true">→</span></span>
+        </a>
+<!-- CHIFFRES:BANDEAU-COMPARATEUR:END -->
+
+        <a class="bandeau" href="/">
+          <span class="badge-nouveau">Simulateur</span>
+          <span class="bandeau-texte"><b>Et votre profil exact ?</b><small>CIMR, personnes à charge, ancienneté : le simulateur 2026 recalcule ligne à ligne.</small></span>
+          <span class="bandeau-cta">Calculer<span class="bandeau-fleche" aria-hidden="true">→</span></span>
+        </a>
+
+        <section class="card faq" aria-labelledby="t-faq">
+          <h2 id="t-faq">Questions fréquentes — barème IR 2027</h2>
+<!-- SEO:FAQ-BODY:START -->
+      <div class="qa">
+        <h3>Quel est le barème IR 2027 au Maroc ?</h3>
+        <p>Cinq tranches mensuelles : 0 % jusqu'à 5 000,00 MAD de revenu net imposable (60 000 MAD par an), 10 % de 5 000,01 à 6 666,67 (somme à déduire 500,00), 20 % de 6 666,68 à 8 333,33 (1 166,67), 34 % de 8 333,34 à 15 000,00 (2 333,33), puis 37 % au-delà (2 783,33). Le barème annuel correspondant exonère jusqu'à 60 000 MAD, puis taxe 60 001–80 000 à 10 %, 80 001–100 000 à 20 %, 100 001–180 000 à 34 % et le surplus à 37 %.</p>
+      </div>
+      <div class="qa">
+        <h3>Le barème IR 2027 est-il déjà en vigueur ?</h3>
+        <p>Non. Le barème 2027 provient du projet de loi de finances n° 60-26, déposé au Parlement le 20/10/2026. Le vote est attendu d'ici mi-décembre 2026 et la publication au Bulletin officiel fin décembre : les montants de cette page restent indicatifs jusqu'à la promulgation. Le barème 2026 (LF 50-25) s'applique jusqu'au 31 décembre 2026.</p>
+      </div>
+      <div class="qa">
+        <h3>Quels frais professionnels en 2027 ?</h3>
+        <p>Le PLF 2027 remplace les 35 % puis 25 % par un taux unique de 45 %, avec le même plafond de 35 000 MAD par an (2 916,67 MAD par mois). Ce plafond est atteint dès 77 777,78 MAD de SBI annuel, soit 6 481,48 MAD par mois : au-delà, la déduction fiscale n'augmente plus. Elle réduit le SNI, elle n'est jamais prélevée du salaire.</p>
+      </div>
+      <div class="qa">
+        <h3>Combien gagne-t-on en 2027 par rapport à 2026 ?</h3>
+        <p>À 10 000 MAD de brut de base (profil courant : panier 500, transport 500, AMO, sans CIMR ni personne à charge), le SNI 2027 ressort à 6 588,53 MAD et le net à 10 346,35 MAD contre 9 903,64 MAD en 2026, soit +442,71 MAD par mois et +5 312,52 MAD par an. L'IR 2027 tombe à 158,85 MAD (tranche T2 à 10 %) contre 601,56 MAD en 2026. Le gain atteint 500,00 MAD par mois dès 12 000 MAD de brut, le plafond des frais professionnels limitant l'avantage au-delà.</p>
+      </div>
+      <div class="qa">
+        <h3>Le barème IR change-t-il encore après 2027 ?</h3>
+        <p>Oui : le PLF trace une baisse progressive jusqu'en 2031, avec un barème définitif à quatre tranches. Le comparateur 2027–2031 permet de sélectionner chaque millésime et de mesurer l'écart de net, ligne à ligne. Ces barèmes restent des projections tant que les lois de finances correspondantes ne sont pas publiées.</p>
+      </div>
+<!-- SEO:FAQ-BODY:END -->
+        </section>
+
+        <footer class="foot">
+<!-- SEO:FOOTER:START -->
+        <span><a href="/">← Simulateur 2026</a> · <a href="/salaire-net-2027">Comparateur PLF 2027</a> · <a href="/bareme-ir-2026">Barème IR 2026</a></span>
+        <span>Textes : <a href="https://www.tax.gov.ma" target="_blank" rel="noopener noreferrer">CGI/DGI</a> · PLF 2027 (projet n° 60-26) · art. 73-I · art. 59-I CGI</span>
+        <span>Portails : <a href="https://www.cnss.ma" target="_blank" rel="noopener noreferrer">CNSS</a> · <a href="https://damancom.ma" target="_blank" rel="noopener noreferrer">DamanCom</a> · <a href="https://www.cimr.ma" target="_blank" rel="noopener noreferrer">CIMR</a></span>
+        <span>Barèmes vérifiés le 02/12/2026</span>
+<!-- SEO:FOOTER:END -->
+        </footer>
+      </main>
+    </div>
+    <script type="module" src="/src/baremeIr2027.ts"></script>
+  </body>
+</html>

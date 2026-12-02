@@ -1,4 +1,4 @@
-# Calculateur Salaire Brut/Net — Maroc (IR 2026 · comparateur PLF 2027)
+# Calculateur Salaire Brut/Net — Maroc (IR 2026 · comparateur et barème PLF 2027)
 
 SPA frontend-only (Vite + TypeScript vanilla, zéro backend) : brut mensuel →
 net mensuel et annuel selon les règles marocaines (IR, CNSS, AMO, CIMR, frais
@@ -6,7 +6,7 @@ professionnels, foyer fiscal 600/pers.). Les règles vivent dans le code :
 barèmes en données (`src/baremes.ts`), moteur pur (`src/calcul.ts`), verrou
 golden tests (`tests/baremes-2027.test.ts`, `tests/calcul.test.ts`).
 
-**5 pages** (build multi-pages) :
+**6 pages** (build multi-pages) :
 
 - `/` — simulateur IR 2026 (barèmes en vigueur)
 - `/salaire-net-2027` — comparateur 2027+ vs 2026 (chips 2027–2031, badge
@@ -15,6 +15,8 @@ golden tests (`tests/baremes-2027.test.ts`, `tests/calcul.test.ts`).
 - `/salaire-net-10000` — guide « bulletin inversé » : quel brut pour 10 000 MAD net
 - `/bareme-ir-2026` — page de référence : barème IR 2026 (6 tranches mensuelles
   et annuelles, somme à déduire, frais professionnels, exemples calculés)
+- `/bareme-ir-2027` — barème IR 2027 du PLF n° 60-26 (5 tranches mensuelles et
+  annuelles, FP 45 %, comparaison 2026 → 2027, exemples) — **projet non voté**
 
 Production : https://calculateur-salaire.ma/
 (déploiement auto Cloudflare **Workers Builds** à chaque push sur `master` :
@@ -25,21 +27,24 @@ devDependency et la config de déploiement vit dans
 ## Commandes
 
 - `npm run dev` — serveur de développement (http://localhost:5173/)
-- `npm run chiffres` / `chiffres-10000` / `chiffres-bareme-2026` — re-vérifient
-  les oracles moteur (≤ 0,02 MAD) et stampent les régions `CHIFFRES` des pages
-  guides (bloquants : un écart arrête le build)
-- `npm run seo` — régénère head/FAQ/footer + bandeaux des **5 pages**
+- `npm run chiffres` / `chiffres-10000` / `chiffres-bareme-2026` /
+  `chiffres-bareme-2027` — re-vérifient les oracles moteur (≤ 0,02 MAD) et
+  stampent les régions `CHIFFRES` des pages guides et barèmes (bloquants : un
+  écart arrête le build ; le script 2027 exige `statut: 'projet'`)
+- `npm run seo` — régénère head/FAQ/footer + bandeaux des **6 pages**
   (`index.html`, `salaire-net-2027.html`, `salaire-net-8000.html`,
-  `salaire-net-10000.html`, `bareme-ir-2026.html`), `robots.txt`,
-  `sitemap.xml` (5 URL) depuis `scripts/site.mjs` (source unique, dont le domaine)
-- `npm run og` — régénère les 5 images OG 1200×630 (Chromium)
-- `npm run build` — `chiffres` ×3 + `seo` + `tsc` + build Vite multi-pages (`dist/`)
+  `salaire-net-10000.html`, `bareme-ir-2026.html`, `bareme-ir-2027.html`),
+  `robots.txt`, `sitemap.xml` (6 URL) depuis `scripts/site.mjs` (source unique,
+  dont le domaine)
+- `npm run og` — régénère les 6 images OG 1200×630 (Chromium)
+- `npm run build` — `chiffres` ×4 + `seo` + `tsc` + build Vite multi-pages (`dist/`)
 - `npx vitest run` — tests unitaires (`tests/*.test.ts`, dont les golden
   barèmes 2026–2031 et les contrôles de la source unique SEO)
 - `node tests/e2e.mjs` / `node tests/e2e-responsive.mjs` /
   `node tests/e2e-comparateur.mjs` / `node tests/e2e-salaire8000.mjs` /
-  `node tests/e2e-salaire10000.mjs` / `node tests/e2e-bareme-2026.mjs` —
-  Playwright (nécessite `npm run preview -- --port 4173` au préalable)
+  `node tests/e2e-salaire10000.mjs` / `node tests/e2e-bareme-2026.mjs` /
+  `node tests/e2e-bareme-2027.mjs` — Playwright (nécessite
+  `npm run preview -- --port 4173` au préalable)
 
 ## Structure
 
@@ -52,13 +57,15 @@ devDependency et la config de déploiement vit dans
   (codes smig/cimr-fiscal/fp-plafonne)
 - `src/comparateur.ts` — adaptateur de la page comparateur (pattern `main.ts`)
 - `src/salaire8000.ts` / `src/salaire10000.ts` — adapters des guides F6 (count-up)
-- `src/baremeIr2026.ts` — entrée CSS seule de la page barème (aucun JS de calcul)
+- `src/baremeIr2026.ts` / `src/baremeIr2027.ts` — entrées CSS seules des pages
+  barème (aucun JS de calcul)
 - `src/avertissements.ts` — formatage français partagé des avertissements
 - `src/main.ts` — adapter de rendu et libellés de la page principale
 - `src/format.ts` — formatage français unique (`mad/montant/pct/court/entier`)
-- `scripts/site.mjs` — source unique SEO des 5 pages (métadonnées, FAQ, maillage, bandeaux)
-- `scripts/seo.mjs` + `scripts/og.mjs` — stamping SEO idempotent 5 pages, images OG
+- `scripts/site.mjs` — source unique SEO des 6 pages (métadonnées, FAQ, maillage, bandeaux)
+- `scripts/seo.mjs` + `scripts/og.mjs` — stamping SEO idempotent 6 pages, images OG
 - `scripts/chiffres-*.mjs` — oracles moteur + stamping `CHIFFRES` des pages guides
+  et barèmes (dont le garde-fou de statut 2027)
 - `tests/baremes-2027.test.ts` — golden tests du registre (vecteurs exacts,
   frontières de tranches, plafonds FP, écart-net = −écart-IR)
 
@@ -87,6 +94,32 @@ re-vérification à la demande si un amendement médiatisé touche les salaires.
    puis `npm run seo`.
 4. **`npm run og`** si un titre/millésime change, puis `npm run build` et
    re-vérification navigateur (`npm run preview -- --port 4173`).
+
+### Bascule vote / BO — page `/bareme-ir-2027`
+
+Tant que le PLF n'est pas publié, `BAREMES[2027].statut` reste `'projet'` et le
+script de chiffres **refuse de builder** si le statut change sans que la page
+suive. À la promulgation (vote + publication au Bulletin officiel), dans cet
+ordre :
+
+1. `src/baremes.ts` — `2027.statut: 'projet'` → `'en-vigueur'` (puis vérifier
+   les bornes/taux réellement publiés, pas seulement le PLF).
+2. `scripts/chiffres-bareme-2027.mjs` — passer le garde-fou à `'en-vigueur'`
+   (le message d'erreur cite cette checklist) et conserver les oracles.
+3. `bareme-ir-2027.html` — eyebrow « PLF 2027 (projet) » → « LF 2027 », tampon
+   « PLF » → « LF 2027 », supprimer le bandeau `banner-projet` (ou le remplacer
+   par une note « en vigueur depuis le BO du … ») ; retirer la mention
+   « indicatifs, susceptibles d'amendements ».
+4. `scripts/site.mjs` — `PAGE_BAREME_2027.titre` (retirer « (PLF) »),
+   `description`, `ogDescription`, `nomApp`, la FAQ « Le barème IR 2027 est-il
+   déjà en vigueur ? » et les textes du footer (`FOOT_BAREME_2027`).
+5. `scripts/seo.mjs` — ne plus stamper `SEO:PROJET` sur cette page (ou stamper
+   la note de publication) ; garder la région pour l'idempotence.
+6. `tests/site.test.ts` — mettre à jour l'assertion `BAREMES[2027].statut` et le
+   test « statut projet verrouillé » (le renommer « statut publié ») ; vérifier
+   que le mot « projet » a disparu du titre et du bandeau.
+7. `npm run og` (titre OG), `npm run build`, `npx vitest run`, puis
+   `npm run preview -- --port 4173` + `npm run test:e2e`.
 
 ## Conventions
 

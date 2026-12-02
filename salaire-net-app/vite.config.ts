@@ -17,6 +17,7 @@ const PAGES: Record<string, string> = {
   'salaire-net-8000.html': 'src/salaire8000.ts', // Build 1/7 (ticket 09)
   'salaire-net-10000.html': 'src/salaire10000.ts', // Build 2/7 (ticket 10)
   'bareme-ir-2026.html': 'src/baremeIr2026.ts', // Build 3/7 (ticket 12)
+  'bareme-ir-2027.html': 'src/baremeIr2027.ts', // Build 4/7 (ticket 13)
   '404.html': '', // page statique, pas de module ni de CSS
 };
 
@@ -52,6 +53,7 @@ export default defineConfig({
         net8000: fileURLToPath(new URL('./salaire-net-8000.html', import.meta.url)),
         net10000: fileURLToPath(new URL('./salaire-net-10000.html', import.meta.url)),
         baremeIr2026: fileURLToPath(new URL('./bareme-ir-2026.html', import.meta.url)),
+        baremeIr2027: fileURLToPath(new URL('./bareme-ir-2027.html', import.meta.url)),
         notfound: fileURLToPath(new URL('./404.html', import.meta.url)),
       },
     },
