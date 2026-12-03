@@ -373,6 +373,75 @@ export const LIEN_BAREME_2027 = {
   label: 'Barème IR 2027 (PLF) : tranches et taux',
 };
 
+// ---------------------------------------------------------------------------
+// Build 5/7 — page F3 « SMIG Maroc » (URL evergreen, décret 2.25.983, BO 7469).
+// Chiffres = constantes du registre (SMIG_MENSUEL, SMIG_ANNEE) + moteur pour le
+// net au SMIG, re-vérifiés ≤ 0,02 MAD par scripts/chiffres-smig.mjs à chaque
+// build ; les valeurs 2025 et le SMAG sont des constantes légales sourcées dans
+// le script (le moteur ne les calcule pas). FAQ wording lexiqué (CONTEXT.md :
+// brut de base, SBI, SNI, FP = déduction fiscale, net à payer).
+// ---------------------------------------------------------------------------
+
+/** FAQ dédiée F3 : visible (.qa) ET graphe FAQPage — même source. */
+export const FAQ_SMIG = [
+  {
+    q: `Quel est le montant du SMIG au Maroc en ${ANNEE} ?`,
+    a: `Le SMIG est de 17,92 MAD par heure, soit 3 422,72 MAD par mois sur la base de 191 heures, depuis le 1er janvier ${ANNEE} (décret n° 2.25.983, Bulletin officiel n° 7469). En 2025, il était de 17,10 MAD/heure et 3 266,10 MAD/mois : la revalorisation ${ANNEE} représente +0,82 MAD/heure et +156,62 MAD/mois, soit +4,80 %.`,
+  },
+  {
+    q: 'Le SMIG est-il un salaire brut ou net ?',
+    a: "Le SMIG est un brut de base : il fixe le minimum du salaire brut, pas le net à payer. Au SMIG, avec le profil courant (panier 500, transport 500, AMO, sans CIMR ni personne à charge), le net à payer ressort à 4 192,03 MAD. Sans panier ni transport, il tombe à 3 192,03 MAD : la CNSS (153,34 MAD) et l'AMO (77,35 MAD) sont retenues, mais l'IR est nul car le SNI (1 994,08 MAD) reste sous la première tranche.",
+  },
+  {
+    q: 'Quelle est la différence entre le SMIG et le SMAG ?',
+    a: "Le SMIG s'applique au secteur privé non agricole : 17,92 MAD/heure, soit 3 422,72 MAD/mois sur 191 heures. Le SMAG s'applique au secteur agricole : 97,44 MAD/jour. Les deux minimums n'utilisent pas la même base (heure contre jour) et ne sont pas interchangeables : un salarié agricole ne peut pas convertir directement son SMAG en SMIG mensuel.",
+  },
+  {
+    q: `Le SMIG augmente-t-il en ${ANNEE_CIBLE} ?`,
+    a: `À ce stade, le projet de loi de finances ${ANNEE_CIBLE} ne comporte aucune mesure de revalorisation du SMIG : le montant de 3 422,72 MAD/mois reste la référence tant qu'un nouveau décret n'est pas publié. Le barème IR ${ANNEE_CIBLE} change (exonération portée à 60 000 MAD/an, frais professionnels à 45 %), mais au SMIG le SNI ${ANNEE_CIBLE} (1 651,81 MAD) reste sous la première tranche : l'IR reste nul et le net à payer inchangé à 4 192,03 MAD avec panier et transport.`,
+  },
+  {
+    q: 'Comment vérifier le net de mon bulletin au SMIG ?',
+    a: "Partez du brut de base (au moins 3 422,72 MAD), ajoutez le panier et le transport, puis retirez la CNSS (4,48 % sur 6 000 MAD maximum), l'AMO (2,26 %), la CIMR éventuelle et l'IR net. Au SMIG, l'IR est nul : le net dépend surtout des indemnités et de la CIMR. Le simulateur recalcule votre cas exact avec vos personnes à charge et votre taux CIMR.",
+  },
+];
+
+export const PAGE_SMIG = {
+  fichier: 'smig-maroc.html',
+  chemin: 'smig-maroc',
+  titre: `SMIG Maroc ${ANNEE} : montant, horaire et salaire net`,
+  description: `Le SMIG au Maroc en ${ANNEE} : 17,92 MAD/heure et 3 422,72 MAD/mois (décret 2.25.983, BO 7469), le calcul jusqu'au net à payer au SMIG et la différence avec le SMAG.`,
+  ogDescription: `SMIG ${ANNEE} : 17,92 MAD/heure, 3 422,72 MAD/mois. Le net à payer au SMIG calculé par le moteur (4 192,03 MAD avec panier et transport) et la comparaison SMIG/SMAG.`,
+  ogImage: 'og-smig-maroc-1200x630.png',
+  nomApp: `SMIG Maroc ${ANNEE} — montant et salaire net`,
+  faq: FAQ_SMIG,
+};
+
+/** Pied de page F3 : maillage outils + barèmes 2026/2027 + textes du décret.
+ *  Date = vérification humaine des montants (02/12/2026), re-vérifiée par le
+ *  build à chaque run. */
+export const FOOT_SMIG = {
+  maillage: [
+    { href: '/', label: '← Simulateur 2026' },
+    { href: '/salaire-net-2027', label: 'Comparateur PLF 2027' },
+    { href: '/bareme-ir-2026', label: 'Barème IR 2026' },
+    { href: '/bareme-ir-2027', label: 'Barème IR 2027' },
+  ],
+  textes: {
+    url: 'https://www.tax.gov.ma',
+    label: 'CGI/DGI',
+    refs: 'Décret 2.25.983 · BO 7469 · CGI art. 73',
+  },
+  dateVerification: '02/12/2026',
+};
+
+/** Maillage entrant F3 (ADR §4) : home, comparateur, barèmes et guides F6 ;
+ *  href verrouillé par site.test, ancres en prose des pages. */
+export const LIEN_SMIG = {
+  href: `/${PAGE_SMIG.chemin}`,
+  label: 'SMIG Maroc : montant et salaire net',
+};
+
 /** Métadonnées de la page principale (simulateur, millésime ANNEE). */
 export const PAGE_HOME = {
   slug: '',

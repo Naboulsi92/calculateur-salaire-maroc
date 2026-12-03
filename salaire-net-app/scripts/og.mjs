@@ -1,5 +1,5 @@
 // Génère public/og-*-1200x630.png via Chromium (Playwright) — I3 (5 pages)
-// + Builds 1/7 → 4/7 (tickets 09, 10, 12, 13). `npm run og` — relancer après changement de titre
+// + Builds 1/7 → 5/7 (tickets 09, 10, 12, 13, 14). `npm run og` — relancer après changement de titre
 // ou de millésime. Textes issus de scripts/site.mjs (source unique, D3) :
 // ANNEE / ANNEE_CIBLE ; titres d'affichage = présentation visuelle (comme
 // « 6 tranches »), les meta OG réelles restent stampées par seo.mjs.
@@ -135,6 +135,23 @@ const IMAGES = [
         { cls: 'badge', text: 'T1 → T5' },
         { cls: 'big', text: '37 %' },
         { cls: 'badge', text: 'taux marginal' },
+      ],
+      'compact',
+    ),
+  },
+  {
+    // Build 5/7 (ticket 14) — F3 « SMIG Maroc » (URL evergreen).
+    nom: 'og-smig-maroc-1200x630.png',
+    html: page(
+      {
+        eyebrow: `SMIG · Maroc · LF ${ANNEE}`,
+        titre: 'SMIG Maroc 2026',
+        sub: `17,92 MAD/heure · 3 422,72 MAD/mois · le net à payer calculé au centime`,
+      },
+      [
+        { cls: 'badge', text: 'SMIG' },
+        { cls: 'big', text: '3 422,72' },
+        { cls: 'badge', text: 'MAD/mois' },
       ],
       'compact',
     ),

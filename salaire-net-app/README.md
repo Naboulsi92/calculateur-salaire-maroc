@@ -6,7 +6,7 @@ professionnels, foyer fiscal 600/pers.). Les règles vivent dans le code :
 barèmes en données (`src/baremes.ts`), moteur pur (`src/calcul.ts`), verrou
 golden tests (`tests/baremes-2027.test.ts`, `tests/calcul.test.ts`).
 
-**6 pages** (build multi-pages) :
+**7 pages** (build multi-pages) :
 
 - `/` — simulateur IR 2026 (barèmes en vigueur)
 - `/salaire-net-2027` — comparateur 2027+ vs 2026 (chips 2027–2031, badge
@@ -17,6 +17,8 @@ golden tests (`tests/baremes-2027.test.ts`, `tests/calcul.test.ts`).
   et annuelles, somme à déduire, frais professionnels, exemples calculés)
 - `/bareme-ir-2027` — barème IR 2027 du PLF n° 60-26 (5 tranches mensuelles et
   annuelles, FP 45 %, comparaison 2026 → 2027, exemples) — **projet non voté**
+- `/smig-maroc` — page evergreen : SMIG 2026 (17,92 MAD/h, 3 422,72 MAD/mois,
+  décret 2.25.983), hausse 2025 → 2026, net au SMIG calculé, SMIG/SMAG
 
 Production : https://calculateur-salaire.ma/
 (déploiement auto Cloudflare **Workers Builds** à chaque push sur `master` :
@@ -28,23 +30,24 @@ devDependency et la config de déploiement vit dans
 
 - `npm run dev` — serveur de développement (http://localhost:5173/)
 - `npm run chiffres` / `chiffres-10000` / `chiffres-bareme-2026` /
-  `chiffres-bareme-2027` — re-vérifient les oracles moteur (≤ 0,02 MAD) et
-  stampent les régions `CHIFFRES` des pages guides et barèmes (bloquants : un
-  écart arrête le build ; le script 2027 exige `statut: 'projet'`)
-- `npm run seo` — régénère head/FAQ/footer + bandeaux des **6 pages**
+  `chiffres-bareme-2027` / `chiffres-smig` — re-vérifient les oracles moteur
+  (≤ 0,02 MAD) et stampent les régions `CHIFFRES` des pages guides, barèmes et
+  SMIG (bloquants : un écart arrête le build ; le script 2027 exige
+  `statut: 'projet'`, le script SMIG exige `SMIG_ANNEE === ANNEE`)
+- `npm run seo` — régénère head/FAQ/footer + bandeaux des **7 pages**
   (`index.html`, `salaire-net-2027.html`, `salaire-net-8000.html`,
-  `salaire-net-10000.html`, `bareme-ir-2026.html`, `bareme-ir-2027.html`),
-  `robots.txt`, `sitemap.xml` (6 URL) depuis `scripts/site.mjs` (source unique,
-  dont le domaine)
-- `npm run og` — régénère les 6 images OG 1200×630 (Chromium)
-- `npm run build` — `chiffres` ×4 + `seo` + `tsc` + build Vite multi-pages (`dist/`)
+  `salaire-net-10000.html`, `bareme-ir-2026.html`, `bareme-ir-2027.html`,
+  `smig-maroc.html`), `robots.txt`, `sitemap.xml` (7 URL) depuis
+  `scripts/site.mjs` (source unique, dont le domaine)
+- `npm run og` — régénère les 7 images OG 1200×630 (Chromium)
+- `npm run build` — `chiffres` ×5 + `seo` + `tsc` + build Vite multi-pages (`dist/`)
 - `npx vitest run` — tests unitaires (`tests/*.test.ts`, dont les golden
   barèmes 2026–2031 et les contrôles de la source unique SEO)
 - `node tests/e2e.mjs` / `node tests/e2e-responsive.mjs` /
   `node tests/e2e-comparateur.mjs` / `node tests/e2e-salaire8000.mjs` /
   `node tests/e2e-salaire10000.mjs` / `node tests/e2e-bareme-2026.mjs` /
-  `node tests/e2e-bareme-2027.mjs` — Playwright (nécessite
-  `npm run preview -- --port 4173` au préalable)
+  `node tests/e2e-bareme-2027.mjs` / `node tests/e2e-smig.mjs` — Playwright
+  (nécessite `npm run preview -- --port 4173` au préalable)
 
 ## Structure
 
@@ -57,15 +60,15 @@ devDependency et la config de déploiement vit dans
   (codes smig/cimr-fiscal/fp-plafonne)
 - `src/comparateur.ts` — adaptateur de la page comparateur (pattern `main.ts`)
 - `src/salaire8000.ts` / `src/salaire10000.ts` — adapters des guides F6 (count-up)
-- `src/baremeIr2026.ts` / `src/baremeIr2027.ts` — entrées CSS seules des pages
-  barème (aucun JS de calcul)
+- `src/baremeIr2026.ts` / `src/baremeIr2027.ts` / `src/smig.ts` — entrées CSS
+  seules des pages barème et SMIG (aucun JS de calcul)
 - `src/avertissements.ts` — formatage français partagé des avertissements
 - `src/main.ts` — adapter de rendu et libellés de la page principale
 - `src/format.ts` — formatage français unique (`mad/montant/pct/court/entier`)
-- `scripts/site.mjs` — source unique SEO des 6 pages (métadonnées, FAQ, maillage, bandeaux)
-- `scripts/seo.mjs` + `scripts/og.mjs` — stamping SEO idempotent 6 pages, images OG
-- `scripts/chiffres-*.mjs` — oracles moteur + stamping `CHIFFRES` des pages guides
-  et barèmes (dont le garde-fou de statut 2027)
+- `scripts/site.mjs` — source unique SEO des 7 pages (métadonnées, FAQ, maillage, bandeaux)
+- `scripts/seo.mjs` + `scripts/og.mjs` — stamping SEO idempotent 7 pages, images OG
+- `scripts/chiffres-*.mjs` — oracles moteur + stamping `CHIFFRES` des pages guides,
+  barèmes et SMIG (dont le garde-fou de statut 2027 et le garde-fou d'année SMIG)
 - `tests/baremes-2027.test.ts` — golden tests du registre (vecteurs exacts,
   frontières de tranches, plafonds FP, écart-net = −écart-IR)
 
@@ -120,6 +123,26 @@ ordre :
    que le mot « projet » a disparu du titre et du bandeau.
 7. `npm run og` (titre OG), `npm run build`, `npx vitest run`, puis
    `npm run preview -- --port 4173` + `npm run test:e2e`.
+
+### Mise à jour annuelle du SMIG — page `/smig-maroc`
+
+L'URL est evergreen (ADR 0001 : pas de page par millésime). Au 1<sup>er</sup>
+janvier, quand un décret revalorise le SMIG :
+
+1. `src/baremes.ts` — `SMIG_MENSUEL` et `SMIG_ANNEE` (source unique : le
+   simulateur et l'avertissement « brut < SMIG » suivent automatiquement).
+2. `scripts/chiffres-smig.mjs` — remplacer `HORAIRE_2025` / `MENSUEL_2025` par
+   les valeurs du millésime précédent (constantes légales sourcées) et
+   `SMAG_JOUR` depuis le texte publié. Le script refuse de builder si
+   `SMIG_ANNEE !== ANNEE` ou si un montant dérive des oracles.
+3. `scripts/site.mjs` — `PAGE_SMIG.titre`, `description`, `ogDescription`,
+   `nomApp`, les montants de `FAQ_SMIG` et `FOOT_SMIG.dateVerification`.
+4. `scripts/og.mjs` — millésime et montants de l'image OG SMIG.
+5. `tests/site.test.ts` + `tests/e2e-smig.mjs` — mettre à jour les oracles
+   (mêmes valeurs que le script, au centime).
+6. `npm run chiffres-smig && npm run seo && npm run og && npm run build`,
+   `npx vitest run`, puis `npm run preview -- --port 4173` +
+   `npm run test:e2e`.
 
 ## Conventions
 

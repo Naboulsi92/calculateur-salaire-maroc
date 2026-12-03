@@ -16,6 +16,7 @@ import {
   FOOT_10000,
   FOOT_BAREME_2026,
   FOOT_BAREME_2027,
+  FOOT_SMIG,
   GOOGLE_SITE_VERIFICATION,
   LIEN_404_COMPARATEUR,
   LIEN_404_HOME,
@@ -26,6 +27,7 @@ import {
   PAGE_BAREME_2027,
   PAGE_COMPARATEUR,
   PAGE_HOME,
+  PAGE_SMIG,
   PORTAILS,
   REFS_TEXTES,
   SITE_URL,
@@ -140,6 +142,11 @@ const footerBareme2027 = `        <span>${FOOT_BAREME_2027.maillage.map((l) => `
         <span>Portails : ${PORTAILS.map((p) => `${externe(p.url, esc(p.nom))}`).join(' · ')}</span>
         <span>Barèmes vérifiés le ${esc(FOOT_BAREME_2027.dateVerification)}</span>`;
 
+const footerSmig = `        <span>${FOOT_SMIG.maillage.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join(' · ')}</span>
+        <span>Textes : ${externe(FOOT_SMIG.textes.url, esc(FOOT_SMIG.textes.label))} · ${esc(FOOT_SMIG.textes.refs)}</span>
+        <span>Portails : ${PORTAILS.map((p) => `${externe(p.url, esc(p.nom))}`).join(' · ')}</span>
+        <span>Montants vérifiés le ${esc(FOOT_SMIG.dateVerification)}</span>`;
+
 // -- D24 : bandeau d'entrée visible vers le comparateur (home uniquement).
 // Marqueur SEO + verbe d'action dans une pastille CTA : le lien doit se lire
 // comme un bouton menant à une autre page (feedback utilisateur 02/11).
@@ -188,7 +195,7 @@ function inject(path, after, snippet, name) {
 const footer404 = `        <a class="lien primaire" href="${PAGE_HOME.chemin ? `/${PAGE_HOME.chemin}` : '/'}">${esc(LIEN_404_HOME)}</a>
         <a class="lien" href="/${PAGE_COMPARATEUR.chemin}">${esc(LIEN_404_COMPARATEUR)}</a>`;
 
-// -- robots.txt / sitemap.xml : fichiers entièrement générés (6 URL).
+// -- robots.txt / sitemap.xml : fichiers entièrement générés (7 URL).
 const robots = `User-agent: *
 Allow: /
 Sitemap: ${SITE_URL}/sitemap.xml
@@ -198,6 +205,7 @@ const URLS_SITEMAP = [
   { loc: urlDe(PAGE_COMPARATEUR), changefreq: 'monthly', priority: '0.9' },
   { loc: urlDe(PAGE_BAREME_2026), changefreq: 'monthly', priority: '0.8' },
   { loc: urlDe(PAGE_BAREME_2027), changefreq: 'monthly', priority: '0.8' },
+  { loc: urlDe(PAGE_SMIG), changefreq: 'monthly', priority: '0.7' },
   { loc: urlDe(PAGE_8000), changefreq: 'monthly', priority: '0.7' },
   { loc: urlDe(PAGE_10000), changefreq: 'monthly', priority: '0.7' },
 ];
@@ -242,11 +250,15 @@ region(PAGE_BAREME_2027.fichier, 'FAQ-BODY', faqBody(PAGE_BAREME_2027.faq));
 region(PAGE_BAREME_2027.fichier, 'FAQ-JSONLD', jsonLd(PAGE_BAREME_2027));
 region(PAGE_BAREME_2027.fichier, 'PROJET', bandeauProjet);
 region(PAGE_BAREME_2027.fichier, 'FOOTER', footerBareme2027);
+region(PAGE_SMIG.fichier, 'HEAD', headPage(PAGE_SMIG));
+region(PAGE_SMIG.fichier, 'FAQ-BODY', faqBody(PAGE_SMIG.faq));
+region(PAGE_SMIG.fichier, 'FAQ-JSONLD', jsonLd(PAGE_SMIG));
+region(PAGE_SMIG.fichier, 'FOOTER', footerSmig);
 region('404.html', 'FOOTER', footer404);
 writeFileSync(insideRoot('public/robots.txt'), robots);
 writeFileSync(insideRoot('public/sitemap.xml'), sitemap);
 
-// -- Analytics : balise beacon (les 7 pages) + meta/fichier de vérification GSC.
+// -- Analytics : balise beacon (les 8 pages) + meta/fichier de vérification GSC.
 for (const f of [
   'index.html',
   PAGE_COMPARATEUR.fichier,
@@ -254,6 +266,7 @@ for (const f of [
   PAGE_10000.fichier,
   PAGE_BAREME_2026.fichier,
   PAGE_BAREME_2027.fichier,
+  PAGE_SMIG.fichier,
   '404.html',
 ]) {
   inject(f, '</head>', beacon, 'BEACON');
@@ -268,7 +281,7 @@ if (GOOGLE_SITE_VERIFICATION) {
 }
 
 console.log(
-  `SEO OK : index.html + ${PAGE_COMPARATEUR.fichier} + ${PAGE_8000.fichier} + ${PAGE_10000.fichier} + ${PAGE_BAREME_2026.fichier} + ${PAGE_BAREME_2027.fichier}, robots.txt, sitemap.xml (6 URL) régénérés depuis scripts/site.mjs` +
+  `SEO OK : index.html + ${PAGE_COMPARATEUR.fichier} + ${PAGE_8000.fichier} + ${PAGE_10000.fichier} + ${PAGE_BAREME_2026.fichier} + ${PAGE_BAREME_2027.fichier} + ${PAGE_SMIG.fichier}, robots.txt, sitemap.xml (7 URL) régénérés depuis scripts/site.mjs` +
     (CF_WEB_ANALYTICS_TOKEN ? ' · Cloudflare Web Analytics actif' : ' · Web Analytics inactif (token vide)') +
     (GOOGLE_SITE_VERIFICATION ? ' · vérification Search Console active' : ''),
 );

@@ -1,0 +1,337 @@
+<!doctype html>
+<!-- Build 5/7 — vague pages FR (ADR 0001). Page statique evergreen : SMIG Maroc
+     (décret 2.25.983, BO 7469), montant horaire et mensuel, historique
+     2025 → 2026, net au SMIG calculé par le moteur, SMAG. Chiffres stampés au
+     build par scripts/chiffres-smig.mjs (moteur + constantes légales sourcées),
+     SEO stampé par scripts/seo.mjs depuis scripts/site.mjs. -->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- SEO:HEAD:START -->
+    <title>SMIG Maroc 2026 : montant, horaire et salaire net</title>
+    <meta name="description" content="Le SMIG au Maroc en 2026 : 17,92 MAD/heure et 3 422,72 MAD/mois (décret 2.25.983, BO 7469), le calcul jusqu'au net à payer au SMIG et la différence avec le SMAG." />
+    <!-- Domaine : source unique scripts/site.mjs (commande npm run seo) -->
+    <link rel="canonical" href="https://calculateur-salaire.ma/smig-maroc" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#0e6b4a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_MA" />
+    <meta property="og:url" content="https://calculateur-salaire.ma/smig-maroc" />
+    <meta property="og:title" content="SMIG Maroc 2026 : montant, horaire et salaire net" />
+    <meta property="og:description" content="SMIG 2026 : 17,92 MAD/heure, 3 422,72 MAD/mois. Le net à payer au SMIG calculé par le moteur (4 192,03 MAD avec panier et transport) et la comparaison SMIG/SMAG." />
+    <meta property="og:image" content="https://calculateur-salaire.ma/og-smig-maroc-1200x630.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SMIG Maroc 2026 : montant, horaire et salaire net" />
+    <meta name="twitter:description" content="SMIG 2026 : 17,92 MAD/heure, 3 422,72 MAD/mois. Le net à payer au SMIG calculé par le moteur (4 192,03 MAD avec panier et transport) et la comparaison SMIG/SMAG." />
+    <meta name="twitter:image" content="https://calculateur-salaire.ma/og-smig-maroc-1200x630.png" />
+<!-- SEO:HEAD:END -->
+<!-- SEO:FAQ-JSONLD:START -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "SMIG Maroc 2026 — montant et salaire net",
+          "url": "https://calculateur-salaire.ma/smig-maroc",
+          "inLanguage": "fr",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web",
+          "isAccessibleForFree": true,
+          "dateModified": "2026-12-03",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "MAD"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Quel est le montant du SMIG au Maroc en 2026 ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Le SMIG est de 17,92 MAD par heure, soit 3 422,72 MAD par mois sur la base de 191 heures, depuis le 1er janvier 2026 (décret n° 2.25.983, Bulletin officiel n° 7469). En 2025, il était de 17,10 MAD/heure et 3 266,10 MAD/mois : la revalorisation 2026 représente +0,82 MAD/heure et +156,62 MAD/mois, soit +4,80 %."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Le SMIG est-il un salaire brut ou net ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Le SMIG est un brut de base : il fixe le minimum du salaire brut, pas le net à payer. Au SMIG, avec le profil courant (panier 500, transport 500, AMO, sans CIMR ni personne à charge), le net à payer ressort à 4 192,03 MAD. Sans panier ni transport, il tombe à 3 192,03 MAD : la CNSS (153,34 MAD) et l'AMO (77,35 MAD) sont retenues, mais l'IR est nul car le SNI (1 994,08 MAD) reste sous la première tranche."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Quelle est la différence entre le SMIG et le SMAG ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Le SMIG s'applique au secteur privé non agricole : 17,92 MAD/heure, soit 3 422,72 MAD/mois sur 191 heures. Le SMAG s'applique au secteur agricole : 97,44 MAD/jour. Les deux minimums n'utilisent pas la même base (heure contre jour) et ne sont pas interchangeables : un salarié agricole ne peut pas convertir directement son SMAG en SMIG mensuel."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Le SMIG augmente-t-il en 2027 ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "À ce stade, le projet de loi de finances 2027 ne comporte aucune mesure de revalorisation du SMIG : le montant de 3 422,72 MAD/mois reste la référence tant qu'un nouveau décret n'est pas publié. Le barème IR 2027 change (exonération portée à 60 000 MAD/an, frais professionnels à 45 %), mais au SMIG le SNI 2027 (1 651,81 MAD) reste sous la première tranche : l'IR reste nul et le net à payer inchangé à 4 192,03 MAD avec panier et transport."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Comment vérifier le net de mon bulletin au SMIG ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Partez du brut de base (au moins 3 422,72 MAD), ajoutez le panier et le transport, puis retirez la CNSS (4,48 % sur 6 000 MAD maximum), l'AMO (2,26 %), la CIMR éventuelle et l'IR net. Au SMIG, l'IR est nul : le net dépend surtout des indemnités et de la CIMR. Le simulateur recalcule votre cas exact avec vos personnes à charge et votre taux CIMR."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+<!-- SEO:FAQ-JSONLD:END -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+<!-- ANCHOR:BEACON:START -->
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "459376a51ea04058a85d25dc9b758bb9"}'></script>
+<!-- ANCHOR:BEACON:END -->
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">SMIG · Maroc · Décret 2.25.983</p>
+          <h1><!-- CHIFFRES:H1:START -->
+SMIG Maroc 2026 : 3 422,72 MAD par mois
+          <!-- CHIFFRES:H1:END --></h1>
+        </div>
+        <div class="masthead-droite">
+          <nav class="seg-nav" aria-label="Choisir le simulateur">
+            <a href="/"><b>Simulateur</b><span>2026</span></a>
+            <a href="/salaire-net-2027"><b>Comparateur</b><span>2027–2031</span></a>
+          </nav>
+          <div class="stamp" aria-hidden="true">
+<!-- CHIFFRES:STAMP:START -->
+<span>SMIG 2026</span><strong>3 422,72 MAD</strong>
+<!-- CHIFFRES:STAMP:END -->
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="card editorial" aria-labelledby="t-montant">
+          <h2 id="t-montant"><!-- CHIFFRES:H2-MONTANT:START -->
+SMIG 2026 : 17,92 MAD par heure, 3 422,72 MAD par mois
+          <!-- CHIFFRES:H2-MONTANT:END --></h2>
+          <p>
+            Le salaire minimum interprofessionnel garanti (SMIG) est le brut de base
+            minimal du secteur privé non agricole. Au 1<sup>er</sup> janvier 2026, il est
+            de <b>17,92 MAD par heure</b>, soit <b>3 422,72 MAD par mois</b> sur la base
+            de 191 heures (décret n° 2.25.983, Bulletin officiel n° 7469).
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="t-montant" tabindex="0">
+            <table class="ledger bareme">
+              <thead>
+                <tr><th>Base</th><th class="num">Montant 2026</th><th class="num">Référence</th></tr>
+              </thead>
+              <tbody>
+<!-- CHIFFRES:SMIG:START -->
+                <tr><td>Horaire</td><td class="num mono">17,92 MAD</td><td class="num mono">191 h/mois</td></tr>
+                <tr class="strong"><td>Mensuel</td><td class="num mono">3 422,72 MAD</td><td class="num mono">17,92 × 191 h</td></tr>
+                <tr><td>Équivalent annuel</td><td class="num mono">41 072,64 MAD</td><td class="num mono">× 12 mois</td></tr>
+<!-- CHIFFRES:SMIG:END -->
+              </tbody>
+            </table>
+          </div>
+          <p class="note-fp">
+            Le SMIG est un brut de base : il ne dit pas ce que le salarié touche. Le net
+            à payer dépend des indemnités (panier, transport), des cotisations (CNSS,
+            AMO, CIMR) et de l'IR. Un brut de base inférieur à 3 422,72 MAD déclenche un
+            avertissement dans le simulateur, sans bloquer le calcul.
+          </p>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-hausse">
+          <h2 id="t-hausse"><!-- CHIFFRES:H2-HISTORIQUE:START -->
+SMIG 2025 → 2026 : +156,62 MAD/mois
+          <!-- CHIFFRES:H2-HISTORIQUE:END --></h2>
+          <p>
+            La revalorisation 2026 est la deuxième tranche de l'accord du 29 avril 2024.
+            Rapportée au montant 2025, elle représente <b>+0,82 MAD/heure</b> et
+            <b>+156,62 MAD/mois</b>, soit <b>+4,80 %</b>.
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="t-hausse" tabindex="0">
+            <table class="ledger bareme">
+              <thead>
+                <tr><th>Année</th><th class="num">Horaire</th><th class="num">Mensuel (191 h)</th><th class="num">Évolution</th></tr>
+              </thead>
+              <tbody>
+<!-- CHIFFRES:HISTORIQUE:START -->
+                <tr><td>2025</td><td class="num mono">17,10</td><td class="num mono">3 266,10</td><td class="num mono">référence</td></tr>
+                <tr class="strong"><td>2026</td><td class="num mono">17,92</td><td class="num mono">3 422,72</td><td class="num mono">+156,62 (+4,80 %)</td></tr>
+<!-- CHIFFRES:HISTORIQUE:END -->
+              </tbody>
+            </table>
+          </div>
+          <p class="note-fp">
+            Le montant mensuel est calculé sur 191 heures, la base légale du SMIG. La
+            deuxième tranche de l'accord du 29 avril 2024 porte le SMIG au montant
+            ci-dessus ; l'écart affiché ici est celui de 2025 à 2026, arrondi au centime.
+          </p>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-net">
+          <h2 id="t-net">SMIG brut ou net ? Le calcul jusqu'au net à payer</h2>
+          <p>
+            À 3 422,72 MAD de brut de base, avec panier 500 et transport 500, le total
+            des gains atteint 4 422,72 MAD. La CNSS (153,34 MAD) et l'AMO (77,35 MAD)
+            sont retenues ; les frais professionnels (1 197,95 MAD) réduisent le SNI à
+            1 994,08 MAD. Ce SNI reste sous la première tranche de 3 333,33 MAD : l'IR
+            est nul. <b>Net à payer : 4 192,03 MAD.</b>
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="t-net" tabindex="0">
+            <table class="ledger compact">
+              <thead>
+                <tr><th>Ligne</th><th class="num">Montant mensuel</th></tr>
+              </thead>
+              <tbody>
+<!-- CHIFFRES:BULLETIN:START -->
+                <tr><td>Brut de base (SBI)</td><td class="num mono">3 422,72</td></tr>
+                <tr><td>Panier + transport</td><td class="num mono">+1 000,00</td></tr>
+                <tr class="strong"><td>Total gains</td><td class="num mono">4 422,72</td></tr>
+                <tr><td>Frais professionnels (35 %, déduction fiscale)</td><td class="num mono">1 197,95</td></tr>
+                <tr><td>CNSS (4,48 %, plafonnée)</td><td class="num mono">−153,34</td></tr>
+                <tr><td>AMO (2,26 %)</td><td class="num mono">−77,35</td></tr>
+                <tr class="strong"><td>SNI (assiette de l'IR)</td><td class="num mono">1 994,08</td></tr>
+                <tr><td>IR net (T1 · 0%)</td><td class="num mono">0,00</td></tr>
+                <tr class="net-row"><td>Net à payer</td><td class="num mono">4 192,03</td></tr>
+<!-- CHIFFRES:BULLETIN:END -->
+              </tbody>
+            </table>
+          </div>
+          <p class="note-fp">
+            Sans panier ni transport, le net tombe à <b>3 192,03 MAD</b> : c'est le
+            piège de la comparaison SMIG/net. Le SMIG est un brut, et le net peut être
+            inférieur au SMIG si le package n'inclut pas d'indemnités. Vérifiez votre
+            propre cas dans le <a href="/">simulateur complet</a>.
+          </p>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-smag">
+          <h2 id="t-smag">SMIG et SMAG : quelles différences ?</h2>
+          <p>
+            Le SMIG et le SMAG sont deux minimums distincts. Le SMIG couvre le secteur
+            privé non agricole, sur une base horaire ; le SMAG couvre le secteur
+            agricole, sur une base journalière. Les deux montants ne se convertissent
+            pas directement : ils ne reposent pas sur la même durée de référence.
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="t-smag" tabindex="0">
+            <table class="ledger bareme">
+              <thead>
+                <tr><th>Minimum</th><th>Secteur</th><th class="num">Montant 2026</th></tr>
+              </thead>
+              <tbody>
+<!-- CHIFFRES:SMAG:START -->
+                <tr><td>SMIG</td><td>Privé non agricole</td><td class="num mono">17,92 MAD/h (191 h)<br />3 422,72 MAD/mois</td></tr>
+                <tr><td>SMAG</td><td>Agricole</td><td class="num mono">97,44 MAD/jour</td></tr>
+<!-- CHIFFRES:SMAG:END -->
+              </tbody>
+            </table>
+          </div>
+          <p class="note-fp">
+            Le SMAG 2026 est de 97,44 MAD par jour. Un salarié agricole relève du SMAG,
+            pas du SMIG : le simulateur de cet article est calibré pour le privé non
+            agricole (CNSS, AMO, IR sur 191 heures).
+          </p>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-2027">
+          <h2 id="t-2027">Le SMIG change-t-il en 2027 ?</h2>
+          <p>
+            À ce stade, le projet de loi de finances 2027 ne comporte aucune mesure de
+            revalorisation du SMIG : le montant de 3 422,72 MAD/mois reste la référence
+            tant qu'un nouveau décret n'est pas publié. Le barème IR 2027 change
+            (exonération portée à 5 000,00 MAD/mois, soit 60 000 MAD/an, frais
+            professionnels à 45 %), mais au SMIG le SNI 2027 (1 651,81 MAD) reste sous
+            la première tranche : l'IR reste nul et le net à payer inchangé à
+            4 192,03 MAD avec panier et transport.
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="t-2027" tabindex="0">
+            <table class="ledger bareme compare">
+              <thead>
+                <tr><th>Indicateur</th><th class="num">2026</th><th class="num">2027 (PLF)</th></tr>
+              </thead>
+              <tbody>
+<!-- CHIFFRES:IR2027:START -->
+                <tr><td>Frais professionnels (déduction)</td><td class="num mono">35 % → 1 197,95</td><td class="num mono">45 % → 1 540,22</td></tr>
+                <tr><td>SNI (assiette de l’IR)</td><td class="num mono">1 994,08</td><td class="num mono">1 651,81</td></tr>
+                <tr><td>IR net</td><td class="num mono">0,00</td><td class="num mono">0,00</td></tr>
+                <tr><td>Net à payer</td><td class="num mono">4 192,03</td><td class="num mono">4 192,03</td></tr>
+<!-- CHIFFRES:IR2027:END -->
+              </tbody>
+            </table>
+          </div>
+          <p class="note-fp">
+            Le détail du barème 2027 : <a href="/bareme-ir-2027">tranches et taux IR 2027</a>.
+            L'écart de net entre les deux millésimes se mesure dans le
+            <a href="/salaire-net-2027">comparateur 2027–2031</a>.
+          </p>
+        </section>
+
+<!-- CHIFFRES:BANDEAU:START -->
+        <a class="bandeau" href="/">
+          <span class="badge-nouveau">Simulateur</span>
+          <span class="bandeau-texte"><b>Votre net au SMIG ou au-delà</b><small>Brut de base, panier, transport, CNSS, AMO, CIMR, IR : votre bulletin au centime.</small></span>
+          <span class="bandeau-cta">Calculer<span class="bandeau-fleche" aria-hidden="true">→</span></span>
+        </a>
+<!-- CHIFFRES:BANDEAU:END -->
+
+        <section class="card faq" aria-labelledby="t-faq">
+          <h2 id="t-faq">Questions fréquentes — SMIG Maroc</h2>
+<!-- SEO:FAQ-BODY:START -->
+      <div class="qa">
+        <h3>Quel est le montant du SMIG au Maroc en 2026 ?</h3>
+        <p>Le SMIG est de 17,92 MAD par heure, soit 3 422,72 MAD par mois sur la base de 191 heures, depuis le 1er janvier 2026 (décret n° 2.25.983, Bulletin officiel n° 7469). En 2025, il était de 17,10 MAD/heure et 3 266,10 MAD/mois : la revalorisation 2026 représente +0,82 MAD/heure et +156,62 MAD/mois, soit +4,80 %.</p>
+      </div>
+      <div class="qa">
+        <h3>Le SMIG est-il un salaire brut ou net ?</h3>
+        <p>Le SMIG est un brut de base : il fixe le minimum du salaire brut, pas le net à payer. Au SMIG, avec le profil courant (panier 500, transport 500, AMO, sans CIMR ni personne à charge), le net à payer ressort à 4 192,03 MAD. Sans panier ni transport, il tombe à 3 192,03 MAD : la CNSS (153,34 MAD) et l'AMO (77,35 MAD) sont retenues, mais l'IR est nul car le SNI (1 994,08 MAD) reste sous la première tranche.</p>
+      </div>
+      <div class="qa">
+        <h3>Quelle est la différence entre le SMIG et le SMAG ?</h3>
+        <p>Le SMIG s'applique au secteur privé non agricole : 17,92 MAD/heure, soit 3 422,72 MAD/mois sur 191 heures. Le SMAG s'applique au secteur agricole : 97,44 MAD/jour. Les deux minimums n'utilisent pas la même base (heure contre jour) et ne sont pas interchangeables : un salarié agricole ne peut pas convertir directement son SMAG en SMIG mensuel.</p>
+      </div>
+      <div class="qa">
+        <h3>Le SMIG augmente-t-il en 2027 ?</h3>
+        <p>À ce stade, le projet de loi de finances 2027 ne comporte aucune mesure de revalorisation du SMIG : le montant de 3 422,72 MAD/mois reste la référence tant qu'un nouveau décret n'est pas publié. Le barème IR 2027 change (exonération portée à 60 000 MAD/an, frais professionnels à 45 %), mais au SMIG le SNI 2027 (1 651,81 MAD) reste sous la première tranche : l'IR reste nul et le net à payer inchangé à 4 192,03 MAD avec panier et transport.</p>
+      </div>
+      <div class="qa">
+        <h3>Comment vérifier le net de mon bulletin au SMIG ?</h3>
+        <p>Partez du brut de base (au moins 3 422,72 MAD), ajoutez le panier et le transport, puis retirez la CNSS (4,48 % sur 6 000 MAD maximum), l'AMO (2,26 %), la CIMR éventuelle et l'IR net. Au SMIG, l'IR est nul : le net dépend surtout des indemnités et de la CIMR. Le simulateur recalcule votre cas exact avec vos personnes à charge et votre taux CIMR.</p>
+      </div>
+<!-- SEO:FAQ-BODY:END -->
+        </section>
+
+        <footer class="foot">
+<!-- SEO:FOOTER:START -->
+        <span><a href="/">← Simulateur 2026</a> · <a href="/salaire-net-2027">Comparateur PLF 2027</a> · <a href="/bareme-ir-2026">Barème IR 2026</a> · <a href="/bareme-ir-2027">Barème IR 2027</a></span>
+        <span>Textes : <a href="https://www.tax.gov.ma" target="_blank" rel="noopener noreferrer">CGI/DGI</a> · Décret 2.25.983 · BO 7469 · CGI art. 73</span>
+        <span>Portails : <a href="https://www.cnss.ma" target="_blank" rel="noopener noreferrer">CNSS</a> · <a href="https://damancom.ma" target="_blank" rel="noopener noreferrer">DamanCom</a> · <a href="https://www.cimr.ma" target="_blank" rel="noopener noreferrer">CIMR</a></span>
+        <span>Montants vérifiés le 02/12/2026</span>
+<!-- SEO:FOOTER:END -->
+        </footer>
+      </main>
+    </div>
+    <script type="module" src="/src/smig.ts"></script>
+  </body>
+</html>
