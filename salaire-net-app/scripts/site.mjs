@@ -442,6 +442,77 @@ export const LIEN_SMIG = {
   label: 'SMIG Maroc : montant et salaire net',
 };
 
+// ---------------------------------------------------------------------------
+// Build 6/7 — page F4 « Heures supplémentaires » (art. 184, 198, 201-202 du
+// Code du travail ; décret 2-04-570, BO 5280). Première page outil HS → net :
+// quatre majorations (25 / 50 / 50 / 100 %), taux horaire sur 191 h, HS
+// cotisables et imposables. Chiffres = src/heuresSupp.ts (composition read-only
+// du moteur), re-vérifiés ≤ 0,02 MAD par scripts/chiffres-heures-supp.mjs à
+// chaque build. FAQ wording lexiqué (CONTEXT.md : brut de base, SBI, SNI, FP =
+// déduction fiscale, net à payer).
+// ---------------------------------------------------------------------------
+
+/** FAQ dédiée F4 : visible (.qa) ET graphe FAQPage — même source. */
+export const FAQ_HEURES_SUPP = [
+  {
+    q: 'Combien rapportent 10 heures supplémentaires à 10 000 MAD de brut ?',
+    a: "À 10 000 MAD de brut de base (52,36 MAD/h), dix heures de jour en semaine à +25 % rapportent 654,50 MAD de brut. Le net à payer passe de 9 903,64 à 10 400,53 MAD, soit +496,89 MAD : l'AMO prélève 14,79 MAD de plus et l'IR 142,82 MAD, tandis que la CNSS reste plafonnée à 268,80 MAD. À +50 %, le gain net monte à 596,26 MAD ; à +100 %, à 795,01 MAD.",
+  },
+  {
+    q: 'Quelles majorations pour les heures supplémentaires au Maroc ?',
+    a: "L'article 201 du Code du travail prévoit quatre cas : +25 % entre 6 h et 21 h un jour ouvrable, +50 % entre 21 h et 6 h, +50 % le jour du repos hebdomadaire entre 6 h et 21 h, et +100 % le jour du repos entre 21 h et 6 h. La majoration du repos reste due même si un repos compensateur est accordé. Au SMIG, le taux horaire passe ainsi de 17,92 à 22,40 MAD (+25 %), 26,88 MAD (+50 %) ou 35,84 MAD (+100 %).",
+  },
+  {
+    q: 'Les heures supplémentaires sont-elles cotisables et imposables ?',
+    a: "Oui : elles s'ajoutent au brut du mois et suivent le régime du salaire. Elles entrent dans l'assiette de la CNSS (4,48 %, plafond 6 000 MAD/mois), de l'AMO (2,26 %) et de l'IR, après frais professionnels. Elles sont payées avec le salaire du mois (article 198). Le panier et le transport, eux, restent hors bases : ils s'ajoutent au net sans être majorés ni cotisés.",
+  },
+  {
+    q: 'Quel est le contingent annuel d’heures supplémentaires ?',
+    a: "La durée légale est de 44 heures par semaine, soit 2 288 heures par an dans les activités non agricoles (article 184). Le contingent annuel est de 80 heures par salarié, porté à 100 heures après consultation des délégués des salariés (décret n° 2-04-570, Bulletin officiel n° 5280). En paie, le taux horaire est couramment calculé sur 191 heures par mois (2 288 ÷ 12 ≈ 190,67).",
+  },
+  {
+    q: 'Quel net pour les heures supplémentaires en 2027 ?',
+    a: "Le PLF 2027 (projet n° 60-26) ne modifie pas les majorations de l'article 201 : elles restent de 25 % à 100 %. Seul l'IR change. À 10 000 MAD de brut avec dix heures à +25 %, le net 2027 ressort à 10 865,93 MAD contre 10 400,53 MAD en 2026, et le gain net des heures passe de 496,89 à 519,58 MAD. Ces montants restent indicatifs jusqu'à la publication du barème au Bulletin officiel.",
+  },
+];
+
+export const PAGE_HEURES_SUPP = {
+  fichier: 'heures-supplementaires.html',
+  chemin: 'heures-supplementaires',
+  titre: `Heures supplémentaires Maroc ${ANNEE} : calcul et net à payer`,
+  description: `Le calcul des heures supplémentaires au Maroc en ${ANNEE} : majorations de 25 % à 100 % (art. 201), taux horaire, HS cotisables et imposables, net à payer calculé au centime.`,
+  ogDescription:
+    '10 heures à +25 % sur 10 000 MAD : 654,50 MAD de HS, +496,89 MAD de net. Taux horaire, majorations 25–100 % et net calculé au centime.',
+  ogImage: 'og-heures-supplementaires-1200x630.png',
+  nomApp: `Heures supplémentaires Maroc ${ANNEE} — calcul et net`,
+  faq: FAQ_HEURES_SUPP,
+};
+
+/** Pied de page F4 : maillage outils + barème 2026 + SMIG + textes du Code du
+ *  travail. Date = vérification humaine des références et oracles (03/12/2026),
+ *  re-vérifiée automatiquement par le build à chaque run. */
+export const FOOT_HEURES_SUPP = {
+  maillage: [
+    { href: '/', label: '← Simulateur 2026' },
+    { href: '/salaire-net-2027', label: 'Comparateur PLF 2027' },
+    { href: '/bareme-ir-2026', label: 'Barème IR 2026' },
+    { href: '/smig-maroc', label: 'SMIG Maroc 2026' },
+  ],
+  textes: {
+    url: 'https://www.tax.gov.ma',
+    label: 'CGI/DGI',
+    refs: 'Code du travail art. 184, 198, 201-202 · décret 2-04-570 · CGI art. 73',
+  },
+  dateVerification: '03/12/2026',
+};
+
+/** Maillage entrant F4 (ADR §4) : home, comparateur, barèmes 2026/2027, SMIG
+ *  et guides F6 ; href verrouillé par site.test, ancres en prose des pages. */
+export const LIEN_HEURES_SUPP = {
+  href: `/${PAGE_HEURES_SUPP.chemin}`,
+  label: 'Heures supplémentaires : calcul et net',
+};
+
 /** Métadonnées de la page principale (simulateur, millésime ANNEE). */
 export const PAGE_HOME = {
   slug: '',

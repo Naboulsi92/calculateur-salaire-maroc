@@ -1,0 +1,428 @@
+<!doctype html>
+<!-- Build 6/7 — vague pages FR (ADR 0001). Page outil « heures supplémentaires →
+     net » : quatre majorations de l'article 201 (25 / 50 / 50 / 100 %), calcul
+     du taux horaire sur 191 h, HS cotisables et imposables, net par le moteur
+     sans modification de src/calcul.ts. Chiffres éditoriaux stampés au build
+     par scripts/chiffres-heures-supp.mjs ; SEO stampé par scripts/seo.mjs. -->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- SEO:HEAD:START -->
+    <title>Heures supplémentaires Maroc 2026 : calcul et net à payer</title>
+    <meta name="description" content="Le calcul des heures supplémentaires au Maroc en 2026 : majorations de 25 % à 100 % (art. 201), taux horaire, HS cotisables et imposables, net à payer calculé au centime." />
+    <!-- Domaine : source unique scripts/site.mjs (commande npm run seo) -->
+    <link rel="canonical" href="https://calculateur-salaire.ma/heures-supplementaires" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#0e6b4a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_MA" />
+    <meta property="og:url" content="https://calculateur-salaire.ma/heures-supplementaires" />
+    <meta property="og:title" content="Heures supplémentaires Maroc 2026 : calcul et net à payer" />
+    <meta property="og:description" content="10 heures à +25 % sur 10 000 MAD : 654,50 MAD de HS, +496,89 MAD de net. Taux horaire, majorations 25–100 % et net calculé au centime." />
+    <meta property="og:image" content="https://calculateur-salaire.ma/og-heures-supplementaires-1200x630.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Heures supplémentaires Maroc 2026 : calcul et net à payer" />
+    <meta name="twitter:description" content="10 heures à +25 % sur 10 000 MAD : 654,50 MAD de HS, +496,89 MAD de net. Taux horaire, majorations 25–100 % et net calculé au centime." />
+    <meta name="twitter:image" content="https://calculateur-salaire.ma/og-heures-supplementaires-1200x630.png" />
+<!-- SEO:HEAD:END -->
+<!-- SEO:FAQ-JSONLD:START -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Heures supplémentaires Maroc 2026 — calcul et net",
+          "url": "https://calculateur-salaire.ma/heures-supplementaires",
+          "inLanguage": "fr",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web",
+          "isAccessibleForFree": true,
+          "dateModified": "2026-12-03",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "MAD"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Combien rapportent 10 heures supplémentaires à 10 000 MAD de brut ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "À 10 000 MAD de brut de base (52,36 MAD/h), dix heures de jour en semaine à +25 % rapportent 654,50 MAD de brut. Le net à payer passe de 9 903,64 à 10 400,53 MAD, soit +496,89 MAD : l'AMO prélève 14,79 MAD de plus et l'IR 142,82 MAD, tandis que la CNSS reste plafonnée à 268,80 MAD. À +50 %, le gain net monte à 596,26 MAD ; à +100 %, à 795,01 MAD."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Quelles majorations pour les heures supplémentaires au Maroc ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "L'article 201 du Code du travail prévoit quatre cas : +25 % entre 6 h et 21 h un jour ouvrable, +50 % entre 21 h et 6 h, +50 % le jour du repos hebdomadaire entre 6 h et 21 h, et +100 % le jour du repos entre 21 h et 6 h. La majoration du repos reste due même si un repos compensateur est accordé. Au SMIG, le taux horaire passe ainsi de 17,92 à 22,40 MAD (+25 %), 26,88 MAD (+50 %) ou 35,84 MAD (+100 %)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Les heures supplémentaires sont-elles cotisables et imposables ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Oui : elles s'ajoutent au brut du mois et suivent le régime du salaire. Elles entrent dans l'assiette de la CNSS (4,48 %, plafond 6 000 MAD/mois), de l'AMO (2,26 %) et de l'IR, après frais professionnels. Elles sont payées avec le salaire du mois (article 198). Le panier et le transport, eux, restent hors bases : ils s'ajoutent au net sans être majorés ni cotisés."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Quel est le contingent annuel d’heures supplémentaires ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "La durée légale est de 44 heures par semaine, soit 2 288 heures par an dans les activités non agricoles (article 184). Le contingent annuel est de 80 heures par salarié, porté à 100 heures après consultation des délégués des salariés (décret n° 2-04-570, Bulletin officiel n° 5280). En paie, le taux horaire est couramment calculé sur 191 heures par mois (2 288 ÷ 12 ≈ 190,67)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Quel net pour les heures supplémentaires en 2027 ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Le PLF 2027 (projet n° 60-26) ne modifie pas les majorations de l'article 201 : elles restent de 25 % à 100 %. Seul l'IR change. À 10 000 MAD de brut avec dix heures à +25 %, le net 2027 ressort à 10 865,93 MAD contre 10 400,53 MAD en 2026, et le gain net des heures passe de 496,89 à 519,58 MAD. Ces montants restent indicatifs jusqu'à la publication du barème au Bulletin officiel."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+<!-- SEO:FAQ-JSONLD:END -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+<!-- ANCHOR:BEACON:START -->
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "459376a51ea04058a85d25dc9b758bb9"}'></script>
+<!-- ANCHOR:BEACON:END -->
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Code du travail · Maroc · art. 201-202</p>
+          <h1><!-- CHIFFRES:H1:START -->
+Heures supplémentaires au Maroc 2026 : +25 % à +100 %
+          <!-- CHIFFRES:H1:END --></h1>
+        </div>
+        <div class="masthead-droite">
+          <nav class="seg-nav" aria-label="Choisir le simulateur">
+            <a href="/"><b>Simulateur</b><span>2026</span></a>
+            <a href="/salaire-net-2027"><b>Comparateur</b><span>2027–2031</span></a>
+          </nav>
+          <div class="stamp" aria-hidden="true">
+<!-- CHIFFRES:STAMP:START -->
+<span>HS 2026</span><strong>+25 % à +100 %</strong>
+<!-- CHIFFRES:STAMP:END -->
+          </div>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card form-card" aria-labelledby="t-entrees">
+          <h2 id="t-entrees">Vos heures supplémentaires</h2>
+
+          <label class="field">
+            <span>Brut de base mensuel (MAD)</span>
+            <input id="brut" type="number" min="0" step="0.01" inputmode="decimal" value="10000" />
+            <small>Assiette des majorations : salaire et accessoires, hors frais, pourboires et allocations familiales (art. 202).</small>
+          </label>
+
+          <label class="field">
+            <span>Panier + transport (MAD)</span>
+            <input id="indemnites" type="number" min="0" step="0.01" inputmode="decimal" value="1000" />
+            <small>Indemnités versées, exclues des bases de cotisations et d'impôt.</small>
+          </label>
+
+          <div class="row2">
+            <label class="field">
+              <span>Jour ouvrable, jour</span>
+              <input id="hs-jour25" type="number" min="0" step="0.5" inputmode="decimal" value="10" />
+              <small id="taux-jour25">+25 % · 65,45 MAD/h</small>
+            </label>
+            <label class="field">
+              <span>Jour ouvrable, nuit</span>
+              <input id="hs-nuit50" type="number" min="0" step="0.5" inputmode="decimal" value="0" />
+              <small id="taux-nuit50">+50 % · 78,54 MAD/h</small>
+            </label>
+            <label class="field">
+              <span>Repos hebdo, jour</span>
+              <input id="hs-reposJour50" type="number" min="0" step="0.5" inputmode="decimal" value="0" />
+              <small id="taux-reposJour50">+50 % · 78,54 MAD/h</small>
+            </label>
+            <label class="field">
+              <span>Repos hebdo, nuit</span>
+              <input id="hs-reposNuit100" type="number" min="0" step="0.5" inputmode="decimal" value="0" />
+              <small id="taux-reposNuit100">+100 % · 104,72 MAD/h</small>
+            </label>
+          </div>
+
+          <p class="note-fp">
+            Taux horaire = brut de base ÷ 191 heures. Les heures de nuit vont de 21 h à 6 h ;
+            le repos hebdomadaire est le jour de repos fixé pour le salarié (art. 201).
+          </p>
+        </section>
+
+        <section class="card slip" aria-labelledby="t-resultats" aria-live="polite">
+          <h2 id="t-resultats">Bulletin — net avec HS</h2>
+
+          <div class="nets">
+            <div class="net-main">
+              <span>Net avec HS</span>
+              <strong id="net-avec" class="mono">—</strong>
+            </div>
+            <div class="net-alt">
+              <span>Net sans HS</span>
+              <strong id="net-sans" class="mono">—</strong>
+            </div>
+            <div class="net-ecart">
+              <span>Gain net des HS</span>
+              <strong id="gain" class="mono pos">—</strong>
+              <small id="gain-detail">—</small>
+            </div>
+          </div>
+
+          <div class="badges">
+            <span id="badge-taux" class="badge">—</span>
+            <span id="badge-hs" class="badge ghost">—</span>
+            <span id="badge-tranche" class="badge ghost">—</span>
+          </div>
+
+          <p class="note-eq">Détail des heures supplémentaires</p>
+          <div class="table-scroll" role="region" aria-label="Détail des heures supplémentaires" tabindex="0">
+            <table class="ledger compact">
+              <thead>
+                <tr><th>Cas</th><th class="num">Heures</th><th class="num">Montant</th></tr>
+              </thead>
+              <tbody id="lignes-hs"></tbody>
+            </table>
+          </div>
+
+          <p class="note-eq">Bulletin du mois</p>
+          <div class="table-scroll" role="region" aria-label="Bulletin du mois" tabindex="0">
+            <table class="ledger compact">
+              <thead>
+                <tr><th>Ligne</th><th class="num">Mensuel</th></tr>
+              </thead>
+              <tbody id="lignes-bulletin"></tbody>
+            </table>
+          </div>
+
+          <p class="note-fp">
+            FP = déduction fiscale, affichée en positif : elle n'est pas prélevée du salaire,
+            elle réduit l'IR. CNSS, AMO et IR net sont les seules lignes prélevées.
+          </p>
+        </section>
+      </main>
+
+      <section class="card editorial" aria-labelledby="t-taux">
+        <h2 id="t-taux"><!-- CHIFFRES:H2-TAUX:START -->
+Heures supplémentaires : de 65,45 à 104,72 MAD l'heure
+        <!-- CHIFFRES:H2-TAUX:END --></h2>
+        <p>
+          Le taux horaire de référence est le brut de base divisé par 191 heures
+          (44 heures par semaine, 2 288 heures par an). À 10 000 MAD de brut, il
+          ressort à <b>52,36 MAD</b>. L'article 201 du Code du travail applique
+          ensuite quatre majorations, selon l'horaire et le jour.
+        </p>
+        <div class="table-scroll" role="region" aria-labelledby="t-taux" tabindex="0">
+          <table class="ledger bareme">
+            <thead>
+              <tr><th>Cas (article 201)</th><th class="num">Majoration</th><th class="num">Taux majoré</th></tr>
+            </thead>
+            <tbody>
+<!-- CHIFFRES:TAUX:START -->
+              <tr><td>Jour ouvrable, de jour</td><td class="num mono">+25 %</td><td class="num mono">65,45 MAD</td></tr>
+              <tr><td>Jour ouvrable, de nuit</td><td class="num mono">+50 %</td><td class="num mono">78,54 MAD</td></tr>
+              <tr><td>Repos hebdomadaire, de jour</td><td class="num mono">+50 %</td><td class="num mono">78,54 MAD</td></tr>
+              <tr><td>Repos hebdomadaire, de nuit</td><td class="num mono">+100 %</td><td class="num mono">104,72 MAD</td></tr>
+<!-- CHIFFRES:TAUX:END -->
+            </tbody>
+          </table>
+        </div>
+        <p class="note-fp">
+          Base : 10 000 MAD de brut de base, soit 52,36 MAD/h. Le taux majoré est
+          arrondi au centime avant multiplication par les heures. Le panier et le
+          transport n'entrent pas dans l'assiette (article 202) : ils s'ajoutent au
+          net, mais ne gonflent pas la majoration.
+        </p>
+      </section>
+
+      <section class="card editorial" aria-labelledby="t-exemple">
+        <h2 id="t-exemple"><!-- CHIFFRES:H2-EXEMPLE:START -->
+Dix heures supplémentaires : de +496,89 à +795,01 MAD de net
+        <!-- CHIFFRES:H2-EXEMPLE:END --></h2>
+        <p>
+          À 10 000 MAD de brut de base, dix heures supplémentaires de jour en semaine
+          (10 h × 65,45 MAD) rapportent <b>654,50 MAD de brut</b>. Le net à payer passe
+          de 9 903,64 à <b>10 400,53 MAD</b>, soit <b>+496,89 MAD</b> : l'AMO prélève
+          14,79 MAD sur ces heures et l'IR 142,82 MAD, tandis que la CNSS est déjà
+          plafonnée à 268,80 MAD. À +50 %, les mêmes dix heures rapportent 785,40 MAD
+          de brut et 596,26 MAD de net ; à +100 %, 1 047,20 MAD et 795,01 MAD.
+        </p>
+        <div class="table-scroll" role="region" aria-labelledby="t-exemple" tabindex="0">
+          <table class="ledger bareme">
+            <thead>
+              <tr><th>Dix heures à</th><th class="num">Net avec HS</th><th class="num">Gain net</th></tr>
+            </thead>
+            <tbody>
+<!-- CHIFFRES:EXEMPLE:START -->
+              <tr><td>+25 %</td><td class="num mono">10 400,53</td><td class="num mono">+496,89</td></tr>
+              <tr><td>+50 %</td><td class="num mono">10 499,90</td><td class="num mono">+596,26</td></tr>
+              <tr><td>+100 %</td><td class="num mono">10 698,65</td><td class="num mono">+795,01</td></tr>
+<!-- CHIFFRES:EXEMPLE:END -->
+            </tbody>
+          </table>
+        </div>
+        <h3 id="t-bulletin">Le détail du bulletin à +25 %</h3>
+        <p>
+          Le panier et le transport (1 000 MAD) restent hors des bases de cotisations
+          et d'impôt : ils s'ajoutent au net sans être majorés. Le bulletin du mois
+          se lit alors ligne à ligne.
+        </p>
+        <div class="table-scroll" role="region" aria-labelledby="t-bulletin" tabindex="0">
+          <table class="ledger compact">
+            <thead>
+              <tr><th>Ligne</th><th class="num">Mensuel</th></tr>
+            </thead>
+            <tbody>
+<!-- CHIFFRES:BULLETIN:START -->
+              <tr><td>Heures supplémentaires (10 h × 65,45)</td><td class="num mono">+654,50</td></tr>
+              <tr class="strong"><td>Brut total (SBI)</td><td class="num mono">10 654,50</td></tr>
+              <tr><td>Panier + transport</td><td class="num mono">+1 000,00</td></tr>
+              <tr><td>Total gains</td><td class="num mono">11 654,50</td></tr>
+              <tr><td>CNSS (4,48 %, plafonnée)</td><td class="num mono">−268,80</td></tr>
+              <tr><td>AMO (2,26 %)</td><td class="num mono">−240,79</td></tr>
+              <tr><td>Frais professionnels (25 %, déduction fiscale)</td><td class="num mono">2 663,63</td></tr>
+              <tr class="strong"><td>SNI (assiette de l'IR)</td><td class="num mono">7 481,28</td></tr>
+              <tr><td>IR net (T4 · 30%)</td><td class="num mono">−744,38</td></tr>
+              <tr class="net-row"><td>Net à payer</td><td class="num mono">10 400,53</td></tr>
+<!-- CHIFFRES:BULLETIN:END -->
+            </tbody>
+          </table>
+        </div>
+        <p class="note-fp">
+          Les heures supplémentaires sont cotisables et imposables ; elles sont payées
+          avec le salaire du mois (article 198). Le bulletin complet, sans HS, est
+          calculé par le <a href="/">simulateur</a> ; le barème IR applicable est
+          détaillé dans <a href="/bareme-ir-2026">le barème IR 2026</a>.
+        </p>
+      </section>
+
+      <section class="card editorial" aria-labelledby="t-droit">
+        <h2 id="t-droit">Quand une heure est-elle supplémentaire ?</h2>
+        <p>
+          La durée légale est de 44 heures par semaine, soit 2 288 heures par an dans
+          les activités non agricoles (article 184). En paie, le taux horaire est
+          couramment calculé sur 191 heures par mois (2 288 ÷ 12 ≈ 190,67). Une heure
+          n'est supplémentaire qu'au-delà de cette durée : elle doit être demandée par
+          l'employeur et payée avec le salaire du mois (article 198).
+        </p>
+        <ul>
+          <li><b>25 %</b> entre 6 h et 21 h un jour ouvrable ; <b>50 %</b> entre 21 h et 6 h.</li>
+          <li><b>50 %</b> le jour du repos hebdomadaire entre 6 h et 21 h ; <b>100 %</b> entre 21 h et 6 h.</li>
+          <li>
+            La majoration de 50 % ou 100 % du repos hebdomadaire reste due même si un
+            repos compensateur est accordé (article 201).
+          </li>
+          <li>
+            Le contingent annuel est de <b>80 heures</b> par salarié, porté à
+            <b>100 heures</b> après consultation des délégués des salariés
+            (décret n° 2-04-570, BO n° 5280).
+          </li>
+        </ul>
+        <p>
+          Au SMIG (17,92 MAD/h), l'heure majorée passe à 22,40 MAD : dix heures à
+          +25 % ajoutent 224,00 MAD de brut mais 208,90 MAD de net — la CNSS passe de
+          153,34 à 163,37 MAD et l'AMO de 77,35 à 82,42 MAD, tandis que l'IR reste nul.
+          Le <a href="/smig-maroc">SMIG Maroc 2026</a> détaille ce bulletin.
+        </p>
+      </section>
+
+      <section class="card editorial" aria-labelledby="t-2027">
+        <h2 id="t-2027">Heures supplémentaires en 2027 : quel net ?</h2>
+        <p>
+          Le PLF 2027 (projet n° 60-26) ne touche pas aux majorations de l'article 201 :
+          elles restent de 25 % à 100 %. Ce qui change, c'est l'IR appliqué à ces
+          heures. À 10 000 MAD de brut avec dix heures à +25 %, le net 2027 ressort à
+          10 865,93 MAD contre 10 400,53 MAD en 2026 ; le gain net des heures
+          supplémentaires passe de 496,89 à 519,58 MAD.
+        </p>
+        <div class="table-scroll" role="region" aria-labelledby="t-2027" tabindex="0">
+          <table class="ledger bareme compare">
+            <thead>
+              <tr><th>Indicateur</th><th class="num">2026</th><th class="num">2027 (PLF)</th></tr>
+            </thead>
+            <tbody>
+<!-- CHIFFRES:IR2027:START -->
+              <tr><td>Net sans HS</td><td class="num mono">9 903,64</td><td class="num mono">10 346,35</td></tr>
+              <tr><td>Net avec 10 HS à +25 %</td><td class="num mono">10 400,53</td><td class="num mono">10 865,93</td></tr>
+              <tr><td>Gain net des HS</td><td class="num mono">+496,89</td><td class="num mono">+519,58</td></tr>
+              <tr><td>IR net avec HS</td><td class="num mono">744,38</td><td class="num mono">278,98</td></tr>
+<!-- CHIFFRES:IR2027:END -->
+            </tbody>
+          </table>
+        </div>
+        <p class="note-fp">
+          Barème 2027 : projet non voté, indicatif jusqu'à la publication au Bulletin
+          officiel. Détail dans <a href="/bareme-ir-2027">le barème IR 2027</a> et
+          comparaison complète dans <a href="/salaire-net-2027">le comparateur 2027</a>.
+        </p>
+      </section>
+
+<!-- CHIFFRES:BANDEAU:START -->
+        <a class="bandeau" href="/">
+          <span class="badge-nouveau">Simulateur</span>
+          <span class="bandeau-texte"><b>Votre bulletin complet, hors heures supplémentaires</b><small>Brut de base, panier, transport, CNSS, AMO, CIMR, IR : le net au centime.</small></span>
+          <span class="bandeau-cta">Calculer<span class="bandeau-fleche" aria-hidden="true">→</span></span>
+        </a>
+<!-- CHIFFRES:BANDEAU:END -->
+
+      <section class="card faq" aria-labelledby="t-faq">
+        <h2 id="t-faq">Questions fréquentes — heures supplémentaires</h2>
+<!-- SEO:FAQ-BODY:START -->
+      <div class="qa">
+        <h3>Combien rapportent 10 heures supplémentaires à 10 000 MAD de brut ?</h3>
+        <p>À 10 000 MAD de brut de base (52,36 MAD/h), dix heures de jour en semaine à +25 % rapportent 654,50 MAD de brut. Le net à payer passe de 9 903,64 à 10 400,53 MAD, soit +496,89 MAD : l'AMO prélève 14,79 MAD de plus et l'IR 142,82 MAD, tandis que la CNSS reste plafonnée à 268,80 MAD. À +50 %, le gain net monte à 596,26 MAD ; à +100 %, à 795,01 MAD.</p>
+      </div>
+      <div class="qa">
+        <h3>Quelles majorations pour les heures supplémentaires au Maroc ?</h3>
+        <p>L'article 201 du Code du travail prévoit quatre cas : +25 % entre 6 h et 21 h un jour ouvrable, +50 % entre 21 h et 6 h, +50 % le jour du repos hebdomadaire entre 6 h et 21 h, et +100 % le jour du repos entre 21 h et 6 h. La majoration du repos reste due même si un repos compensateur est accordé. Au SMIG, le taux horaire passe ainsi de 17,92 à 22,40 MAD (+25 %), 26,88 MAD (+50 %) ou 35,84 MAD (+100 %).</p>
+      </div>
+      <div class="qa">
+        <h3>Les heures supplémentaires sont-elles cotisables et imposables ?</h3>
+        <p>Oui : elles s'ajoutent au brut du mois et suivent le régime du salaire. Elles entrent dans l'assiette de la CNSS (4,48 %, plafond 6 000 MAD/mois), de l'AMO (2,26 %) et de l'IR, après frais professionnels. Elles sont payées avec le salaire du mois (article 198). Le panier et le transport, eux, restent hors bases : ils s'ajoutent au net sans être majorés ni cotisés.</p>
+      </div>
+      <div class="qa">
+        <h3>Quel est le contingent annuel d’heures supplémentaires ?</h3>
+        <p>La durée légale est de 44 heures par semaine, soit 2 288 heures par an dans les activités non agricoles (article 184). Le contingent annuel est de 80 heures par salarié, porté à 100 heures après consultation des délégués des salariés (décret n° 2-04-570, Bulletin officiel n° 5280). En paie, le taux horaire est couramment calculé sur 191 heures par mois (2 288 ÷ 12 ≈ 190,67).</p>
+      </div>
+      <div class="qa">
+        <h3>Quel net pour les heures supplémentaires en 2027 ?</h3>
+        <p>Le PLF 2027 (projet n° 60-26) ne modifie pas les majorations de l'article 201 : elles restent de 25 % à 100 %. Seul l'IR change. À 10 000 MAD de brut avec dix heures à +25 %, le net 2027 ressort à 10 865,93 MAD contre 10 400,53 MAD en 2026, et le gain net des heures passe de 496,89 à 519,58 MAD. Ces montants restent indicatifs jusqu'à la publication du barème au Bulletin officiel.</p>
+      </div>
+<!-- SEO:FAQ-BODY:END -->
+      </section>
+
+      <footer class="foot">
+<!-- SEO:FOOTER:START -->
+        <span><a href="/">← Simulateur 2026</a> · <a href="/salaire-net-2027">Comparateur PLF 2027</a> · <a href="/bareme-ir-2026">Barème IR 2026</a> · <a href="/smig-maroc">SMIG Maroc 2026</a></span>
+        <span>Textes : <a href="https://www.tax.gov.ma" target="_blank" rel="noopener noreferrer">CGI/DGI</a> · Code du travail art. 184, 198, 201-202 · décret 2-04-570 · CGI art. 73</span>
+        <span>Portails : <a href="https://www.cnss.ma" target="_blank" rel="noopener noreferrer">CNSS</a> · <a href="https://damancom.ma" target="_blank" rel="noopener noreferrer">DamanCom</a> · <a href="https://www.cimr.ma" target="_blank" rel="noopener noreferrer">CIMR</a></span>
+        <span>Barèmes vérifiés le 03/12/2026</span>
+<!-- SEO:FOOTER:END -->
+      </footer>
+    </div>
+    <script type="module" src="/src/heuresSuppPage.ts"></script>
+  </body>
+</html>

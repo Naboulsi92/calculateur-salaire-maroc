@@ -11,11 +11,12 @@
     "chiffres-bareme-2026": "node scripts/chiffres-bareme-2026.mjs",
     "chiffres-bareme-2027": "node scripts/chiffres-bareme-2027.mjs",
     "chiffres-smig": "node scripts/chiffres-smig.mjs",
+    "chiffres-heures-supp": "node scripts/chiffres-heures-supp.mjs",
     "og": "node scripts/og.mjs",
-    "build": "npm run chiffres && npm run chiffres-10000 && npm run chiffres-bareme-2026 && npm run chiffres-bareme-2027 && npm run chiffres-smig && npm run seo && tsc && vite build",
+    "build": "npm run chiffres && npm run chiffres-10000 && npm run chiffres-bareme-2026 && npm run chiffres-bareme-2027 && npm run chiffres-smig && npm run chiffres-heures-supp && npm run seo && tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:e2e": "node tests/e2e.mjs && node tests/e2e-responsive.mjs && node tests/e2e-comparateur.mjs && node tests/e2e-salaire8000.mjs && node tests/e2e-salaire10000.mjs && node tests/e2e-bareme-2026.mjs && node tests/e2e-bareme-2027.mjs && node tests/e2e-smig.mjs && node tests/verif-masthead.mjs && node tests/verif-seg-nav.mjs"
+    "test:e2e": "node tests/e2e.mjs && node tests/e2e-responsive.mjs && node tests/e2e-comparateur.mjs && node tests/e2e-salaire8000.mjs && node tests/e2e-salaire10000.mjs && node tests/e2e-bareme-2026.mjs && node tests/e2e-bareme-2027.mjs && node tests/e2e-smig.mjs && node tests/e2e-heures-supp.mjs && node tests/verif-masthead.mjs && node tests/verif-seg-nav.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

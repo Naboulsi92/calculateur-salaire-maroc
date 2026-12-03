@@ -54,7 +54,8 @@ const p10000 = await mesure(new URL('salaire-net-10000', PREVIEW_URL).href);
 const pBareme = await mesure(new URL('bareme-ir-2026', PREVIEW_URL).href);
 const pBareme2027 = await mesure(new URL('bareme-ir-2027', PREVIEW_URL).href);
 const pSmig = await mesure(new URL('smig-maroc', PREVIEW_URL).href);
-const guides = [p8000, p10000, pBareme, pBareme2027, pSmig];
+const pHs = await mesure(new URL('heures-supplementaires', PREVIEW_URL).href);
+const guides = [p8000, p10000, pBareme, pBareme2027, pSmig, pHs];
 
 const memesPills =
   home.pills[0] === home.pills[1] &&
@@ -91,4 +92,4 @@ if (!home.aligneDroite || !comp.aligneDroite || guides.some((g) => !g.aligneDroi
   throw new Error(`sélecteur non aligné avec le tampon: home=${home.aligneDroite} comp=${comp.aligneDroite} 8000=${p8000.aligneDroite} 10000=${p10000.aligneDroite} bareme=${pBareme.aligneDroite} bareme2027=${pBareme2027.aligneDroite} smig=${pSmig.aligneDroite}`);
 
 await browser.close();
-console.log('MASTHEAD OK', JSON.stringify({ home, comp, p8000, p10000, pBareme, pBareme2027, pSmig }));
+console.log('MASTHEAD OK', JSON.stringify({ home, comp, p8000, p10000, pBareme, pBareme2027, pSmig, pHs }));

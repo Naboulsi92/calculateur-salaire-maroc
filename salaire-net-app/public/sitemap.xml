@@ -31,6 +31,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://calculateur-salaire.ma/heures-supplementaires</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://calculateur-salaire.ma/salaire-net-8000</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>

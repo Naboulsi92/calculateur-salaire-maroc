@@ -14,6 +14,7 @@ for (const [url, nom] of [
   [new URL('bareme-ir-2026', PREVIEW_URL).href, 'bareme'],
   [new URL('bareme-ir-2027', PREVIEW_URL).href, 'bareme2027'],
   [new URL('smig-maroc', PREVIEW_URL).href, 'smig'],
+  [new URL('heures-supplementaires', PREVIEW_URL).href, 'heures-supp'],
 ]) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(250);

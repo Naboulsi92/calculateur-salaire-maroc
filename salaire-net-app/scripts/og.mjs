@@ -156,6 +156,23 @@ const IMAGES = [
       'compact',
     ),
   },
+  {
+    // Build 6/7 — F4 « Heures supplémentaires » (art. 201-202, outil HS → net).
+    nom: 'og-heures-supplementaires-1200x630.png',
+    html: page(
+      {
+        eyebrow: `Heures supplémentaires · Maroc · Code du travail`,
+        titre: 'Heures supplémentaires',
+        sub: `+25 % à +100 % · taux horaire sur 191 h · le net à payer calculé au centime`,
+      },
+      [
+        { cls: 'badge', text: 'Article 201' },
+        { cls: 'big', text: '+25 → 100 %' },
+        { cls: 'badge', text: 'net calculé' },
+      ],
+      'compact',
+    ),
+  },
 ];
 
 const browser = await chromium.launch();
