@@ -6,7 +6,7 @@ professionnels, foyer fiscal 600/pers.). Les règles vivent dans le code :
 barèmes en données (`src/baremes.ts`), moteur pur (`src/calcul.ts`), verrou
 golden tests (`tests/baremes-2027.test.ts`, `tests/calcul.test.ts`).
 
-**8 pages** (build multi-pages) :
+**9 pages** (build multi-pages) :
 
 - `/` — simulateur IR 2026 (barèmes en vigueur)
 - `/salaire-net-2027` — comparateur 2027+ vs 2026 (chips 2027–2031, badge
@@ -22,6 +22,8 @@ golden tests (`tests/baremes-2027.test.ts`, `tests/calcul.test.ts`).
 - `/heures-supplementaires` — outil HS → net : quatre majorations de l'article
   201 (25 / 50 / 50 / 100 %), taux horaire sur 191 h, HS cotisables et
   imposables, bulletin et comparaison IR 2027
+- `/guides` — hub : une ligne par outil et par guide (8 pages), chiffre
+  d'accroche moteur ; porte la 3ᵉ pill « Guides » du sélecteur
 
 Production : https://calculateur-salaire.ma/
 (déploiement auto Cloudflare **Workers Builds** à chaque push sur `master` :
@@ -33,25 +35,27 @@ devDependency et la config de déploiement vit dans
 
 - `npm run dev` — serveur de développement (http://localhost:5173/)
 - `npm run chiffres` / `chiffres-10000` / `chiffres-bareme-2026` /
-  `chiffres-bareme-2027` / `chiffres-smig` / `chiffres-heures-supp` —
-  re-vérifient les oracles moteur (≤ 0,02 MAD) et stampent les régions
-  `CHIFFRES` des pages guides, barèmes, SMIG et heures supplémentaires
-  (bloquants : un écart arrête le build ; le script 2027 exige
-  `statut: 'projet'`, le script SMIG exige `SMIG_ANNEE === ANNEE`)
-- `npm run seo` — régénère head/FAQ/footer + bandeaux des **8 pages**
+  `chiffres-bareme-2027` / `chiffres-smig` / `chiffres-heures-supp` /
+  `chiffres-guides` — re-vérifient les oracles moteur (≤ 0,02 MAD) et stampent
+  les régions `CHIFFRES` des pages guides, barèmes, SMIG, heures
+  supplémentaires et du hub (bloquants : un écart arrête le build ; le script
+  2027 exige `statut: 'projet'`, le script SMIG exige
+  `SMIG_ANNEE === ANNEE`, le script du hub vérifie les 8 liens)
+- `npm run seo` — régénère head/FAQ/footer + bandeaux des **9 pages**
   (`index.html`, `salaire-net-2027.html`, `salaire-net-8000.html`,
   `salaire-net-10000.html`, `bareme-ir-2026.html`, `bareme-ir-2027.html`,
-  `smig-maroc.html`, `heures-supplementaires.html`), `robots.txt`,
-  `sitemap.xml` (8 URL) depuis `scripts/site.mjs` (source unique, dont le domaine)
-- `npm run og` — régénère les 8 images OG 1200×630 (Chromium)
-- `npm run build` — `chiffres` ×6 + `seo` + `tsc` + build Vite multi-pages (`dist/`)
+  `smig-maroc.html`, `heures-supplementaires.html`, `guides.html`),
+  `robots.txt`, `sitemap.xml` (9 URL) depuis `scripts/site.mjs` (source
+  unique, dont le domaine)
+- `npm run og` — régénère les 9 images OG 1200×630 (Chromium)
+- `npm run build` — `chiffres` ×7 + `seo` + `tsc` + build Vite multi-pages (`dist/`)
 - `npx vitest run` — tests unitaires (`tests/*.test.ts`, dont les golden
   barèmes 2026–2031 et les contrôles de la source unique SEO)
 - `node tests/e2e.mjs` / `node tests/e2e-responsive.mjs` /
   `node tests/e2e-comparateur.mjs` / `node tests/e2e-salaire8000.mjs` /
   `node tests/e2e-salaire10000.mjs` / `node tests/e2e-bareme-2026.mjs` /
   `node tests/e2e-bareme-2027.mjs` / `node tests/e2e-smig.mjs` /
-  `node tests/e2e-heures-supp.mjs` — Playwright
+  `node tests/e2e-heures-supp.mjs` / `node tests/e2e-guides.mjs` — Playwright
   (nécessite `npm run preview -- --port 4173` au préalable)
 
 ## Structure
@@ -65,8 +69,8 @@ devDependency et la config de déploiement vit dans
   (codes smig/cimr-fiscal/fp-plafonne)
 - `src/comparateur.ts` — adaptateur de la page comparateur (pattern `main.ts`)
 - `src/salaire8000.ts` / `src/salaire10000.ts` — adapters des guides F6 (count-up)
-- `src/baremeIr2026.ts` / `src/baremeIr2027.ts` / `src/smig.ts` — entrées CSS
-  seules des pages barème et SMIG (aucun JS de calcul)
+- `src/baremeIr2026.ts` / `src/baremeIr2027.ts` / `src/smig.ts` / `src/guides.ts`
+  — entrées CSS seules des pages barème, SMIG et hub (aucun JS de calcul)
 - `src/heuresSupp.ts` — logique pure des heures supplémentaires (art. 201-202) :
   taux horaire sur 191 h, quatre majorations, HS ajoutées au brut puis passées
   au moteur de paie inchangé
@@ -75,11 +79,11 @@ devDependency et la config de déploiement vit dans
 - `src/avertissements.ts` — formatage français partagé des avertissements
 - `src/main.ts` — adapter de rendu et libellés de la page principale
 - `src/format.ts` — formatage français unique (`mad/montant/pct/court/entier`)
-- `scripts/site.mjs` — source unique SEO des 8 pages (métadonnées, FAQ, maillage, bandeaux)
-- `scripts/seo.mjs` + `scripts/og.mjs` — stamping SEO idempotent 8 pages, images OG
+- `scripts/site.mjs` — source unique SEO des 9 pages (métadonnées, FAQ, maillage, bandeaux)
+- `scripts/seo.mjs` + `scripts/og.mjs` — stamping SEO idempotent 9 pages, images OG
 - `scripts/chiffres-*.mjs` — oracles moteur + stamping `CHIFFRES` des pages guides,
-  barèmes, SMIG et heures supplémentaires (dont le garde-fou de statut 2027, le
-  garde-fou d'année SMIG et le garde-fou constitutionnel HS 191 h / art. 201)
+  barèmes, SMIG, heures supplémentaires et hub (dont le garde-fou de statut 2027,
+  le garde-fou d'année SMIG et le garde-fou constitutionnel HS 191 h / art. 201)
 - `tests/baremes-2027.test.ts` — golden tests du registre (vecteurs exacts,
   frontières de tranches, plafonds FP, écart-net = −écart-IR)
 

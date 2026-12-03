@@ -17,8 +17,10 @@ async function mesure(url) {
     { timeout: 5000 },
   );
   // Le tampon (« 6 tranches », « PLF 2027 ») est rempli par le JS : la
-  // hauteur du masthead ne se stabilise qu'après. On attend la stabilisation
-  // (sinon la première mesure capture un état transitoire, ±3 px).
+  // hauteur du masthead ne se stabilise qu'après. On attend d'abord les
+  // polices (sans quoi un H1 mesuré en Georgia de secours peut compter une
+  // ligne de plus), puis la stabilisation (sinon ±3 px).
+  await page.evaluate(() => document.fonts.ready);
   let stable = 0;
   let dernier = 0;
   for (let i = 0; i < 20 && stable < 3; i++) {
@@ -55,19 +57,28 @@ const pBareme = await mesure(new URL('bareme-ir-2026', PREVIEW_URL).href);
 const pBareme2027 = await mesure(new URL('bareme-ir-2027', PREVIEW_URL).href);
 const pSmig = await mesure(new URL('smig-maroc', PREVIEW_URL).href);
 const pHs = await mesure(new URL('heures-supplementaires', PREVIEW_URL).href);
+const pHub = await mesure(new URL('guides', PREVIEW_URL).href);
 const guides = [p8000, p10000, pBareme, pBareme2027, pSmig, pHs];
 
 const memesPills =
   home.pills[0] === home.pills[1] &&
   comp.pills[0] === comp.pills[1] &&
-  guides.every((g) => g.pills[0] === g.pills[1]);
+  guides.every((g) => g.pills[0] === g.pills[1]) &&
+  pHub.pills[0] === pHub.pills[1];
 const memePaire =
   home.pills.join() === comp.pills.join() &&
-  guides.every((g) => g.pills.join() === home.pills.join());
-if (!memesPills) throw new Error(`pills inégales home=${home.pills} comp=${comp.pills} 8000=${p8000.pills} 10000=${p10000.pills} bareme=${pBareme.pills} bareme2027=${pBareme2027.pills} smig=${pSmig.pills}`);
-if (!memePaire) throw new Error(`paire de pills différente entre pages: home=${home.pills} comp=${comp.pills} 8000=${p8000.pills} 10000=${p10000.pills} bareme=${pBareme.pills} bareme2027=${pBareme2027.pills} smig=${pSmig.pills}`);
-if (home.droite !== comp.droite || guides.some((g) => home.droite !== g.droite))
-  throw new Error(`colonne droite hétérogène: home=${home.droite} comp=${comp.droite} 8000=${p8000.droite} 10000=${p10000.droite} bareme=${pBareme.droite} bareme2027=${pBareme2027.droite} smig=${pSmig.droite}`);
+  guides.every((g) => g.pills.join() === home.pills.join()) &&
+  pHub.pills.join() === home.pills.join();
+if (!memesPills) throw new Error(`pills inégales home=${home.pills} comp=${comp.pills} 8000=${p8000.pills} 10000=${p10000.pills} bareme=${pBareme.pills} bareme2027=${pBareme2027.pills} smig=${pSmig.pills} hs=${pHs.pills} hub=${pHub.pills}`);
+if (!memePaire) throw new Error(`trio de pills différent entre pages: home=${home.pills} comp=${comp.pills} 8000=${p8000.pills} 10000=${p10000.pills} bareme=${pBareme.pills} bareme2027=${pBareme2027.pills} smig=${pSmig.pills} hs=${pHs.pills} hub=${pHub.pills}`);
+if ([home, comp, pHub].some((p) => p.pills.length !== 3)) {
+  throw new Error(`3 pills attendues : home=${home.pills} comp=${comp.pills} hub=${pHub.pills}`);
+}
+if (home.pills.some((w) => w !== home.pills[0])) {
+  throw new Error(`pills de largeurs inégales : ${home.pills.join(',')}`);
+}
+if (home.droite !== comp.droite || guides.some((g) => home.droite !== g.droite) || home.droite !== pHub.droite)
+  throw new Error(`colonne droite hétérogène: home=${home.droite} comp=${comp.droite} 8000=${p8000.droite} 10000=${p10000.droite} bareme=${pBareme.droite} bareme2027=${pBareme2027.droite} smig=${pSmig.droite} hs=${pHs.droite} hub=${pHub.droite}`);
 // Tolérance 1 px : « LF » est injecté par le JS (id=lf-annee), la première
 // mesure domcontentloaded peut donc voir l'eyebrake home avant remplissage.
 if (Math.abs(home.mast - comp.mast) > 1) throw new Error(`hauteur d'en-tête hétérogène: home=${home.mast} comp=${comp.mast}`);
@@ -75,11 +86,16 @@ for (const g of guides) {
   if (Math.abs(home.mast - g.mast) > 1)
     throw new Error(`hauteur d'en-tête hétérogène: home=${home.mast} guide=${g.mast}`);
 }
+if (Math.abs(home.mast - pHub.mast) > 1)
+  throw new Error(`hauteur d'en-tête hétérogène: home=${home.mast} hub=${pHub.mast}`);
 if (!home.courant || !comp.courant || home.courant === comp.courant)
   throw new Error(`onglet actif manquant ou identique: home="${home.courant}" comp="${comp.courant}"`);
 for (const g of guides) {
   if (g.courant)
     throw new Error(`les pages guide ne doivent pas marquer d'onglet courant: "${g.courant}"`);
+}
+if (!pHub.courant || !pHub.courant.includes('Guides')) {
+  throw new Error(`le hub doit marquer la pill Guides courante: "${pHub.courant}"`);
 }
 
 // Le texte du plus long libellé ne doit jamais être coupé (172px ≥ intrinsic).
@@ -88,8 +104,8 @@ const deborde = await page.evaluate(() => {
   return a.scrollWidth > a.clientWidth + 1;
 });
 if (deborde) throw new Error('libellé de pill tronqué');
-if (!home.aligneDroite || !comp.aligneDroite || guides.some((g) => !g.aligneDroite))
-  throw new Error(`sélecteur non aligné avec le tampon: home=${home.aligneDroite} comp=${comp.aligneDroite} 8000=${p8000.aligneDroite} 10000=${p10000.aligneDroite} bareme=${pBareme.aligneDroite} bareme2027=${pBareme2027.aligneDroite} smig=${pSmig.aligneDroite}`);
+if (!home.aligneDroite || !comp.aligneDroite || guides.some((g) => !g.aligneDroite) || !pHub.aligneDroite)
+  throw new Error(`sélecteur non aligné avec le tampon: home=${home.aligneDroite} comp=${comp.aligneDroite} 8000=${p8000.aligneDroite} 10000=${p10000.aligneDroite} bareme=${pBareme.aligneDroite} bareme2027=${pBareme2027.aligneDroite} smig=${pSmig.aligneDroite} hs=${pHs.aligneDroite} hub=${pHub.aligneDroite}`);
 
 await browser.close();
-console.log('MASTHEAD OK', JSON.stringify({ home, comp, p8000, p10000, pBareme, pBareme2027, pSmig, pHs }));
+console.log('MASTHEAD OK', JSON.stringify({ home, comp, p8000, p10000, pBareme, pBareme2027, pSmig, pHs, pHub }));

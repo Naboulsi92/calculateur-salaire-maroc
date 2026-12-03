@@ -24,12 +24,12 @@
     --disp: 'Fraunces', Georgia, serif;
     --body: 'Inter', system-ui, sans-serif;
     /* Largeur de chaque pill du sélecteur : identique partout (02/11).
-       Deux lignes (nom + millésime) : 130 px ≥ « Comparateur » et
+       Trois pills depuis le build 7/7 (Guides) ; 120 px ≥ « Comparateur » et
        « 2027–2031 » sur une seule ligne chacun. */
-    --pill-largeur: 130px;
-    /* Largeur du sélecteur : deux pills + gap + padding, calculée → jamais de
-       débordement hors de la pastille (02/11, le texte touchait le bord). */
-    --seg-largeur: calc(2 * var(--pill-largeur) + 10px);
+    --pill-largeur: 120px;
+    /* Largeur du sélecteur : trois pills + gaps + padding, calculée → jamais
+       de débordement hors de la pastille (02/11, le texte touchait le bord). */
+    --seg-largeur: calc(3 * var(--pill-largeur) + 13px);
     /* Largeur de la colonne DROITE de l'en-tête = largeur du sélecteur :
        les pills collent au bord droit (02/11, demande utilisateur) et le
        tampon reste aligné à droite sous elles ; colonne identique home/compara-
@@ -60,13 +60,13 @@
   .masthead-droite { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
   .masthead-droite > .stamp { align-self: flex-end; }
   /* Sélecteur : pills sur DEUX LIGNES (nom + millésime, demande utilisateur
-     02/11) — largeur fixe --seg-largeur → paire identique sur les deux pages. */
-  .seg-nav { display: grid; grid-template-columns: repeat(2, var(--pill-largeur)); gap: 2px; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px; background: #fff; width: var(--seg-largeur); max-width: 100%; }
+     02/11) — largeur fixe --seg-largeur → trio identique sur toutes les pages. */
+  .seg-nav { display: grid; grid-template-columns: repeat(3, var(--pill-largeur)); gap: 2px; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px; background: #fff; width: var(--seg-largeur); max-width: 100%; }
   .seg-nav a { font-family: var(--mono); font-size: 12px; letter-spacing: 0.02em; color: var(--ink-soft); text-decoration: none; border-radius: 999px; padding: 6px 12px; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.25; transition: background 160ms ease, color 160ms ease; }
   .seg-nav a b { font-weight: 600; white-space: nowrap; }
   .seg-nav a span { white-space: nowrap; opacity: 0.85; }
-  /* Paire verrouillée : les deux pills font TOUJOURS la même largeur
-     (--pill-largeur), sur les deux pages et quel que soit l'onglet actif —
+  /* Trio verrouillé : les pills font TOUJOURS la même largeur
+     (--pill-largeur), sur toutes les pages et quel que soit l'onglet actif —
      la pilule active (aria-current) ne doit jamais grossir (02/11). */
   .seg-nav a { min-width: 0; }
   .seg-nav a:hover { background: var(--saffron-soft); color: var(--ink); }
@@ -195,6 +195,18 @@
   .editorial li { margin-bottom: 6px; }
   .editorial b { color: var(--ink); }
   .editorial a { color: var(--emerald-deep); font-weight: 600; }
+  /* Build 7/7 — hub /guides : une ligne par page, chiffre d'accroche à droite.
+     Liste éditoriale (pas un tableau) : elle reste lisible à 390 px et ne
+     duplique aucun style de carte. */
+  .editorial .guide-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .editorial .guide-list li { margin: 0; border-bottom: 1px solid var(--line); }
+  .editorial .guide-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 18px; align-items: center; padding: 12px 4px; color: inherit; text-decoration: none; }
+  .editorial .guide-list .guide-titre { font-weight: 600; color: var(--ink); font-size: 15px; }
+  .editorial .guide-list .guide-desc { grid-column: 1; font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+  .editorial .guide-list .guide-chiffre { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-family: var(--mono); font-size: 17px; font-weight: 600; color: var(--emerald-deep); white-space: nowrap; }
+  .editorial .guide-list .guide-chiffre small { display: block; font-family: var(--body); font-size: 10.5px; font-weight: 400; letter-spacing: 0.02em; color: var(--muted); margin-top: 2px; }
+  .editorial .guide-list a:hover { background: var(--saffron-soft); }
+  .editorial .guide-list a:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
 }
 
 @layer responsive {
@@ -255,7 +267,7 @@
     .bandeau { flex-direction: column; align-items: stretch; gap: 10px; }
     .bandeau-cta { margin-left: 0; justify-content: center; min-height: 44px; }
     .masthead { padding: 4px 4px 14px; gap: 6px; }
-    .masthead .seg-nav { grid-template-columns: repeat(2, max-content); width: auto; padding: 2px; }
+    .masthead .seg-nav { grid-template-columns: repeat(3, max-content); width: auto; padding: 2px; }
     .masthead .seg-nav a { min-height: 44px; padding: 5px 12px; }
     .masthead .seg-nav a span { display: none; }
     .masthead .stamp { padding: 8px 12px; }
@@ -266,6 +278,13 @@
     .foot { flex-direction: column; }
     .masthead-droite { flex-direction: column; align-items: flex-start; }
     .masthead .stamp { transform: none; }
+  }
+  /* Build 7/7 — le chiffre d'accroche du hub passe sous le texte sur petit
+     écran : la ligne reste entière, sans scroll horizontal. */
+  @media (max-width: 560px) {
+    .editorial .guide-list a { grid-template-columns: 1fr; }
+    .editorial .guide-list .guide-chiffre { grid-column: 1; grid-row: auto; display: flex; align-items: baseline; gap: 8px; text-align: left; margin-top: 2px; }
+    .editorial .guide-list .guide-chiffre small { display: inline; margin: 0; }
   }
 }
 

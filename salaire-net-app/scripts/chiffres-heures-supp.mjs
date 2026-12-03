@@ -186,7 +186,7 @@ try {
   region(
     FICHIER,
     'H1',
-    `Heures supplémentaires au Maroc ${ANNEE} : +25 % à +100 %`,
+    `Heures supplémentaires au Maroc ${ANNEE}`,
     'CHIFFRES',
   );
   region(

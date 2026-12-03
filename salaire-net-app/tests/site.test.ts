@@ -15,17 +15,20 @@ import {
   FAQ_10000,
   FAQ_BAREME_2026,
   FAQ_BAREME_2027,
+  FAQ_GUIDES,
   FAQ_HEURES_SUPP,
   FAQ_SMIG,
   FOOT_8000,
   FOOT_10000,
   FOOT_BAREME_2026,
   FOOT_BAREME_2027,
+  FOOT_GUIDES,
   FOOT_HEURES_SUPP,
   FOOT_SMIG,
   LIEN_BAREME_2026,
   LIEN_BAREME_2027,
   LIEN_COMPARATEUR,
+  LIEN_GUIDES,
   LIEN_HEURES_SUPP,
   LIEN_SMIG,
   LIEN_SNE8000,
@@ -35,6 +38,7 @@ import {
   PAGE_BAREME_2026,
   PAGE_BAREME_2027,
   PAGE_COMPARATEUR,
+  PAGE_GUIDES,
   PAGE_HEURES_SUPP,
   PAGE_HOME,
   PAGE_SMIG,
@@ -59,6 +63,7 @@ describe('JSON-LD servi — parsable par les moteurs (audit production)', () => 
     ['bareme-ir-2027.html', PAGE_BAREME_2027],
     ['smig-maroc.html', PAGE_SMIG],
     ['heures-supplementaires.html', PAGE_HEURES_SUPP],
+    ['guides.html', PAGE_GUIDES],
   ] as const) {
     it(`${nom} : graphe WebApplication + FAQPage (${page.faq.length} questions)`, () => {
       const html = readFileSync(join(RACINE_APP, nom), 'utf8');
@@ -208,8 +213,9 @@ describe('F6 8000 — page « Bulletin renforcé » (ticket 09, build 1/7)', () 
         PAGE_BAREME_2026.ogImage,
         PAGE_SMIG.ogImage,
         PAGE_HEURES_SUPP.ogImage,
+        PAGE_GUIDES.ogImage,
       ]).size,
-    ).toBe(7);
+    ).toBe(8);
     expect(PAGE_8000.nomApp).toContain('8 000');
   });
 
@@ -255,7 +261,7 @@ describe('F6 8000 — page « Bulletin renforcé » (ticket 09, build 1/7)', () 
     expect(page).toContain('href="/"');
   });
 
-  it('sitemap + robots régénérés : 8 URL, lastmod = DATE_MAJ courant', () => {
+  it('sitemap + robots régénérés : 9 URL, lastmod = DATE_MAJ courant', () => {
     const sitemap = readFileSync(join(RACINE_APP, 'public', 'sitemap.xml'), 'utf8');
     expect(sitemap).toContain(`<lastmod>${DATE_MAJ}</lastmod>`);
     for (const loc of [
@@ -265,6 +271,7 @@ describe('F6 8000 — page « Bulletin renforcé » (ticket 09, build 1/7)', () 
       `${SITE_URL}/${PAGE_BAREME_2027.chemin}`,
       `${SITE_URL}/${PAGE_SMIG.chemin}`,
       `${SITE_URL}/${PAGE_HEURES_SUPP.chemin}`,
+      `${SITE_URL}/${PAGE_GUIDES.chemin}`,
       `${SITE_URL}/${PAGE_8000.chemin}`,
       `${SITE_URL}/${PAGE_10000.chemin}`,
     ]) {
@@ -328,8 +335,9 @@ describe('F6 10000 — page « Bulletin renforcé » (ticket 10, build 2/7)', ()
         PAGE_BAREME_2026.ogImage,
         PAGE_SMIG.ogImage,
         PAGE_HEURES_SUPP.ogImage,
+        PAGE_GUIDES.ogImage,
       ]).size,
-    ).toBe(7);
+    ).toBe(8);
     expect(PAGE_10000.nomApp).toContain('10 000');
   });
 
@@ -389,7 +397,7 @@ describe('F6 10000 — page « Bulletin renforcé » (ticket 10, build 2/7)', ()
     expect(page).toContain('href="/salaire-net-8000"');
   });
 
-  it('sitemap + robots régénérés : 8 URL, lastmod = DATE_MAJ courant', () => {
+  it('sitemap + robots régénérés : 9 URL, lastmod = DATE_MAJ courant', () => {
     const sitemap = readFileSync(join(RACINE_APP, 'public', 'sitemap.xml'), 'utf8');
     expect(sitemap).toContain(`<lastmod>${DATE_MAJ}</lastmod>`);
     for (const loc of [
@@ -399,6 +407,7 @@ describe('F6 10000 — page « Bulletin renforcé » (ticket 10, build 2/7)', ()
       `${SITE_URL}/${PAGE_BAREME_2027.chemin}`,
       `${SITE_URL}/${PAGE_SMIG.chemin}`,
       `${SITE_URL}/${PAGE_HEURES_SUPP.chemin}`,
+      `${SITE_URL}/${PAGE_GUIDES.chemin}`,
       `${SITE_URL}/${PAGE_8000.chemin}`,
       `${SITE_URL}/${PAGE_10000.chemin}`,
     ]) {
@@ -462,8 +471,9 @@ describe('F2 2026 — page « Barème IR 2026 » (ticket 12, build 3/7)', () => 
         PAGE_BAREME_2026.ogImage,
         PAGE_SMIG.ogImage,
         PAGE_HEURES_SUPP.ogImage,
+        PAGE_GUIDES.ogImage,
       ]).size,
-    ).toBe(7);
+    ).toBe(8);
     expect(PAGE_BAREME_2026.nomApp).toContain('Barème IR 2026');
   });
 
@@ -529,10 +539,10 @@ describe('F2 2026 — page « Barème IR 2026 » (ticket 12, build 3/7)', () => 
     expect(page).toContain('href="/salaire-net-2027"');
   });
 
-  it('sitemap + robots régénérés : 8 URL exactement, lastmod = DATE_MAJ courant', () => {
+  it('sitemap + robots régénérés : 9 URL exactement, lastmod = DATE_MAJ courant', () => {
     const sitemap = readFileSync(join(RACINE_APP, 'public', 'sitemap.xml'), 'utf8');
     expect(sitemap).toContain(`<lastmod>${DATE_MAJ}</lastmod>`);
-    expect(sitemap.match(/<loc>/g)).toHaveLength(8);
+    expect(sitemap.match(/<loc>/g)).toHaveLength(9);
     for (const loc of [
       `${SITE_URL}/`,
       `${SITE_URL}/${PAGE_COMPARATEUR.chemin}`,
@@ -540,6 +550,7 @@ describe('F2 2026 — page « Barème IR 2026 » (ticket 12, build 3/7)', () => 
       `${SITE_URL}/${PAGE_BAREME_2027.chemin}`,
       `${SITE_URL}/${PAGE_SMIG.chemin}`,
       `${SITE_URL}/${PAGE_HEURES_SUPP.chemin}`,
+      `${SITE_URL}/${PAGE_GUIDES.chemin}`,
       `${SITE_URL}/${PAGE_8000.chemin}`,
       `${SITE_URL}/${PAGE_10000.chemin}`,
     ]) {
@@ -578,8 +589,9 @@ describe('F2 2027 — page « Barème IR 2027 » (ticket 13, build 4/7)', () => 
         PAGE_BAREME_2027.ogImage,
         PAGE_SMIG.ogImage,
         PAGE_HEURES_SUPP.ogImage,
+        PAGE_GUIDES.ogImage,
       ]).size,
-    ).toBe(8);
+    ).toBe(9);
     expect(PAGE_BAREME_2027.nomApp).toContain('Barème IR 2027');
   });
 
@@ -667,9 +679,9 @@ describe('F2 2027 — page « Barème IR 2027 » (ticket 13, build 4/7)', () => 
     }
   });
 
-  it('sitemap : 8 URL, barème 2027 en priority 0.8 après le barème 2026', () => {
+  it('sitemap : 9 URL, barème 2027 en priority 0.8 après le barème 2026', () => {
     const sitemap = readFileSync(join(RACINE_APP, 'public', 'sitemap.xml'), 'utf8');
-    expect(sitemap.match(/<loc>/g)).toHaveLength(8);
+    expect(sitemap.match(/<loc>/g)).toHaveLength(9);
     const bloc2027 = new RegExp(
       `<loc>${SITE_URL.replace(/\./g, '\\.')}/${PAGE_BAREME_2027.chemin}</loc>\\s*` +
         `<lastmod>${DATE_MAJ}</lastmod>\\s*<changefreq>monthly</changefreq>\\s*<priority>0.8</priority>`,
@@ -790,9 +802,9 @@ describe('F3 SMIG — page « SMIG Maroc » (ticket 14, build 5/7)', () => {
     }
   });
 
-  it('sitemap : 8 URL, SMIG en priority 0.7 après le barème 2027', () => {
+  it('sitemap : 9 URL, SMIG en priority 0.7 après le barème 2027', () => {
     const sitemap = readFileSync(join(RACINE_APP, 'public', 'sitemap.xml'), 'utf8');
-    expect(sitemap.match(/<loc>/g)).toHaveLength(8);
+    expect(sitemap.match(/<loc>/g)).toHaveLength(9);
     expect(sitemap.indexOf(`/${PAGE_BAREME_2027.chemin}</loc>`)).toBeLessThan(
       sitemap.indexOf(`/${PAGE_SMIG.chemin}</loc>`),
     );
@@ -834,8 +846,9 @@ describe('F4 HS — page « Heures supplémentaires » (build 6/7)', () => {
         PAGE_BAREME_2027.ogImage,
         PAGE_SMIG.ogImage,
         PAGE_HEURES_SUPP.ogImage,
+        PAGE_GUIDES.ogImage,
       ]).size,
-    ).toBe(8);
+    ).toBe(9);
     expect(PAGE_HEURES_SUPP.nomApp).toContain('Heures supplémentaires');
   });
 
@@ -933,9 +946,9 @@ describe('F4 HS — page « Heures supplémentaires » (build 6/7)', () => {
     }
   });
 
-  it('sitemap : 8 URL, HS en priority 0.7 après le SMIG', () => {
+  it('sitemap : 9 URL, HS en priority 0.7 après le SMIG', () => {
     const sitemap = readFileSync(join(RACINE_APP, 'public', 'sitemap.xml'), 'utf8');
-    expect(sitemap.match(/<loc>/g)).toHaveLength(8);
+    expect(sitemap.match(/<loc>/g)).toHaveLength(9);
     expect(sitemap.indexOf(`/${PAGE_SMIG.chemin}</loc>`)).toBeLessThan(
       sitemap.indexOf(`/${PAGE_HEURES_SUPP.chemin}</loc>`),
     );
@@ -954,6 +967,163 @@ describe('F4 HS — page « Heures supplémentaires » (build 6/7)', () => {
     expect(FOOT_HEURES_SUPP.maillage.some((l) => l.href === '/')).toBe(true);
     expect(FOOT_HEURES_SUPP.maillage.some((l) => l.href === '/bareme-ir-2026')).toBe(true);
     expect(FOOT_HEURES_SUPP.maillage.some((l) => l.href === '/smig-maroc')).toBe(true);
+  });
+});
+
+describe('Hub /guides — page finale de la vague (build 7/7)', () => {
+  const PAGE = 'guides.html';
+
+  it('chemin public, titre ≤ 59 car, OG dédiée et unique parmi les 9 pages', () => {
+    expect(PAGE_GUIDES.chemin).toBe('guides');
+    expect(PAGE_GUIDES.fichier).toBe(PAGE);
+    expect(PAGE_GUIDES.titre).toContain('Guides');
+    expect(PAGE_GUIDES.titre).toContain('Maroc');
+    expect(PAGE_GUIDES.titre.length).toBeLessThanOrEqual(59);
+    expect(PAGE_GUIDES.description.length).toBeGreaterThanOrEqual(50);
+    expect(PAGE_GUIDES.ogImage).toBe('og-guides-1200x630.png');
+    expect(
+      new Set([
+        PAGE_HOME.ogImage,
+        PAGE_COMPARATEUR.ogImage,
+        PAGE_8000.ogImage,
+        PAGE_10000.ogImage,
+        PAGE_BAREME_2026.ogImage,
+        PAGE_BAREME_2027.ogImage,
+        PAGE_SMIG.ogImage,
+        PAGE_HEURES_SUPP.ogImage,
+        PAGE_GUIDES.ogImage,
+      ]).size,
+    ).toBe(9);
+    expect(PAGE_GUIDES.nomApp).toContain('Guides');
+  });
+
+  it('FAQ hub : 5 Q/R substantielles (double source body + JSON-LD)', () => {
+    expect(FAQ_GUIDES).toBe(PAGE_GUIDES.faq);
+    expect(PAGE_GUIDES.faq.length).toBeGreaterThanOrEqual(5);
+    for (const { q, a } of PAGE_GUIDES.faq) {
+      expect(q.length).toBeGreaterThan(10);
+      expect(a.length).toBeGreaterThan(80);
+    }
+  });
+
+  it('lexique (CONTEXT.md) : brut de base, déduction fiscale, jamais palier', () => {
+    const tout = [
+      PAGE_GUIDES.titre,
+      PAGE_GUIDES.description,
+      PAGE_GUIDES.ogDescription,
+      ...FAQ_GUIDES.map(({ q, a }) => `${q} ${a}`),
+    ].join(' ');
+    expect(tout).toContain('brut de base');
+    expect(tout).not.toMatch(/palier/i);
+    const html = readFileSync(join(RACINE_APP, PAGE), 'utf8');
+    expect(html).toContain('déduction fiscale');
+    expect(html).not.toContain('retenue fiscale');
+    expect(html).toContain('article 201');
+  });
+
+  it('régions CHIFFRES : 5 régions, 8 lignes de hub, aucun count-up', () => {
+    const html = readFileSync(join(RACINE_APP, PAGE), 'utf8');
+    for (const reg of ['H1', 'STAMP', 'HUB-OUTILS', 'HUB-GUIDES', 'BANDEAU']) {
+      expect(html).toContain(`CHIFFRES:${reg}:START`);
+    }
+    expect(html.match(/class="guide-titre"/g)).toHaveLength(8);
+    expect(html.match(/class="guide-chiffre"/g)).toHaveLength(8);
+    expect(html.match(/data-n="/g)).toBeNull();
+    expect(html).toContain('src="/src/guides.ts"');
+  });
+
+  it('les 8 liens du hub couvrent exactement les pages de la vague', () => {
+    const html = readFileSync(join(RACINE_APP, PAGE), 'utf8');
+    const hrefs = [
+      '/',
+      `/${PAGE_COMPARATEUR.chemin}`,
+      `/${PAGE_8000.chemin}`,
+      `/${PAGE_10000.chemin}`,
+      `/${PAGE_BAREME_2026.chemin}`,
+      `/${PAGE_BAREME_2027.chemin}`,
+      `/${PAGE_SMIG.chemin}`,
+      `/${PAGE_HEURES_SUPP.chemin}`,
+    ];
+    for (const href of hrefs) {
+      expect(html, `le hub doit lier ${href}`).toContain(`href="${href}"`);
+    }
+    expect(new Set(hrefs).size).toBe(8);
+    // Le hub ne se liste pas lui-même : la pill « Guides » du sélecteur pointe
+    // /guides, mais les deux listes générées (outils + guides) n'en contiennent
+    // aucune ligne.
+    const listes = html.slice(
+      html.indexOf('CHIFFRES:HUB-OUTILS:START'),
+      html.indexOf('CHIFFRES:HUB-GUIDES:END'),
+    );
+    expect(listes.length).toBeGreaterThan(0);
+    expect(listes.match(/class="guide-titre"/g)).toHaveLength(8);
+    expect(listes).not.toContain(`href="/${PAGE_GUIDES.chemin}"`);
+  });
+
+  it('oracles moteur présents dans le HTML stampé (anti-drift au centime)', () => {
+    const html = readFileSync(join(RACINE_APP, PAGE), 'utf8')
+      .replace(/\u202f/g, ' ')
+      .replace(/\u00a0/g, ' ');
+    for (const token of [
+      '9 903,64',
+      '7 671,06',
+      '10 126,92',
+      '601,56',
+      '158,85',
+      '442,71',
+      '3 422,72',
+      '4 192,03',
+      '496,89',
+      '10 346,35',
+      '654,50',
+    ]) {
+      expect(html, `le hub doit afficher ${token}`).toContain(token);
+    }
+  });
+
+  it('sitemap : 9 URL, hub en priority 0.6 après le SMIG et les HS', () => {
+    const sitemap = readFileSync(join(RACINE_APP, 'public', 'sitemap.xml'), 'utf8');
+    expect(sitemap.match(/<loc>/g)).toHaveLength(9);
+    expect(sitemap.indexOf(`/${PAGE_HEURES_SUPP.chemin}</loc>`)).toBeLessThan(
+      sitemap.indexOf(`/${PAGE_GUIDES.chemin}</loc>`),
+    );
+    const bloc = new RegExp(
+      `<loc>${SITE_URL.replace(/\./g, '\\.')}/${PAGE_GUIDES.chemin}</loc>\\s*` +
+        `<lastmod>${DATE_MAJ}</lastmod>\\s*<changefreq>monthly</changefreq>\\s*<priority>0.6</priority>`,
+    );
+    expect(sitemap).toMatch(bloc);
+  });
+
+  it('pill « Guides » sur les 9 pages, courante sur le hub uniquement', () => {
+    expect(LIEN_GUIDES.href).toBe(`/${PAGE_GUIDES.chemin}`);
+    expect(LIEN_GUIDES.label).toContain('guides');
+    for (const fichier of [
+      'index.html',
+      'salaire-net-2027.html',
+      'salaire-net-8000.html',
+      'salaire-net-10000.html',
+      'bareme-ir-2026.html',
+      'bareme-ir-2027.html',
+      'smig-maroc.html',
+      'heures-supplementaires.html',
+      'guides.html',
+    ]) {
+      const html = readFileSync(join(RACINE_APP, fichier), 'utf8');
+      expect(html, `${fichier} doit porter la pill Guides`).toContain(
+        `href="/${PAGE_GUIDES.chemin}"`,
+      );
+    }
+    const hub = readFileSync(join(RACINE_APP, PAGE), 'utf8');
+    expect(hub).toContain(`href="/${PAGE_GUIDES.chemin}" aria-current="page"`);
+  });
+
+  it('footer hub : date de vérification datée + maillage outils/textes', () => {
+    expect(FOOT_GUIDES.dateVerification).toBe('03/12/2026');
+    expect(FOOT_GUIDES.textes.label).toBe('CGI/DGI');
+    expect(FOOT_GUIDES.textes.refs).toContain('Code du travail');
+    for (const href of ['/', '/salaire-net-2027', '/bareme-ir-2026', '/smig-maroc', '/heures-supplementaires']) {
+      expect(FOOT_GUIDES.maillage.some((l) => l.href === href)).toBe(true);
+    }
   });
 });
 

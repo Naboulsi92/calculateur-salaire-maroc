@@ -16,6 +16,7 @@ import {
   FOOT_10000,
   FOOT_BAREME_2026,
   FOOT_BAREME_2027,
+  FOOT_GUIDES,
   FOOT_HEURES_SUPP,
   FOOT_SMIG,
   GOOGLE_SITE_VERIFICATION,
@@ -27,6 +28,7 @@ import {
   PAGE_BAREME_2026,
   PAGE_BAREME_2027,
   PAGE_COMPARATEUR,
+  PAGE_GUIDES,
   PAGE_HEURES_SUPP,
   PAGE_HOME,
   PAGE_SMIG,
@@ -154,6 +156,11 @@ const footerHeuresSupp = `        <span>${FOOT_HEURES_SUPP.maillage.map((l) => `
         <span>Portails : ${PORTAILS.map((p) => `${externe(p.url, esc(p.nom))}`).join(' · ')}</span>
         <span>Barèmes vérifiés le ${esc(FOOT_HEURES_SUPP.dateVerification)}</span>`;
 
+const footerGuides = `        <span>${FOOT_GUIDES.maillage.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join(' · ')}</span>
+        <span>Textes : ${externe(FOOT_GUIDES.textes.url, esc(FOOT_GUIDES.textes.label))} · ${esc(FOOT_GUIDES.textes.refs)}</span>
+        <span>Portails : ${PORTAILS.map((p) => `${externe(p.url, esc(p.nom))}`).join(' · ')}</span>
+        <span>Montants vérifiés le ${esc(FOOT_GUIDES.dateVerification)}</span>`;
+
 // -- D24 : bandeau d'entrée visible vers le comparateur (home uniquement).
 // Marqueur SEO + verbe d'action dans une pastille CTA : le lien doit se lire
 // comme un bouton menant à une autre page (feedback utilisateur 02/11).
@@ -202,7 +209,7 @@ function inject(path, after, snippet, name) {
 const footer404 = `        <a class="lien primaire" href="${PAGE_HOME.chemin ? `/${PAGE_HOME.chemin}` : '/'}">${esc(LIEN_404_HOME)}</a>
         <a class="lien" href="/${PAGE_COMPARATEUR.chemin}">${esc(LIEN_404_COMPARATEUR)}</a>`;
 
-// -- robots.txt / sitemap.xml : fichiers entièrement générés (8 URL).
+// -- robots.txt / sitemap.xml : fichiers entièrement générés (9 URL).
 const robots = `User-agent: *
 Allow: /
 Sitemap: ${SITE_URL}/sitemap.xml
@@ -216,6 +223,7 @@ const URLS_SITEMAP = [
   { loc: urlDe(PAGE_HEURES_SUPP), changefreq: 'monthly', priority: '0.7' },
   { loc: urlDe(PAGE_8000), changefreq: 'monthly', priority: '0.7' },
   { loc: urlDe(PAGE_10000), changefreq: 'monthly', priority: '0.7' },
+  { loc: urlDe(PAGE_GUIDES), changefreq: 'monthly', priority: '0.6' },
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -266,11 +274,15 @@ region(PAGE_HEURES_SUPP.fichier, 'HEAD', headPage(PAGE_HEURES_SUPP));
 region(PAGE_HEURES_SUPP.fichier, 'FAQ-BODY', faqBody(PAGE_HEURES_SUPP.faq));
 region(PAGE_HEURES_SUPP.fichier, 'FAQ-JSONLD', jsonLd(PAGE_HEURES_SUPP));
 region(PAGE_HEURES_SUPP.fichier, 'FOOTER', footerHeuresSupp);
+region(PAGE_GUIDES.fichier, 'HEAD', headPage(PAGE_GUIDES));
+region(PAGE_GUIDES.fichier, 'FAQ-BODY', faqBody(PAGE_GUIDES.faq));
+region(PAGE_GUIDES.fichier, 'FAQ-JSONLD', jsonLd(PAGE_GUIDES));
+region(PAGE_GUIDES.fichier, 'FOOTER', footerGuides);
 region('404.html', 'FOOTER', footer404);
 writeFileSync(insideRoot('public/robots.txt'), robots);
 writeFileSync(insideRoot('public/sitemap.xml'), sitemap);
 
-// -- Analytics : balise beacon (les 9 pages) + meta/fichier de vérification GSC.
+// -- Analytics : balise beacon (les 10 pages) + meta/fichier de vérification GSC.
 for (const f of [
   'index.html',
   PAGE_COMPARATEUR.fichier,
@@ -280,6 +292,7 @@ for (const f of [
   PAGE_BAREME_2027.fichier,
   PAGE_SMIG.fichier,
   PAGE_HEURES_SUPP.fichier,
+  PAGE_GUIDES.fichier,
   '404.html',
 ]) {
   inject(f, '</head>', beacon, 'BEACON');
@@ -294,7 +307,7 @@ if (GOOGLE_SITE_VERIFICATION) {
 }
 
 console.log(
-  `SEO OK : index.html + ${PAGE_COMPARATEUR.fichier} + ${PAGE_8000.fichier} + ${PAGE_10000.fichier} + ${PAGE_BAREME_2026.fichier} + ${PAGE_BAREME_2027.fichier} + ${PAGE_SMIG.fichier} + ${PAGE_HEURES_SUPP.fichier}, robots.txt, sitemap.xml (8 URL) régénérés depuis scripts/site.mjs` +
+  `SEO OK : index.html + ${PAGE_COMPARATEUR.fichier} + ${PAGE_8000.fichier} + ${PAGE_10000.fichier} + ${PAGE_BAREME_2026.fichier} + ${PAGE_BAREME_2027.fichier} + ${PAGE_SMIG.fichier} + ${PAGE_HEURES_SUPP.fichier} + ${PAGE_GUIDES.fichier}, robots.txt, sitemap.xml (9 URL) régénérés depuis scripts/site.mjs` +
     (CF_WEB_ANALYTICS_TOKEN ? ' · Cloudflare Web Analytics actif' : ' · Web Analytics inactif (token vide)') +
     (GOOGLE_SITE_VERIFICATION ? ' · vérification Search Console active' : ''),
 );

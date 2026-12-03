@@ -15,6 +15,7 @@ for (const [url, nom] of [
   [new URL('bareme-ir-2027', PREVIEW_URL).href, 'bareme2027'],
   [new URL('smig-maroc', PREVIEW_URL).href, 'smig'],
   [new URL('heures-supplementaires', PREVIEW_URL).href, 'heures-supp'],
+  [new URL('guides', PREVIEW_URL).href, 'guides'],
 ]) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(250);
@@ -24,6 +25,7 @@ for (const [url, nom] of [
     return {
       scrollWidth: document.documentElement.scrollWidth,
       navDepasse: nav.scrollWidth > nav.clientWidth,
+      nbPills: liens.length,
       pillLaPlusLarge: Math.round(Math.max(...liens.map((a) => a.getBoundingClientRect().width))),
       cibles44: liens.every((a) => a.getBoundingClientRect().height >= 44),
       courant: liens.find((a) => a.getAttribute('aria-current'))?.textContent.trim(),
@@ -31,6 +33,7 @@ for (const [url, nom] of [
   });
   console.log(nom, JSON.stringify(r));
   if (r.scrollWidth > 320) throw new Error(`${nom}: débordement horizontal à 320 px`);
+  if (r.nbPills !== 3) throw new Error(`${nom}: ${r.nbPills} pills au lieu de 3`);
 }
 
 // Clic via la pill, dans les deux sens.
@@ -42,6 +45,12 @@ console.log('clic home → comparateur: OK');
 await d.click('.seg-nav a[href="/"]');
 await d.waitForURL((u) => u.pathname === '/');
 console.log('clic comparateur → home: OK');
+await d.click('.seg-nav a[href="/guides"]');
+await d.waitForURL('**/guides');
+console.log('clic home → guides: OK');
+await d.click('.seg-nav a[href="/"]');
+await d.waitForURL((u) => u.pathname === '/');
+console.log('clic guides → home: OK');
 
 await browser.close();
 console.log('SEG NAV OK');

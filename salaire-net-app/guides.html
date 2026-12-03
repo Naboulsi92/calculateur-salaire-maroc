@@ -1,0 +1,324 @@
+<!doctype html>
+<!-- Build 7/7 — vague pages FR (ADR 0001). Hub `/guides` : une ligne par outil
+     et par guide, chiffre d'accroche moteur. Construit en dernier, quand la
+     liste est complète ; la 3e pill « Guides » du sélecteur naît ici.
+     Chiffres stampés par scripts/chiffres-guides.mjs (moteur, ≤ 0,02 MAD),
+     SEO stampé par scripts/seo.mjs depuis scripts/site.mjs. -->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- SEO:HEAD:START -->
+    <title>Guides salaire Maroc 2026 : brut, net, IR et SMIG</title>
+    <meta name="description" content="Les 6 guides et 2 outils du site : brut pour 8 000 ou 10 000 MAD net, barèmes IR 2026 et 2027, SMIG, heures supplémentaires. Chaque montant sort du moteur de paie." />
+    <!-- Domaine : source unique scripts/site.mjs (commande npm run seo) -->
+    <link rel="canonical" href="https://calculateur-salaire.ma/guides" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#0e6b4a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_MA" />
+    <meta property="og:url" content="https://calculateur-salaire.ma/guides" />
+    <meta property="og:title" content="Guides salaire Maroc 2026 : brut, net, IR et SMIG" />
+    <meta property="og:description" content="10 000 MAD brut → 9 903,64 MAD net · SMIG 3 422,72 MAD/mois · 10 h supplémentaires → +496,89 MAD. Tous les guides et outils, chiffrés par le même moteur." />
+    <meta property="og:image" content="https://calculateur-salaire.ma/og-guides-1200x630.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Guides salaire Maroc 2026 : brut, net, IR et SMIG" />
+    <meta name="twitter:description" content="10 000 MAD brut → 9 903,64 MAD net · SMIG 3 422,72 MAD/mois · 10 h supplémentaires → +496,89 MAD. Tous les guides et outils, chiffrés par le même moteur." />
+    <meta name="twitter:image" content="https://calculateur-salaire.ma/og-guides-1200x630.png" />
+<!-- SEO:HEAD:END -->
+<!-- SEO:FAQ-JSONLD:START -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Guides salaire et IR Maroc 2026",
+          "url": "https://calculateur-salaire.ma/guides",
+          "inLanguage": "fr",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web",
+          "isAccessibleForFree": true,
+          "dateModified": "2026-12-03",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "MAD"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Quelle page lire pour calculer mon salaire net au Maroc ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Commencez par le simulateur : avec le profil courant (panier 500, transport 500, AMO, sans CIMR ni personne à charge), 10 000 MAD de brut donnent 9 903,64 MAD de net. Les guides de montant répondent à l'inverse : 7 671,06 MAD de brut pour 8 000 MAD de net, 10 126,92 MAD de brut pour 10 000 MAD de net. Les barèmes expliquent le détail de l'IR, le SMIG fixe le plancher et l'outil heures supplémentaires chiffre les majorations."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Les chiffres de ces guides sont-ils à jour en 2026 ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Oui : chaque montant est recalculé par le moteur de paie à chaque build, avec une tolérance de 0,02 MAD. Le barème 2026 (LF 50-25) compte 6 tranches, le SMIG 2026 est de 3 422,72 MAD/mois (décret n° 2.25.983) et les majorations d'heures supplémentaires suivent l'article 201 du Code du travail. Au SMIG, le net à payer avec panier et transport ressort à 4 192,03 MAD. Les pages 2027 signalent explicitement leur statut de projet tant que le PLF n'est pas publié."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Pourquoi deux pages de barème IR, 2026 et 2027 ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Parce que ce sont deux droits différents : le barème 2026 (LF 50-25) est en vigueur, tandis que le barème 2027 vient du PLF n° 60-26, encore non voté. Le premier garde 6 tranches et des frais professionnels à 35 %, le second passe à 5 tranches et 45 %. Sur 10 000 MAD de brut, l'IR net est de 601,56 MAD en 2026 contre 158,85 MAD en 2027, et le net ressort à 9 903,64 MAD contre 10 346,35 MAD, soit +442,71 MAD/mois — un écart indicatif jusqu'à la publication au Bulletin officiel."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Quelle différence entre brut, net et net à payer ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Le brut de base est le salaire contractuel avant cotisations ; le brut total (SBI) y ajoute les éléments imposables comme les heures supplémentaires. Le net est ce qui reste après CNSS, AMO, CIMR et IR. Le net à payer ajoute les indemnités hors assiette (panier, transport) : avec 10 000 MAD de brut de base, 500 MAD de panier et 500 MAD de transport, il ressort à 9 903,64 MAD. Les frais professionnels, eux, sont une déduction fiscale, pas une retenue."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Les guides remplacent-ils le simulateur ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Non : ils expliquent et donnent des repères, le simulateur calcule votre cas exact. Vous y saisissez votre brut de base, votre panier, votre transport, votre CIMR et vos personnes à charge ; le net est déroulé ligne à ligne. Pour les heures supplémentaires, l'outil dédié applique les quatre majorations de l'article 201 au taux horaire sur 191 heures : 10 heures à +25 % sur 10 000 MAD ajoutent par exemple 496,89 MAD de net."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+<!-- SEO:FAQ-JSONLD:END -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+<!-- ANCHOR:BEACON:START -->
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "459376a51ea04058a85d25dc9b758bb9"}'></script>
+<!-- ANCHOR:BEACON:END -->
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Hub · 8 pages · un seul moteur</p>
+          <h1><!-- CHIFFRES:H1:START -->
+Guides salaire et IR au Maroc 2026
+          <!-- CHIFFRES:H1:END --></h1>
+        </div>
+        <div class="masthead-droite">
+          <nav class="seg-nav" aria-label="Choisir le simulateur">
+            <a href="/"><b>Simulateur</b><span>2026</span></a>
+            <a href="/salaire-net-2027"><b>Comparateur</b><span>2027–2031</span></a>
+            <a href="/guides" aria-current="page"><b>Guides</b><span>8 pages</span></a>
+          </nav>
+          <div class="stamp" aria-hidden="true">
+<!-- CHIFFRES:STAMP:START -->
+<span>8 pages</span><strong>moteur 2026</strong>
+<!-- CHIFFRES:STAMP:END -->
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="card editorial" aria-labelledby="t-intro">
+          <h2 id="t-intro">Par où commencer ?</h2>
+          <p>
+            Huit pages, un seul moteur de paie. Le simulateur part de votre brut et
+            descend jusqu'au net ; les guides font le chemin inverse ou expliquent une
+            règle. Avec le profil courant — panier 500 MAD, transport 500 MAD, AMO,
+            sans CIMR ni personne à charge — 10 000 MAD de brut donnent
+            <b>9 903,64 MAD de net</b>. Pour viser 8 000 MAD de net, il faut
+            <b>7 671,06 MAD de brut</b> ; pour 10 000 MAD de net,
+            <b>10 126,92 MAD de brut</b>.
+          </p>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-outils">
+          <h2 id="t-outils">Les outils</h2>
+          <p>
+            Deux outils de calcul, pas deux interfaces : le simulateur pour votre
+            bulletin complet, le comparateur pour mesurer l'effet du PLF 2027.
+          </p>
+          <ul class="guide-list">
+<!-- CHIFFRES:HUB-OUTILS:START -->
+            <li>
+              <a href="/">
+                <span class="guide-titre">Simulateur brut → net</span>
+                <span class="guide-desc">Panier, transport, CIMR, charges de famille : le bulletin complet, ligne à ligne.</span>
+                <span class="guide-chiffre">9 903,64 <small>MAD net pour 10 000 de brut</small></span>
+              </a>
+            </li>
+            <li>
+              <a href="/salaire-net-2027">
+                <span class="guide-titre">Comparateur 2026 → 2027</span>
+                <span class="guide-desc">Les millésimes 2027–2031 du PLF, l'écart de net et le badge projet.</span>
+                <span class="guide-chiffre">+442,71 <small>MAD/mois de plus en 2027</small></span>
+              </a>
+            </li>
+<!-- CHIFFRES:HUB-OUTILS:END -->
+          </ul>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-guides">
+          <h2 id="t-guides">Les guides</h2>
+          <p>
+            Six pages pour comprendre un montant précis, un barème ou une règle de
+            paie. Chaque chiffre d'accroche est recalculé au build, jamais recopié.
+          </p>
+          <ul class="guide-list">
+<!-- CHIFFRES:HUB-GUIDES:START -->
+            <li>
+              <a href="/salaire-net-8000">
+                <span class="guide-titre">Quel brut pour 8 000 MAD net ?</span>
+                <span class="guide-desc">L'inversion brut ⇄ net, le bulletin et les pièges du brut affiché.</span>
+                <span class="guide-chiffre">7 671,06 <small>MAD de brut pour 8 000 net</small></span>
+              </a>
+            </li>
+            <li>
+              <a href="/salaire-net-10000">
+                <span class="guide-titre">Quel brut pour 10 000 MAD net ?</span>
+                <span class="guide-desc">Même inversion pour 10 000 MAD net, avec le détail des cotisations.</span>
+                <span class="guide-chiffre">10 126,92 <small>MAD de brut pour 10 000 net</small></span>
+              </a>
+            </li>
+            <li>
+              <a href="/bareme-ir-2026">
+                <span class="guide-titre">Barème IR 2026</span>
+                <span class="guide-desc">Six tranches, somme à déduire, frais professionnels : le barème en vigueur.</span>
+                <span class="guide-chiffre">601,56 <small>MAD d'IR net sur 10 000 brut</small></span>
+              </a>
+            </li>
+            <li>
+              <a href="/bareme-ir-2027">
+                <span class="guide-titre">Barème IR 2027 (PLF)</span>
+                <span class="guide-desc">Cinq tranches, FP 45 % : le barème du PLF, statut projet assumé.</span>
+                <span class="guide-chiffre">158,85 <small>MAD d'IR net sur 10 000 brut (PLF)</small></span>
+              </a>
+            </li>
+            <li>
+              <a href="/smig-maroc">
+                <span class="guide-titre">SMIG Maroc 2026</span>
+                <span class="guide-desc">17,92 MAD/heure, le net au SMIG et la différence avec le SMAG.</span>
+                <span class="guide-chiffre">3 422,72 <small>MAD/mois au SMIG 2026</small></span>
+              </a>
+            </li>
+            <li>
+              <a href="/heures-supplementaires">
+                <span class="guide-titre">Heures supplémentaires</span>
+                <span class="guide-desc">Majorations de 25 à 100 %, HS cotisables et imposables, net à payer.</span>
+                <span class="guide-chiffre">+496,89 <small>MAD de net pour 10 h à +25 %</small></span>
+              </a>
+            </li>
+<!-- CHIFFRES:HUB-GUIDES:END -->
+          </ul>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-mots">
+          <h2 id="t-mots">Brut, net, net à payer : trois mots, trois montants</h2>
+          <p>
+            Le <b>brut de base</b> est le salaire contractuel. Le <b>brut total</b>
+            (SBI) y ajoute les éléments imposables, par exemple les heures
+            supplémentaires : 10 heures à +25 % sur 10 000 MAD ajoutent
+            <b>654,50 MAD de brut</b>. Le <b>net</b> retire la CNSS (4,48 %, plafond
+            6 000 MAD), l'AMO (2,26 %), la CIMR éventuelle et l'IR. Le
+            <b>net à payer</b> ajoute les indemnités hors assiette : avec 500 MAD de
+            panier et 500 MAD de transport, le net à payer sur 10 000 MAD de brut de
+            base ressort à <b>9 903,64 MAD</b>. Les frais professionnels sont une
+            déduction fiscale, jamais une retenue.
+          </p>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-millesimes">
+          <h2 id="t-millesimes">Deux millésimes, deux barèmes</h2>
+          <p>
+            Le barème 2026 (LF 50-25) est en vigueur : 6 tranches de 0 % à 37 %,
+            frais professionnels à 35 % jusqu'à 78 000 MAD/an puis 25 %. Sur
+            10 000 MAD de brut, l'IR net est de <b>601,56 MAD</b>. Le PLF 2027
+            (projet n° 60-26) ramène le barème à 5 tranches, porte les frais
+            professionnels à 45 % et l'IR à <b>158,85 MAD</b> : le net passe à
+            <b>10 346,35 MAD</b>, soit <b>+442,71 MAD/mois</b>. Ces montants 2027
+            restent indicatifs jusqu'à la publication au Bulletin officiel.
+          </p>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-plancher">
+          <h2 id="t-plancher">Le plancher et les majorations</h2>
+          <p>
+            Le SMIG 2026 est de 17,92 MAD/heure, soit <b>3 422,72 MAD/mois</b> sur
+            191 heures (décret n° 2.25.983). Au SMIG, le net à payer avec panier et
+            transport ressort à <b>4 192,03 MAD</b>. Au-delà de la durée légale,
+            l'article 201 du Code du travail majore chaque heure de 25 % à 100 % ;
+            l'outil dédié chiffre le gain net : <b>+496,89 MAD</b> pour 10 heures à
+            +25 % sur 10 000 MAD.
+          </p>
+        </section>
+
+        <section class="card editorial" aria-labelledby="t-verif">
+          <h2 id="t-verif">Comment ces chiffres sont vérifiés</h2>
+          <p>
+            Aucun montant n'est écrit à la main : chaque page est stampée au build
+            par un script qui recharge le moteur, rejoue les oracles et refuse de
+            publier au-delà de 0,02 MAD d'écart. Les références légales (LF 50-25,
+            CGI art. 73, Code du travail art. 201, décret 2.25.983) sont rappelées
+            en pied de page. Pour votre cas exact — autre panier, CIMR, personnes à
+            charge — le <a href="/">simulateur brut net</a> reste la référence.
+          </p>
+        </section>
+
+<!-- CHIFFRES:BANDEAU:START -->
+        <a class="bandeau" href="/">
+          <span class="badge-nouveau">Simulateur</span>
+          <span class="bandeau-texte"><b>Votre bulletin complet, au centime</b><small>Brut de base, panier, transport, CIMR, charges : le net déroulé ligne à ligne.</small></span>
+          <span class="bandeau-cta">Calculer<span class="bandeau-fleche" aria-hidden="true">→</span></span>
+        </a>
+<!-- CHIFFRES:BANDEAU:END -->
+
+        <section class="card faq" aria-labelledby="t-faq">
+          <h2 id="t-faq">Questions fréquentes — guides et outils</h2>
+<!-- SEO:FAQ-BODY:START -->
+      <div class="qa">
+        <h3>Quelle page lire pour calculer mon salaire net au Maroc ?</h3>
+        <p>Commencez par le simulateur : avec le profil courant (panier 500, transport 500, AMO, sans CIMR ni personne à charge), 10 000 MAD de brut donnent 9 903,64 MAD de net. Les guides de montant répondent à l'inverse : 7 671,06 MAD de brut pour 8 000 MAD de net, 10 126,92 MAD de brut pour 10 000 MAD de net. Les barèmes expliquent le détail de l'IR, le SMIG fixe le plancher et l'outil heures supplémentaires chiffre les majorations.</p>
+      </div>
+      <div class="qa">
+        <h3>Les chiffres de ces guides sont-ils à jour en 2026 ?</h3>
+        <p>Oui : chaque montant est recalculé par le moteur de paie à chaque build, avec une tolérance de 0,02 MAD. Le barème 2026 (LF 50-25) compte 6 tranches, le SMIG 2026 est de 3 422,72 MAD/mois (décret n° 2.25.983) et les majorations d'heures supplémentaires suivent l'article 201 du Code du travail. Au SMIG, le net à payer avec panier et transport ressort à 4 192,03 MAD. Les pages 2027 signalent explicitement leur statut de projet tant que le PLF n'est pas publié.</p>
+      </div>
+      <div class="qa">
+        <h3>Pourquoi deux pages de barème IR, 2026 et 2027 ?</h3>
+        <p>Parce que ce sont deux droits différents : le barème 2026 (LF 50-25) est en vigueur, tandis que le barème 2027 vient du PLF n° 60-26, encore non voté. Le premier garde 6 tranches et des frais professionnels à 35 %, le second passe à 5 tranches et 45 %. Sur 10 000 MAD de brut, l'IR net est de 601,56 MAD en 2026 contre 158,85 MAD en 2027, et le net ressort à 9 903,64 MAD contre 10 346,35 MAD, soit +442,71 MAD/mois — un écart indicatif jusqu'à la publication au Bulletin officiel.</p>
+      </div>
+      <div class="qa">
+        <h3>Quelle différence entre brut, net et net à payer ?</h3>
+        <p>Le brut de base est le salaire contractuel avant cotisations ; le brut total (SBI) y ajoute les éléments imposables comme les heures supplémentaires. Le net est ce qui reste après CNSS, AMO, CIMR et IR. Le net à payer ajoute les indemnités hors assiette (panier, transport) : avec 10 000 MAD de brut de base, 500 MAD de panier et 500 MAD de transport, il ressort à 9 903,64 MAD. Les frais professionnels, eux, sont une déduction fiscale, pas une retenue.</p>
+      </div>
+      <div class="qa">
+        <h3>Les guides remplacent-ils le simulateur ?</h3>
+        <p>Non : ils expliquent et donnent des repères, le simulateur calcule votre cas exact. Vous y saisissez votre brut de base, votre panier, votre transport, votre CIMR et vos personnes à charge ; le net est déroulé ligne à ligne. Pour les heures supplémentaires, l'outil dédié applique les quatre majorations de l'article 201 au taux horaire sur 191 heures : 10 heures à +25 % sur 10 000 MAD ajoutent par exemple 496,89 MAD de net.</p>
+      </div>
+<!-- SEO:FAQ-BODY:END -->
+        </section>
+
+        <footer class="foot">
+<!-- SEO:FOOTER:START -->
+        <span><a href="/">← Simulateur 2026</a> · <a href="/salaire-net-2027">Comparateur PLF 2027</a> · <a href="/bareme-ir-2026">Barème IR 2026</a> · <a href="/smig-maroc">SMIG Maroc 2026</a> · <a href="/heures-supplementaires">Heures supplémentaires</a></span>
+        <span>Textes : <a href="https://www.tax.gov.ma" target="_blank" rel="noopener noreferrer">CGI/DGI</a> · LF 50-25 · CGI art. 73 · Code du travail art. 201 · décret 2.25.983</span>
+        <span>Portails : <a href="https://www.cnss.ma" target="_blank" rel="noopener noreferrer">CNSS</a> · <a href="https://damancom.ma" target="_blank" rel="noopener noreferrer">DamanCom</a> · <a href="https://www.cimr.ma" target="_blank" rel="noopener noreferrer">CIMR</a></span>
+        <span>Montants vérifiés le 03/12/2026</span>
+<!-- SEO:FOOTER:END -->
+        </footer>
+      </main>
+    </div>
+    <script type="module" src="/src/guides.ts"></script>
+  </body>
+</html>

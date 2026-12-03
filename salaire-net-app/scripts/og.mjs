@@ -173,6 +173,23 @@ const IMAGES = [
       'compact',
     ),
   },
+  {
+    // Build 7/7 — hub « Guides » : 8 pages listées, chiffre d'accroche moteur.
+    nom: 'og-guides-1200x630.png',
+    html: page(
+      {
+        eyebrow: `Guides · Maroc · ${ANNEE}`,
+        titre: 'Guides salaire et IR',
+        sub: `10 000 MAD brut → 9 903,64 MAD net · SMIG · barèmes · heures supplémentaires`,
+      },
+      [
+        { cls: 'badge', text: '8 pages' },
+        { cls: 'big', text: '9 903,64' },
+        { cls: 'badge', text: 'MAD net' },
+      ],
+      'compact',
+    ),
+  },
 ];
 
 const browser = await chromium.launch();

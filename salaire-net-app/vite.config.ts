@@ -20,6 +20,7 @@ const PAGES: Record<string, string> = {
   'bareme-ir-2027.html': 'src/baremeIr2027.ts', // Build 4/7 (ticket 13)
   'smig-maroc.html': 'src/smig.ts', // Build 5/7 (ticket 14)
   'heures-supplementaires.html': 'src/heuresSuppPage.ts', // Build 6/7
+  'guides.html': 'src/guides.ts', // Build 7/7 — hub statique (CSS seul)
   '404.html': '', // page statique, pas de module ni de CSS
 };
 
@@ -58,6 +59,7 @@ export default defineConfig({
         baremeIr2027: fileURLToPath(new URL('./bareme-ir-2027.html', import.meta.url)),
         smig: fileURLToPath(new URL('./smig-maroc.html', import.meta.url)),
         heuresSupp: fileURLToPath(new URL('./heures-supplementaires.html', import.meta.url)),
+        guides: fileURLToPath(new URL('./guides.html', import.meta.url)),
         notfound: fileURLToPath(new URL('./404.html', import.meta.url)),
       },
     },
