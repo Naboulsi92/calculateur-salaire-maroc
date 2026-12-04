@@ -193,6 +193,22 @@ describe('comparateur — source unique SEO page 2 (D12–D15)', () => {
   });
 });
 
+describe('accueil millésimé — sélecteur 2026/2027 (ADR 0002)', () => {
+  const home = readFileSync(join(RACINE_APP, 'index.html'), 'utf8');
+
+  it('sélecteur présent, 2026 actif par défaut, 2027 en PLF', () => {
+    expect(home).toContain('id="annee-chips"');
+    expect(home).toMatch(/data-annee="2026"[^>]*aria-pressed="true"/);
+    expect(home).toMatch(/data-annee="2027"[^>]*aria-pressed="false"/);
+    expect(home).toContain('2027 · PLF');
+  });
+
+  it('note PLF masquée par défaut + lien vers le barème 2027', () => {
+    expect(home).toMatch(/id="note-annee"[^>]*hidden/);
+    expect(home).toContain('href="/bareme-ir-2027"');
+  });
+});
+
 describe('F6 8000 — page « Bulletin renforcé » (ticket 09, build 1/7)', () => {
   const PAGE = 'salaire-net-8000.html';
 

@@ -8,7 +8,10 @@ golden tests (`tests/baremes-2027.test.ts`, `tests/calcul.test.ts`).
 
 **9 pages** (build multi-pages) :
 
-- `/` — simulateur IR 2026 (barèmes en vigueur)
+- `/` — simulateur IR 2026 (barèmes en vigueur) + **sélecteur 2026/2027** :
+  le mode 2027 applique le barème du PLF (note « non voté »), le défaut suit
+  `ANNEE_COURANTE` (dernière année en vigueur) — ADR 0002, aucun changement
+  de moteur, aucune inversion d'URL avec le comparateur
 - `/salaire-net-2027` — comparateur 2027+ vs 2026 (chips 2027–2031, badge
   « projet non voté » tant que le PLF n'est pas promulgué)
 - `/salaire-net-8000` — guide « bulletin renforcé » : quel brut pour 8 000 MAD net

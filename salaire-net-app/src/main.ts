@@ -3,7 +3,7 @@
 // via src/formulaire.ts (revue code : anti-duplication).
 import { GROUPE_LABELS, calcMensuel, lignesPaie } from './calcul';
 import { texteAvertissement } from './avertissements';
-import { ANNEE_BAREME_IR, ANNEE_LF, IR_MENSUEL, SMIG_MENSUEL } from './baremes';
+import { ANNEE_COURANTE, SMIG_MENSUEL, getBareme } from './baremes';
 import { mad, montant, pct } from './format';
 import { cableFormulaire, champsFormulaire, lireInputs, preparerFormulaire } from './formulaire';
 import './style.css';
@@ -21,15 +21,35 @@ const lignes = document.getElementById('lignes')!;
 // Politique : défaut brut = SMIG.
 preparerFormulaire(f, SMIG_MENSUEL);
 const lfAnnee = document.getElementById('lf-annee')!;
-lfAnnee.textContent = `LF ${ANNEE_LF}`;
 const stampIr = document.getElementById('stamp-ir')!;
-stampIr.textContent = `IR ${ANNEE_BAREME_IR}`;
 const stampTranches = document.getElementById('stamp-tranches')!;
-stampTranches.textContent = `${IR_MENSUEL.length} tranches`;
+const chipsAnnee = document.getElementById('annee-chips')!;
+const noteAnnee = document.getElementById('note-annee')!;
+
+// ADR 0002 — accueil millésimé : défaut = dernière année en vigueur. La
+// bascule 2027 suivra la procédure millésime (statut du barème), sans code.
+let annee = ANNEE_COURANTE;
+const boutonsAnnee = [...chipsAnnee.querySelectorAll<HTMLButtonElement>('[data-annee]')];
+for (const btn of boutonsAnnee) {
+  btn.addEventListener('click', () => {
+    annee = Number(btn.dataset.annee);
+    recalc();
+  });
+}
 
 function recalc(): void {
   const inp = lireInputs(f);
-  const r = calcMensuel(inp);
+  const r = calcMensuel({ ...inp, annee });
+
+  lfAnnee.textContent = `${r.statut === 'projet' ? 'PLF' : 'LF'} ${r.annee}`;
+  stampIr.textContent = `IR ${r.annee}`;
+  stampTranches.textContent = `${getBareme(r.annee).irMensuel.length} tranches`;
+  noteAnnee.hidden = r.statut !== 'projet';
+  for (const btn of boutonsAnnee) {
+    const actif = Number(btn.dataset.annee) === r.annee;
+    btn.classList.toggle('on', actif);
+    btn.setAttribute('aria-pressed', String(actif));
+  }
 
   ancAide.textContent = `Ancienneté : ${r.anciennete.libelle} — prime ${mad(r.primeAnc)}/mois.`;
 

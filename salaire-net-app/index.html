@@ -34,7 +34,7 @@
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "Web",
           "isAccessibleForFree": true,
-          "dateModified": "2026-12-03",
+          "dateModified": "2026-12-04",
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -131,6 +131,17 @@
       <main class="grid">
         <section class="card form-card" aria-labelledby="t-entrees">
           <h2 id="t-entrees">Entrées mensuelles</h2>
+
+          <div class="field annee-field" role="group" aria-labelledby="annee-legende">
+            <span id="annee-legende">Année des barèmes</span>
+            <div class="chips" id="annee-chips">
+              <button type="button" class="chip on" data-annee="2026" aria-pressed="true">2026 · en vigueur</button>
+              <button type="button" class="chip" data-annee="2027" aria-pressed="false">2027 · PLF</button>
+            </div>
+            <p id="note-annee" class="note-annee" hidden>
+              PLF 2027 — barèmes indicatifs, non votés. <a href="/bareme-ir-2027">Voir le barème 2027</a>.
+            </p>
+          </div>
 
           <label class="field">
             <span>Salaire brut de base (MAD)</span>
